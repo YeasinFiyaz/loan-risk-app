@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: write   # lets the keepalive step stop GitHub disabling this schedule after 60 days of no commits
+  contents: read
 
 jobs:
   ping:
@@ -25,5 +25,3 @@ jobs:
           curl -fsS --max-time 60 "https://loanrisk.vercel.app/" -o /dev/null \
             -w "Frontend HTTP %{http_code}\n"
 
-      - name: Keep this schedule enabled
-        uses: gautamkrishnar/keepalive-workflow@v2
