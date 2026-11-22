@@ -1,0 +1,29 @@
+# Keeps the Render free-tier backend awake.
+# Render spins a free service down after 15 minutes without traffic,
+# so this pings a read-only endpoint every 5 minutes.
+# It does not touch the app code; delete this file to stop it.
+name: Keep backend awake
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write   # lets the keepalive step stop GitHub disabling this schedule after 60 days of no commits
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping backend
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 --max-time 120 \
+            "https://loan-risk-backend-dvwz.onrender.com/api/loans/dashboard/stats/" -o /dev/null \
+            -w "HTTP %{http_code} in %{time_total}s\n"
+          curl -fsS --max-time 60 "https://loanrisk.vercel.app/" -o /dev/null \
+            -w "Frontend HTTP %{http_code}\n"
+
+      - name: Keep this schedule enabled
+        uses: gautamkrishnar/keepalive-workflow@v2
