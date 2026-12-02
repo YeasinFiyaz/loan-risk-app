@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "echo no install needed",
-  "buildCommand": "mkdir -p build",
+  "buildCommand": "mkdir -p build && echo 'Loanrisk runs on Render; Vercel only forwards requests.' > build/_proxy.txt",
   "outputDirectory": "build",
   "rewrites": [
     { "source": "/(.*)", "destination": "https://loan-risk-backend-dvwz.onrender.com/$1" }
