@@ -170,6 +170,10 @@ class PreferenceTests(TestCase):
         self.assertRedirects(self.client.get('/language/en/?next=/bn/check/'), '/check/', fetch_redirect_response=False)
         self.assertContains(self.client.get('/check/'), '<html lang="en"')
 
+    def test_admin_reachable_after_choosing_bangla(self):
+        self.client.get('/language/bn/?next=/')
+        self.assertRedirects(self.client.get('/admin/'), '/admin/login/?next=/admin/')
+
     def test_theme_switch(self):
         self.assertNotContains(self.client.get('/'), 'data-theme=')  # follows the device until chosen
         resp = self.client.get('/theme/dark/?next=/bn/')

@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET
 YEAR = 365 * 24 * 60 * 60
 THEMES = ('light', 'dark')
 THEME_COOKIE = 'theme'
-UNPREFIXED_ONLY = ('/static/', '/health/', '/language/', '/theme/', '/favicon')
+UNPREFIXED_ONLY = ('/static/', '/health/', '/language/', '/theme/', '/favicon', '/admin/')
 
 
 def switch_url(path, code):
