@@ -1,6 +1,6 @@
 // Loanrisk keep-awake: Render's free plan puts the server to sleep after 15 quiet minutes,
 // and the next visitor then waits about a minute. This Cloudflare Worker visits /health/
-// every 10 minutes (Bangladesh 06:00 to 02:00; see wrangler.toml) so that never happens by day.
+// every 10 minutes, as a backup to UptimeRobot, so that never happens.
 // /health/ does not touch the database, so the Neon database can still rest.
 const URL = 'https://loan-risk-backend-dvwz.onrender.com/health/';
 

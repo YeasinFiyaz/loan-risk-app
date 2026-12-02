@@ -6,7 +6,7 @@ compatibility_date = "2026-11-01"
 workers_dev = false   # no public address; it only runs on its timer
 
 [triggers]
-# Every 10 minutes from 00:00 to 19:50 UTC = 06:00 to 01:50 in Bangladesh (UTC+6).
-# The server then sleeps from about 02:05 to 06:00, which keeps the account well inside
-# Render's 750 free hours a month shared by all its services (this uses about 620).
-crons = ["*/10 0-19 * * *"]
+# Every 10 minutes, all day. A backup to UptimeRobot (every 5 minutes, monitor "Loanrisk").
+# Awake all month = 744 of Render's 750 free hours, so Loanrisk must be the only running
+# free service on that Render workspace (qroll-backend suspended 2026-12-02 for this).
+crons = ["*/10 * * * *"]
