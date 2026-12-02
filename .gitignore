@@ -34,3 +34,6 @@ ml_model/train_log.txt
 
 # Browser test screenshots
 .playwright-mcp/
+
+# design tool working files
+.taste-skill/

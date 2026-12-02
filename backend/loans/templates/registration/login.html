@@ -1,15 +1,27 @@
-{% extends 'loans/base.html' %}
-{% block title %}Officer sign in{% endblock %}
-{% block content %}
-<div class="narrow" style="max-width:420px">
-  <h1>Officer sign in</h1>
-  <p class="muted">Accounts are created by your administrator.</p>
-  {% if form.errors %}<div class="notice error" role="alert">Wrong username or password.</div>{% endif %}
-  <form method="post" class="card">
-    {% csrf_token %}
-    {% for field in form %}{% include 'loans/_field.html' %}{% endfor %}
-    <input type="hidden" name="next" value="{{ next }}">
-    <button class="btn" type="submit" style="width:100%">Sign in</button>
-  </form>
+{% extends 'loans/base.html' %}{% load i18n %}
+{% block title %}{% translate 'Officer sign in' %}{% endblock %}
+{% block body %}
+<div class="signin">
+  <aside class="signin-side">
+    <a class="mark" href="{% url 'home' %}"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="16" width="5" height="10" fill="#0b7a4b"/><rect x="7" y="11" width="5" height="15" fill="#9a5a00"/><rect x="14" y="6" width="5" height="20" fill="#c0400c"/><rect x="21" y="0" width="5" height="26" fill="#c8102e"/></svg><b>Loanrisk</b></a>
+    <h1>{% translate 'Every file, with its reasons.' %}</h1>
+    <p>{% translate 'Signed-in officers keep each assessment, record the decision, and download the list for the credit committee. Each officer sees only their own files.' %}</p>
+    <div class="ladder-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </aside>
+  <main id="main" class="signin-main">
+    <div class="top"><a href="{% url 'check' %}">{% translate 'Check a loan without signing in' %}</a>{% include 'loans/_switches.html' %}</div>
+    <form method="post" class="signin-form" novalidate>
+      {% csrf_token %}
+      <h2>{% translate 'Officer sign in' %}</h2>
+      <p class="sub">{% translate 'Use the username your administrator gave you.' %}</p>
+      {% if form.errors %}<div class="notice error" role="alert">{% translate 'The username or password is not correct. Both are case-sensitive.' %}</div>{% endif %}
+      {% if next and user.is_authenticated %}<div class="notice">{% translate 'Your account cannot open that page.' %}</div>{% endif %}
+      {% with field=form.username %}{% include 'loans/_field.html' %}{% endwith %}
+      {% with field=form.password %}{% include 'loans/_field.html' %}{% endwith %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn" type="submit">{% translate 'Sign in' %}</button>
+      <p class="after">{% translate 'No account? Ask your branch administrator. Accounts are created in the admin panel; there is no public sign-up.' %}</p>
+    </form>
+  </main>
 </div>
 {% endblock %}

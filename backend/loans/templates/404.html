@@ -1,3 +1,7 @@
-{% extends 'loans/base.html' %}
-{% block title %}Page not found{% endblock %}
-{% block content %}<div class="narrow"><h1>Page not found</h1><p>The page does not exist, or you do not have access to it. <a href="{% url 'home' %}">Go to the start page</a>.</p></div>{% endblock %}
+{% extends 'loans/base.html' %}{% load i18n %}
+{% block title %}{% translate 'Page not found' %}{% endblock %}
+{% block content %}
+<div class="title-row"><div><h1>{% translate 'This page does not exist' %}</h1>
+<p class="finding">{% translate 'The link may be old, or the assessment may belong to another officer.' %}</p></div></div>
+<a class="btn" href="{% url 'check' %}">{% translate 'Check a loan' %}</a>
+{% endblock %}

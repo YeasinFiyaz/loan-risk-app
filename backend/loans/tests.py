@@ -2,11 +2,12 @@ from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import translation
 
 from . import scoring
 from .forms import AssessmentForm
 from .models import Assessment
-from .templatetags.money import taka
+from .templatetags.money import localize_digits, taka
 
 GOOD = {
     'applicant_name': 'Rahima Begum', 'reference': 'BR-1021',
@@ -92,10 +93,100 @@ class FormTests(TestCase):
 
 
 class FormatTests(TestCase):
+    @translation.override('en')
     def test_taka_uses_lakh_grouping(self):
         self.assertEqual(taka(1250000), '৳12,50,000')
         self.assertEqual(taka(999), '৳999')
         self.assertEqual(taka('125000000.40'), '৳12,50,00,000')
+
+
+BN = str.maketrans('0123456789', '০১২৩৪৫৬৭৮৯')
+
+
+class BanglaTests(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_bangla_pages_render_in_bangla_without_javascript(self):
+        for path in ['/bn/', '/bn/check/', '/bn/how-it-works/', '/bn/login/']:
+            resp = self.client.get(path)
+            self.assertEqual(resp.status_code, 200, path)
+            html = resp.content.decode()
+            self.assertIn('<html lang="bn">', html, path)
+            self.assertIn('lang="en"', html, path)  # link back to English
+            self.assertNotIn('<script', html.lower(), path)
+        self.assertContains(self.client.get('/bn/'), 'আগে ঝুঁকি')
+
+    def test_english_pages_link_to_bangla(self):
+        self.assertContains(self.client.get('/check/'), 'href="/bn/check/"')
+        self.assertContains(self.client.get('/'), 'বাংলা')
+
+    def test_bangla_digits_accepted_and_result_in_bangla(self):
+        data = {k: (v.translate(BN) if k not in ('purpose', 'home_status', 'applicant_name', 'reference') else v)
+                for k, v in GOOD.items()}
+        data['loan_amount'] = '৩,০০,০০০'
+        resp = self.client.post('/bn/check/', data)
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('খেলাপি হওয়ার আনুমানিক সম্ভাবনা', html)
+        self.assertIn('৳৯,৯৬৪', html)  # EMI with Bangla digits
+        self.assertIn('ঝুঁকি বাড়াচ্ছে', html)
+
+    def test_same_answers_same_score_in_both_languages(self):
+        en = self.client.post('/check/', GOOD).context['result'].probability
+        bn = self.client.post('/bn/check/', GOOD).context['result'].probability
+        self.assertEqual(en, bn)
+
+    def test_saved_reasons_follow_the_viewers_language(self):
+        User.objects.create_user('officer1', password='pass-12345-x')
+        self.client.login(username='officer1', password='pass-12345-x')
+        self.client.post('/check/', GOOD)
+        a = Assessment.objects.get()
+        self.assertNotIn('text', a.factors['raising'][0])
+        self.assertContains(self.client.get(f'/assessments/{a.pk}/'), 'Pushing risk up')
+        self.assertContains(self.client.get(f'/bn/assessments/{a.pk}/'), 'ঝুঁকি বাড়াচ্ছে')
+
+    def test_number_formats(self):
+        with translation.override('bn'):
+            self.assertEqual(taka(1250000), '৳১২,৫০,০০০')
+            self.assertEqual(localize_digits('36.8%'), '৩৬.৮%')
+        with translation.override('en'):
+            self.assertEqual(taka(1250000), '৳12,50,000')
+
+
+class PreferenceTests(TestCase):
+    def test_browser_language_is_ignored(self):
+        resp = self.client.get('/check/', HTTP_ACCEPT_LANGUAGE='bn')
+        self.assertContains(resp, '<html lang="en"')
+
+    def test_language_switch_saves_choice_and_is_remembered(self):
+        resp = self.client.get('/language/bn/?next=/check/%3Fx%3D1')
+        self.assertRedirects(resp, '/bn/check/?x=1', fetch_redirect_response=False)
+        self.assertEqual(resp.cookies['django_language'].value, 'bn')
+        # Opening an English address later goes to the Bangla page
+        self.assertRedirects(self.client.get('/how-it-works/'), '/bn/how-it-works/', fetch_redirect_response=False)
+        self.assertEqual(self.client.get('/health/').status_code, 200)
+        # Switching back to English stays English
+        self.assertRedirects(self.client.get('/language/en/?next=/bn/check/'), '/check/', fetch_redirect_response=False)
+        self.assertContains(self.client.get('/check/'), '<html lang="en"')
+
+    def test_theme_switch(self):
+        self.assertNotContains(self.client.get('/'), 'data-theme=')  # follows the device until chosen
+        resp = self.client.get('/theme/dark/?next=/bn/')
+        self.assertRedirects(resp, '/bn/', fetch_redirect_response=False)
+        self.assertContains(self.client.get('/bn/'), 'data-theme="dark"')
+        self.client.get('/theme/light/?next=/')
+        self.assertContains(self.client.get('/'), 'data-theme="light"')
+
+    def test_switches_on_every_page_and_safe_redirects(self):
+        for path in ['/', '/check/', '/how-it-works/', '/login/', '/bn/', '/bn/login/']:
+            html = self.client.get(path).content.decode()
+            self.assertIn('/language/bn/?next=', html, path)
+            self.assertIn('/language/en/?next=', html, path)
+            self.assertIn('/theme/dark/?next=', html, path)
+        self.assertRedirects(self.client.get('/language/bn/?next=https://evil.example/'), '/bn/',
+                             fetch_redirect_response=False)
+        self.assertRedirects(self.client.get('/theme/purple/?next=/'), '/', fetch_redirect_response=False)
 
 
 class ViewTests(TestCase):
@@ -122,7 +213,7 @@ class ViewTests(TestCase):
     def test_invalid_form_shows_errors(self):
         resp = self.client.post(reverse('check'), {**GOOD, 'monthly_income': ''})
         self.assertEqual(resp.status_code, 400)
-        self.assertContains(resp, 'Please correct', status_code=400)
+        self.assertContains(resp, 'Some answers need fixing', status_code=400)
 
     def test_officer_check_is_saved_and_private(self):
         self.client.login(username='officer1', password='pass-12345-x')
@@ -162,7 +253,7 @@ class ViewTests(TestCase):
         resp = self.client.post(reverse('whatif'), data)
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'What-if result')
-        self.assertContains(resp, 'Before:')
+        self.assertContains(resp, 'Before')
         self.assertEqual(Assessment.objects.count(), 0)
 
     def test_anonymous_rate_limit(self):

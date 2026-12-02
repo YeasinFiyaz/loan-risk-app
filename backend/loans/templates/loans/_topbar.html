@@ -1,0 +1,17 @@
+{% load i18n %}<header class="topbar">
+  <div class="topbar-in">
+    {% include 'loans/_mark.html' %}
+    <nav aria-label="{% translate 'Main' %}">
+      {% url 'check' as check_url %}{% url 'dashboard' as dash_url %}{% url 'about' as about_url %}
+      <a href="{{ check_url }}" {% if request.path == check_url %}aria-current="page"{% endif %}>{% translate 'Check a loan' %}</a>
+      {% if user.is_authenticated %}<a href="{{ dash_url }}" {% if request.path == dash_url %}aria-current="page"{% endif %}>{% translate 'Assessments' %}</a>{% endif %}
+      <a href="{{ about_url }}">{% translate 'How it works' %}</a>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkish" type="submit">{% blocktranslate with name=user.get_username %}Sign out ({{ name }}){% endblocktranslate %}</button></form>
+      {% else %}
+        {% url 'login' as login_url %}<a href="{{ login_url }}" {% if request.path == login_url %}aria-current="page"{% endif %}>{% translate 'Officer sign in' %}</a>
+      {% endif %}
+    </nav>
+    {% include 'loans/_switches.html' %}
+  </div>
+</header>

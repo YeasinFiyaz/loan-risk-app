@@ -1,0 +1,31 @@
+{% load i18n %}<footer class="site-foot">
+  <p class="wordmark" aria-hidden="true">Loanrisk</p>
+  <div class="foot-row">
+    <ul class="foot-places">
+      <li><a href="{% url 'check' %}">{% translate 'Check a loan' %}</a></li>
+      <li><a href="{% url 'about' %}">{% translate 'How it works' %}</a></li>
+      <li><a href="{% url 'login' %}">{% translate 'Officer sign in' %}</a></li>
+      <li><a href="{{ other_lang_url }}" rel="nofollow" lang="{{ other_lang }}" hreflang="{{ other_lang }}">{{ other_lang_name }}</a></li>
+    </ul>
+    <div class="foot-cols">
+      <div><h3>{% translate 'For officers' %}</h3><ul>
+        <li><a href="{% url 'check' %}">{% translate 'New check' %}</a></li>
+        <li><a href="{% url 'dashboard' %}">{% translate 'Assessments' %}</a></li>
+        <li><a href="{% url 'login' %}">{% translate 'Sign in' %}</a></li></ul></div>
+      <div><h3>{% translate 'The model' %}</h3><ul>
+        <li><a href="{% url 'about' %}#data">{% translate 'The data' %}</a></li>
+        <li><a href="{% url 'about' %}#accuracy">{% translate 'Accuracy' %}</a></li>
+        <li><a href="{% url 'about' %}#limits">{% translate 'Limits' %}</a></li></ul></div>
+      <div class="credits-col"><h3>{% translate 'Photographs' %}</h3><ul class="credits">
+        <li>“Shopkeeper in BD” by Masum-al-hasan, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=53897465">Wikimedia Commons</a></li>
+        <li>“Vegetable seller in a market of Khulna” by Leocadio Sebastian, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Vegetable_seller_in_a_market_of_Khulna.jpg">Wikimedia Commons</a></li>
+        <li>“Cycle Rickshaws, High Court Street, Dhaka” by Biswarup Ganguly, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://commons.wikimedia.org/w/index.php?curid=40897528">Wikimedia Commons</a></li>
+        <li>“A man sitting in his own shop” by Juairiaa, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:A_man_sitting_in_his_own_shop.jpg">Wikimedia Commons</a></li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <span>{% translate 'Loanrisk gives an estimate to support a lending decision. It does not replace the officer’s judgment, the CIB report or your institution’s credit policy.' %}</span>
+    <span>{% blocktranslate with v=meta.version %}Model {{ v }}{% endblocktranslate %}</span>
+  </div>
+</footer>

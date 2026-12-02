@@ -2,39 +2,41 @@ from decimal import Decimal
 
 from django import forms
 from django.core import validators
+from django.utils.translation import gettext_lazy as _
 
 from .models import Assessment
+from .templatetags.money import to_ascii_digits
 
 HELP = {
-    'loan_amount': 'Amount requested, in Taka.',
-    'interest_rate': 'Yearly rate, e.g. 12.5',
-    'tenure_months': 'How many months to repay, e.g. 36',
-    'monthly_income': 'Take-home income from all sources, in Taka.',
-    'existing_emi': 'Total of all current loan instalments per month. 0 if none.',
-    'employment_years': 'Years in current job or business.',
-    'credit_history_years': 'Years since the first loan or card. 0 if this is the first.',
-    'late_payments_2y': 'Times a payment was 30+ days late, last 2 years.',
-    'recent_applications_6m': 'Other loan applications in the last 6 months.',
-    'legal_records': 'Court cases or legal judgments over debt.',
-    'bankruptcies': 'Bankruptcy, or loans classified Bad/Loss or written off.',
+    'loan_amount': _('Amount requested, in Taka.'),
+    'interest_rate': _('Yearly rate, for example 12.5'),
+    'tenure_months': _('How many months to repay, for example 36'),
+    'monthly_income': _('Take-home income from all sources, in Taka.'),
+    'existing_emi': _('All current loan instalments per month. 0 if none.'),
+    'employment_years': _('Years in the current job or business.'),
+    'credit_history_years': _('Years since the first loan or card. 0 if this is the first.'),
+    'late_payments_2y': _('Times a payment was 30 or more days late.'),
+    'recent_applications_6m': _('Other loan applications made recently.'),
+    'legal_records': _('Court cases or legal judgments over debt.'),
+    'bankruptcies': _('Bankruptcy, or loans classified Bad/Loss or written off.'),
 }
 
 LABELS = {
-    'applicant_name': 'Applicant name',
-    'reference': 'File or account no. (optional)',
-    'loan_amount': 'Loan amount (৳)',
-    'interest_rate': 'Interest rate (% per year)',
-    'tenure_months': 'Repayment period (months)',
-    'purpose': 'Purpose of the loan',
-    'monthly_income': 'Monthly income (৳)',
-    'existing_emi': 'Current loan instalments per month (৳)',
-    'employment_years': 'Years in job or business',
-    'home_status': 'Home',
-    'credit_history_years': 'Years of credit history',
-    'late_payments_2y': 'Late payments (last 2 years)',
-    'recent_applications_6m': 'Loan applications (last 6 months)',
-    'legal_records': 'Court cases over debt',
-    'bankruptcies': 'Bankruptcy or written-off loans',
+    'applicant_name': _('Applicant name'),
+    'reference': _('File or account no. (optional)'),
+    'loan_amount': _('Loan amount (৳)'),
+    'interest_rate': _('Interest rate (% per year)'),
+    'tenure_months': _('Repayment period (months)'),
+    'purpose': _('Purpose of the loan'),
+    'monthly_income': _('Monthly income (৳)'),
+    'existing_emi': _('Current instalments per month (৳)'),
+    'employment_years': _('Years in job or business'),
+    'home_status': _('Home'),
+    'credit_history_years': _('Years of credit history'),
+    'late_payments_2y': _('Late payments, last 2 years'),
+    'recent_applications_6m': _('Loan applications, last 6 months'),
+    'legal_records': _('Court cases over debt'),
+    'bankruptcies': _('Bankruptcy or written-off loans'),
 }
 
 LIMITS = {
@@ -52,14 +54,17 @@ LIMITS = {
 }
 
 SECTIONS = [
-    ('The loan', ['loan_amount', 'interest_rate', 'tenure_months', 'purpose']),
-    ('Income and work', ['monthly_income', 'existing_emi', 'employment_years', 'home_status']),
-    ('Credit history (CIB report)', ['credit_history_years', 'late_payments_2y', 'recent_applications_6m',
-                                     'legal_records', 'bankruptcies']),
+    (_('The loan'), _('What the applicant is asking for.'),
+     ['loan_amount', 'interest_rate', 'tenure_months', 'purpose']),
+    (_('Income and work'), _('From salary slips, bank statements or trade records.'),
+     ['monthly_income', 'existing_emi', 'employment_years', 'home_status']),
+    (_('Credit history'), _('From the applicant\'s CIB report.'),
+     ['credit_history_years', 'late_payments_2y', 'recent_applications_6m', 'legal_records', 'bankruptcies']),
 ]
 
 # Fields shown in the "try different numbers" form
 WHATIF_FIELDS = ['loan_amount', 'interest_rate', 'tenure_months', 'monthly_income', 'existing_emi']
+NUMERIC_FIELDS = list(LIMITS)
 
 
 class AssessmentForm(forms.ModelForm):
@@ -69,34 +74,44 @@ class AssessmentForm(forms.ModelForm):
         labels = LABELS
         help_texts = HELP
 
-    def __init__(self, *args, require_name=True, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, data=None, *args, require_name=True, **kwargs):
+        if data is not None:
+            # Accept Bangla digits and thousands commas typed by the officer.
+            data = data.copy()
+            for key in list(data.keys()):
+                base = key.split('-', 1)[-1]
+                if base in NUMERIC_FIELDS:
+                    data[key] = to_ascii_digits(data[key]).replace(',', '').strip()
+        super().__init__(data, *args, **kwargs)
         self.fields['applicant_name'].required = require_name
         for name, (lo, hi) in LIMITS.items():
             f = self.fields[name]
             f.min_value, f.max_value = lo, hi
             f.validators += [validators.MinValueValidator(lo), validators.MaxValueValidator(hi)]
-            f.widget.attrs.update({'min': lo, 'max': hi})
             f.required = True
-        for name in ['loan_amount', 'monthly_income', 'existing_emi']:
-            self.fields[name].widget.attrs.update({'step': '1', 'inputmode': 'numeric'})
-        for name in ['interest_rate', 'employment_years', 'credit_history_years']:
-            self.fields[name].widget.attrs.update({'step': '0.1', 'inputmode': 'decimal'})
-        self.fields['purpose'].choices = [('', 'Choose a purpose')] + list(self.fields['purpose'].choices)[1:]
-        self.fields['home_status'].choices = [('', 'Choose one')] + list(self.fields['home_status'].choices)[1:]
+            # Text boxes (not type=number) so Bangla digits can be typed; the phone keypad stays numeric.
+            decimal = name in ('interest_rate', 'employment_years', 'credit_history_years')
+            f.widget = forms.TextInput(attrs={'inputmode': 'decimal' if decimal else 'numeric',
+                                              'autocomplete': 'off', 'spellcheck': 'false'})
+            f.widget.is_required = True
+            f.localize = False
+        self.fields['purpose'].choices = [('', _('Choose a purpose'))] + list(self.fields['purpose'].choices)[1:]
+        self.fields['home_status'].choices = [('', _('Choose one'))] + list(self.fields['home_status'].choices)[1:]
+        self.fields['applicant_name'].widget.attrs.update({'autocomplete': 'off'})
 
     def sections(self):
-        return [(title, [self[n] for n in names]) for title, names in SECTIONS]
+        return [(title, note, [self[n] for n in names]) for title, note, names in SECTIONS]
 
     def clean(self):
         data = super().clean()
         income, emi_now = data.get('monthly_income'), data.get('existing_emi')
         if income and emi_now is not None and emi_now >= income:
-            self.add_error('existing_emi', 'Current instalments cannot be equal to or more than monthly income.')
+            self.add_error('existing_emi', _('Current instalments cannot be equal to or more than monthly income.'))
         hist = data.get('credit_history_years')
         if hist == 0 and (data.get('late_payments_2y') or data.get('bankruptcies')):
             self.add_error('credit_history_years',
-                           'Late payments or write-offs mean the applicant has had a loan before, so history is more than 0.')
+                           _('Late payments or write-offs mean the applicant has had a loan before, '
+                             'so the history is more than 0 years.'))
         return data
 
     def inputs(self):
@@ -107,5 +122,5 @@ class DecisionForm(forms.ModelForm):
     class Meta:
         model = Assessment
         fields = ['decision', 'decision_note']
-        labels = {'decision': 'Decision', 'decision_note': 'Note (optional)'}
+        labels = {'decision': _('Decision'), 'decision_note': _('Note (optional)')}
         widgets = {'decision_note': forms.Textarea(attrs={'rows': 3})}

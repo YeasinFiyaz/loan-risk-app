@@ -1,0 +1,1625 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 12:14+0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\loans\forms.py:11
+msgid "Amount requested, in Taka."
+msgstr "ঋণের পরিমাণ, টাকায়।"
+
+#: .\loans\forms.py:12
+msgid "Yearly rate, for example 12.5"
+msgstr "বার্ষিক হার, যেমন ১২.৫"
+
+#: .\loans\forms.py:13
+msgid "How many months to repay, for example 36"
+msgstr "কত মাসে পরিশোধ করবেন, যেমন ৩৬"
+
+#: .\loans\forms.py:14
+msgid "Take-home income from all sources, in Taka."
+msgstr "সব উৎস থেকে হাতে পাওয়া মাসিক আয়, টাকায়।"
+
+#: .\loans\forms.py:15
+msgid "All current loan instalments per month. 0 if none."
+msgstr "বর্তমান সব ঋণের মোট মাসিক কিস্তি। না থাকলে ০।"
+
+#: .\loans\forms.py:16
+msgid "Years in the current job or business."
+msgstr "বর্তমান চাকরি বা ব্যবসায় কত বছর।"
+
+#: .\loans\forms.py:17
+msgid "Years since the first loan or card. 0 if this is the first."
+msgstr "প্রথম ঋণ বা কার্ড নেওয়ার পর কত বছর। এটাই প্রথম হলে ০।"
+
+#: .\loans\forms.py:18
+msgid "Times a payment was 30 or more days late."
+msgstr "কতবার কিস্তি ৩০ দিন বা তার বেশি দেরিতে দেওয়া হয়েছে।"
+
+#: .\loans\forms.py:19
+msgid "Other loan applications made recently."
+msgstr "সম্প্রতি অন্য কোথাও করা ঋণের আবেদন।"
+
+#: .\loans\forms.py:20
+msgid "Court cases or legal judgments over debt."
+msgstr "ঋণ নিয়ে মামলা বা আদালতের রায়।"
+
+#: .\loans\forms.py:21
+msgid "Bankruptcy, or loans classified Bad/Loss or written off."
+msgstr ""
+"দেউলিয়া হওয়া, অথবা মন্দ/ক্ষতিজনক (Bad/Loss) শ্রেণিকৃত বা অবলোপন করা ঋণ।"
+
+#: .\loans\forms.py:25
+msgid "Applicant name"
+msgstr "আবেদনকারীর নাম"
+
+#: .\loans\forms.py:26
+msgid "File or account no. (optional)"
+msgstr "ফাইল বা হিসাব নম্বর (ঐচ্ছিক)"
+
+#: .\loans\forms.py:27 .\loans\templates\loans\home.html:91
+msgid "Loan amount (৳)"
+msgstr "ঋণের পরিমাণ (৳)"
+
+#: .\loans\forms.py:28
+msgid "Interest rate (% per year)"
+msgstr "সুদের হার (% বার্ষিক)"
+
+#: .\loans\forms.py:29 .\loans\templates\loans\home.html:93
+msgid "Repayment period (months)"
+msgstr "পরিশোধের মেয়াদ (মাস)"
+
+#: .\loans\forms.py:30
+msgid "Purpose of the loan"
+msgstr "ঋণের উদ্দেশ্য"
+
+#: .\loans\forms.py:31 .\loans\templates\loans\home.html:94
+msgid "Monthly income (৳)"
+msgstr "মাসিক আয় (৳)"
+
+#: .\loans\forms.py:32 .\loans\templates\loans\home.html:95
+msgid "Current instalments per month (৳)"
+msgstr "বর্তমান মাসিক কিস্তি (৳)"
+
+#: .\loans\forms.py:33 .\loans\templates\loans\result.html:131
+msgid "Years in job or business"
+msgstr "চাকরি বা ব্যবসায় কত বছর"
+
+#: .\loans\forms.py:34 .\loans\templates\loans\result.html:132
+msgid "Home"
+msgstr "বাসস্থান"
+
+#: .\loans\forms.py:35 .\loans\templates\loans\result.html:133
+msgid "Years of credit history"
+msgstr "ঋণ ইতিহাস কত বছরের"
+
+#: .\loans\forms.py:36 .\loans\templates\loans\result.html:134
+msgid "Late payments, last 2 years"
+msgstr "দেরিতে কিস্তি, গত ২ বছরে"
+
+#: .\loans\forms.py:37 .\loans\templates\loans\home.html:96
+#: .\loans\templates\loans\result.html:135
+msgid "Loan applications, last 6 months"
+msgstr "ঋণের আবেদন, গত ৬ মাসে"
+
+#: .\loans\forms.py:38 .\loans\templates\loans\result.html:136
+msgid "Court cases over debt"
+msgstr "ঋণ নিয়ে মামলা"
+
+#: .\loans\forms.py:39 .\loans\templates\loans\result.html:137
+msgid "Bankruptcy or written-off loans"
+msgstr "দেউলিয়া বা অবলোপন করা ঋণ"
+
+#: .\loans\forms.py:57
+msgid "The loan"
+msgstr "ঋণ"
+
+#: .\loans\forms.py:57
+msgid "What the applicant is asking for."
+msgstr "আবেদনকারী কী চাইছেন।"
+
+#: .\loans\forms.py:59
+msgid "Income and work"
+msgstr "আয় ও পেশা"
+
+#: .\loans\forms.py:59
+msgid "From salary slips, bank statements or trade records."
+msgstr "বেতনের স্লিপ, ব্যাংক স্টেটমেন্ট বা ব্যবসার হিসাব থেকে।"
+
+#: .\loans\forms.py:61
+msgid "Credit history"
+msgstr "ঋণ ইতিহাস"
+
+#: .\loans\forms.py:61
+msgid "From the applicant's CIB report."
+msgstr "আবেদনকারীর সিআইবি রিপোর্ট থেকে।"
+
+#: .\loans\forms.py:98
+msgid "Choose a purpose"
+msgstr "উদ্দেশ্য বেছে নিন"
+
+#: .\loans\forms.py:99
+msgid "Choose one"
+msgstr "একটি বেছে নিন"
+
+#: .\loans\forms.py:109
+msgid "Current instalments cannot be equal to or more than monthly income."
+msgstr "বর্তমান কিস্তি মাসিক আয়ের সমান বা বেশি হতে পারে না।"
+
+#: .\loans\forms.py:113
+msgid ""
+"Late payments or write-offs mean the applicant has had a loan before, so the"
+" history is more than 0 years."
+msgstr ""
+"দেরিতে কিস্তি বা অবলোপন থাকা মানে আবেদনকারী আগে ঋণ নিয়েছেন, তাই ঋণ ইতিহাস ০"
+" বছরের বেশি।"
+
+#: .\loans\forms.py:125 .\loans\templates\loans\dashboard.html:39
+#: .\loans\templates\loans\dashboard.html:49
+#: .\loans\templates\loans\result.html:118 .\loans\views.py:252
+msgid "Decision"
+msgstr "সিদ্ধান্ত"
+
+#: .\loans\forms.py:125
+msgid "Note (optional)"
+msgstr "মন্তব্য (ঐচ্ছিক)"
+
+#: .\loans\models.py:13
+msgid "Pending"
+msgstr "অপেক্ষমাণ"
+
+#: .\loans\models.py:14
+msgid "Approved"
+msgstr "অনুমোদিত"
+
+#: .\loans\models.py:15
+msgid "Approved with conditions"
+msgstr "শর্তসাপেক্ষে অনুমোদিত"
+
+#: .\loans\models.py:16
+msgid "Declined"
+msgstr "প্রত্যাখ্যাত"
+
+#: .\loans\models.py:24
+msgid "file or account no."
+msgstr "ফাইল বা হিসাব নম্বর"
+
+#: .\loans\samples.py:16
+msgid "Rahima Begum"
+msgstr "রহিমা বেগম"
+
+#: .\loans\samples.py:19
+msgid "Nasrin Akter"
+msgstr "নাসরিন আক্তার"
+
+#: .\loans\samples.py:19
+msgid "Rajshahi"
+msgstr "রাজশাহী"
+
+#: .\loans\samples.py:21
+msgid "Abdul Kader"
+msgstr "আব্দুল কাদের"
+
+#: .\loans\samples.py:21
+msgid "Bogura"
+msgstr "বগুড়া"
+
+#: .\loans\samples.py:23
+msgid "Shirin Sultana"
+msgstr "শিরিন সুলতানা"
+
+#: .\loans\samples.py:23
+msgid "Dhaka"
+msgstr "ঢাকা"
+
+#: .\loans\samples.py:25
+msgid "Narayanganj"
+msgstr "নারায়ণগঞ্জ"
+
+#: .\loans\samples.py:27
+msgid "Mizanur Rahman"
+msgstr "মিজানুর রহমান"
+
+#: .\loans\samples.py:27
+msgid "Chattogram"
+msgstr "চট্টগ্রাম"
+
+#: .\loans\samples.py:29
+msgid "Karim Uddin"
+msgstr "করিম উদ্দিন"
+
+#: .\loans\samples.py:29
+msgid "Cumilla"
+msgstr "কুমিল্লা"
+
+#: .\loans\samples.py:31
+msgid "Jamal Hossain"
+msgstr "জামাল হোসেন"
+
+#: .\loans\samples.py:31
+msgid "Khulna"
+msgstr "খুলনা"
+
+#: .\loans\scoring.py:25
+msgid "Low risk"
+msgstr "কম ঝুঁকি"
+
+#: .\loans\scoring.py:26
+msgid "Medium risk"
+msgstr "মাঝারি ঝুঁকি"
+
+#: .\loans\scoring.py:27
+msgid "High risk"
+msgstr "উচ্চ ঝুঁকি"
+
+#: .\loans\scoring.py:28
+msgid "Very high risk"
+msgstr "অতি উচ্চ ঝুঁকি"
+
+#: .\loans\scoring.py:31
+msgid "Normal approval process."
+msgstr "স্বাভাবিক অনুমোদন প্রক্রিয়া।"
+
+#: .\loans\scoring.py:32
+msgid ""
+"Approve with the usual checks. Verify income documents and the CIB report."
+msgstr ""
+"স্বাভাবিক যাচাই করে অনুমোদন দিন। আয়ের কাগজপত্র ও সিআইবি রিপোর্ট যাচাই করুন।"
+
+#: .\loans\scoring.py:33
+msgid ""
+"Senior review needed. Consider a smaller amount, a guarantor or collateral."
+msgstr ""
+"ঊর্ধ্বতন কর্মকর্তার পর্যালোচনা দরকার। কম পরিমাণ, জামিনদার বা জামানতের কথা "
+"ভাবুন।"
+
+#: .\loans\scoring.py:34
+msgid "Decline or restructure. Risk is well above typical borrowers."
+msgstr ""
+"প্রত্যাখ্যান করুন বা শর্ত নতুন করে সাজান। ঝুঁকি সাধারণ ঋণগ্রহীতার চেয়ে অনেক"
+" বেশি।"
+
+#: .\loans\scoring.py:39
+msgid "Small business or trade"
+msgstr "ক্ষুদ্র ব্যবসা বা বাণিজ্য"
+
+#: .\loans\scoring.py:40
+msgid "Home repair or renovation"
+msgstr "বাড়ি মেরামত বা সংস্কার"
+
+#: .\loans\scoring.py:41
+msgid "Buy or build a house"
+msgstr "বাড়ি কেনা বা নির্মাণ"
+
+#: .\loans\scoring.py:42
+msgid "Vehicle (car, motorbike, CNG)"
+msgstr "যানবাহন (গাড়ি, মোটরসাইকেল, সিএনজি)"
+
+#: .\loans\scoring.py:43
+msgid "Medical treatment"
+msgstr "চিকিৎসা"
+
+#: .\loans\scoring.py:44
+msgid "Education"
+msgstr "শিক্ষা"
+
+#: .\loans\scoring.py:45
+msgid "Wedding or family event"
+msgstr "বিয়ে বা পারিবারিক অনুষ্ঠান"
+
+#: .\loans\scoring.py:46
+msgid "Pay off other loans"
+msgstr "অন্য ঋণ শোধ"
+
+#: .\loans\scoring.py:47
+msgid "Clear credit card balance"
+msgstr "ক্রেডিট কার্ডের বকেয়া শোধ"
+
+#: .\loans\scoring.py:48
+msgid "Household goods or appliances"
+msgstr "গৃহস্থালি পণ্য বা যন্ত্রপাতি"
+
+#: .\loans\scoring.py:49
+msgid "Moving or relocation"
+msgstr "বাসা বদল বা স্থানান্তর"
+
+#: .\loans\scoring.py:50
+msgid "Travel"
+msgstr "ভ্রমণ"
+
+#: .\loans\scoring.py:51
+msgid "Solar or renewable energy"
+msgstr "সৌর বা নবায়নযোগ্য জ্বালানি"
+
+#: .\loans\scoring.py:52
+msgid "Other"
+msgstr "অন্যান্য"
+
+#: .\loans\scoring.py:61
+msgid "Rented"
+msgstr "ভাড়া বাসা"
+
+#: .\loans\scoring.py:62
+msgid "Own house, no home loan"
+msgstr "নিজের বাড়ি, গৃহঋণ নেই"
+
+#: .\loans\scoring.py:63
+msgid "Own house, paying a home loan"
+msgstr "নিজের বাড়ি, গৃহঋণ চলছে"
+
+#: .\loans\scoring.py:64
+msgid "Family house, no rent"
+msgstr "পারিবারিক বাড়ি, ভাড়া নেই"
+
+#: .\loans\scoring.py:72
+msgid "The new instalment as a share of income"
+msgstr "আয়ের তুলনায় নতুন কিস্তির অংশ"
+
+#: .\loans\scoring.py:73
+msgid "The loan compared with yearly income"
+msgstr "বার্ষিক আয়ের তুলনায় ঋণের পরিমাণ"
+
+#: .\loans\scoring.py:74
+msgid "Existing instalments as a share of income"
+msgstr "আয়ের তুলনায় বর্তমান কিস্তির অংশ"
+
+#: .\loans\scoring.py:75
+msgid "The length of credit history"
+msgstr "ঋণ ইতিহাসের দৈর্ঘ্য"
+
+#: .\loans\scoring.py:185
+#, python-format
+msgid "The new instalment takes %(pct)s%% of monthly income"
+msgstr "নতুন কিস্তি মাসিক আয়ের %(pct)s%%"
+
+#: .\loans\scoring.py:187
+#, python-format
+msgid "The loan equals %(months)s months of income"
+msgstr "ঋণের পরিমাণ %(months)s মাসের আয়ের সমান"
+
+#: .\loans\scoring.py:190
+msgid "No other loan instalments"
+msgstr "অন্য কোনো ঋণের কিস্তি নেই"
+
+#: .\loans\scoring.py:191
+#, python-format
+msgid "Existing instalments take %(pct)s%% of income"
+msgstr "বর্তমান কিস্তি আয়ের %(pct)s%%"
+
+#: .\loans\scoring.py:193
+#, python-format
+msgid "Repayment over %(months)s months"
+msgstr "%(months)s মাসে পরিশোধ"
+
+#: .\loans\scoring.py:196
+#, python-format
+msgid "%(years)s years in the current job or business"
+msgstr "বর্তমান চাকরি বা ব্যবসায় %(years)s বছর"
+
+#: .\loans\scoring.py:198
+#, python-format
+msgid "Home: %(home)s"
+msgstr "বাসস্থান: %(home)s"
+
+#: .\loans\scoring.py:200
+#, python-format
+msgid "Purpose: %(purpose)s"
+msgstr "উদ্দেশ্য: %(purpose)s"
+
+#: .\loans\scoring.py:203
+msgid "No late payments in the last 2 years"
+msgstr "গত ২ বছরে কোনো কিস্তি দেরি হয়নি"
+
+#: .\loans\scoring.py:204
+#, python-format
+msgid "%(n)s late payment in the last 2 years"
+msgid_plural "%(n)s late payments in the last 2 years"
+msgstr[0] "গত ২ বছরে %(n)s বার দেরিতে কিস্তি"
+msgstr[1] "গত ২ বছরে %(n)s বার দেরিতে কিস্তি"
+
+#: .\loans\scoring.py:208
+msgid "No court cases over debt"
+msgstr "ঋণ নিয়ে কোনো মামলা নেই"
+
+#: .\loans\scoring.py:209
+#, python-format
+msgid "%(n)s court case over debt"
+msgid_plural "%(n)s court cases over debt"
+msgstr[0] "ঋণ নিয়ে %(n)sটি মামলা"
+msgstr[1] "ঋণ নিয়ে %(n)sটি মামলা"
+
+#: .\loans\scoring.py:212
+msgid "No bankruptcy or written-off loan"
+msgstr "কোনো দেউলিয়া বা অবলোপন করা ঋণ নেই"
+
+#: .\loans\scoring.py:213
+#, python-format
+msgid "%(n)s bankruptcy or written-off loan"
+msgid_plural "%(n)s bankruptcies or written-off loans"
+msgstr[0] "%(n)sটি দেউলিয়া বা অবলোপন করা ঋণ"
+msgstr[1] "%(n)sটি দেউলিয়া বা অবলোপন করা ঋণ"
+
+#: .\loans\scoring.py:217
+msgid "No other loan applications in 6 months"
+msgstr "গত ৬ মাসে অন্য কোনো ঋণের আবেদন নেই"
+
+#: .\loans\scoring.py:218
+#, python-format
+msgid "%(n)s loan application in the last 6 months"
+msgid_plural "%(n)s loan applications in the last 6 months"
+msgstr[0] "গত ৬ মাসে %(n)sটি ঋণের আবেদন"
+msgstr[1] "গত ৬ মাসে %(n)sটি ঋণের আবেদন"
+
+#: .\loans\scoring.py:222
+msgid "First loan or card (no credit history)"
+msgstr "প্রথম ঋণ বা কার্ড (কোনো ঋণ ইতিহাস নেই)"
+
+#: .\loans\scoring.py:223
+#, python-format
+msgid "%(years)s years since the first loan or card"
+msgstr "প্রথম ঋণ বা কার্ডের পর %(years)s বছর"
+
+#: .\loans\scoring.py:233
+msgid "strong"
+msgstr "জোরালো"
+
+#: .\loans\scoring.py:234
+msgid "moderate"
+msgstr "মাঝারি"
+
+#: .\loans\scoring.py:235
+msgid "slight"
+msgstr "সামান্য"
+
+#: .\loans\scoring.py:292
+#, python-format
+msgid ""
+"%(what)s is outside what the model learned from (usually %(range)s). Treat "
+"the score with extra care."
+msgstr ""
+"%(what)s মডেলের শেখা সীমার বাইরে (সাধারণত %(range)s)। ফলাফলটি বাড়তি "
+"সতর্কতার সাথে দেখুন।"
+
+#: .\loans\scoring.py:295
+msgid ""
+"The model learned from 3- and 5-year loans. For other periods the score is "
+"an approximation."
+msgstr ""
+"মডেলটি ৩ ও ৫ বছর মেয়াদি ঋণ থেকে শিখেছে। অন্য মেয়াদের ক্ষেত্রে ফলাফল "
+"আনুমানিক।"
+
+#: .\loans\scoring.py:325
+#, python-format
+msgid "%(lo)s to %(hi)s months of income"
+msgstr "%(lo)s থেকে %(hi)s মাসের আয়"
+
+#: .\loans\scoring.py:327
+#, python-format
+msgid "%(lo)s to %(hi)s years"
+msgstr "%(lo)s থেকে %(hi)s বছর"
+
+#: .\loans\scoring.py:328 .\loans\templates\loans\about.html:44
+#: .\loans\templates\loans\home.html:146
+#, python-format
+msgid "%(lo)s%% to %(hi)s%%"
+msgstr "%(lo)s%% থেকে %(hi)s%%"
+
+#: .\loans\scoring.py:366 .\loans\scoring.py:367
+#, python-format
+msgid "Loan %(pct)s%% smaller"
+msgstr "ঋণ %(pct)s%% কম"
+
+#: .\loans\scoring.py:371
+#, python-format
+msgid "Repay over %(months)s months"
+msgstr "%(months)s মাসে পরিশোধ"
+
+#: .\loans\scoring.py:373
+msgid "Other loans paid down by half"
+msgstr "অন্য ঋণ অর্ধেক শোধ হলে"
+
+#: .\loans\templates\404.html:2
+msgid "Page not found"
+msgstr "পাতাটি পাওয়া যায়নি"
+
+#: .\loans\templates\404.html:4
+msgid "This page does not exist"
+msgstr "এই পাতাটি নেই"
+
+#: .\loans\templates\404.html:5
+msgid "The link may be old, or the assessment may belong to another officer."
+msgstr "লিংকটি পুরোনো হতে পারে, অথবা মূল্যায়নটি অন্য কোনো কর্মকর্তার।"
+
+#: .\loans\templates\404.html:6 .\loans\templates\loans\_site_foot.html:5
+#: .\loans\templates\loans\_topbar.html:6
+#: .\loans\templates\loans\about.html:71 .\loans\templates\loans\check.html:2
+#: .\loans\templates\loans\check.html:6
+#: .\loans\templates\loans\dashboard.html:9
+#: .\loans\templates\loans\home.html:9 .\loans\templates\loans\home.html:15
+msgid "Check a loan"
+msgstr "ঋণ যাচাই করুন"
+
+#: .\loans\templates\loans\_mark.html:1
+msgid "Loanrisk home"
+msgstr "লোনরিস্ক হোম"
+
+#: .\loans\templates\loans\_site_foot.html:6
+#: .\loans\templates\loans\_topbar.html:8 .\loans\templates\loans\about.html:2
+#: .\loans\templates\loans\base.html:30 .\loans\templates\loans\home.html:16
+msgid "How it works"
+msgstr "কীভাবে কাজ করে"
+
+#: .\loans\templates\loans\_site_foot.html:7
+#: .\loans\templates\loans\_topbar.html:12
+#: .\loans\templates\loans\home.html:17
+#: .\loans\templates\registration\login.html:2
+#: .\loans\templates\registration\login.html:15
+msgid "Officer sign in"
+msgstr "কর্মকর্তা সাইন ইন"
+
+#: .\loans\templates\loans\_site_foot.html:11
+msgid "For officers"
+msgstr "কর্মকর্তাদের জন্য"
+
+#: .\loans\templates\loans\_site_foot.html:12
+#: .\loans\templates\loans\result.html:8
+msgid "New check"
+msgstr "নতুন যাচাই"
+
+#: .\loans\templates\loans\_site_foot.html:13
+#: .\loans\templates\loans\_topbar.html:7
+#: .\loans\templates\loans\dashboard.html:2
+#: .\loans\templates\loans\dashboard.html:13
+#: .\loans\templates\loans\home.html:17
+msgid "Assessments"
+msgstr "মূল্যায়নসমূহ"
+
+#: .\loans\templates\loans\_site_foot.html:14
+#: .\loans\templates\registration\login.html:22
+msgid "Sign in"
+msgstr "সাইন ইন"
+
+#: .\loans\templates\loans\_site_foot.html:15
+msgid "The model"
+msgstr "মডেল"
+
+#: .\loans\templates\loans\_site_foot.html:16
+#: .\loans\templates\loans\about.html:12
+msgid "The data"
+msgstr "তথ্য"
+
+#: .\loans\templates\loans\_site_foot.html:17
+#: .\loans\templates\loans\about.html:28
+msgid "Accuracy"
+msgstr "নির্ভুলতা"
+
+#: .\loans\templates\loans\_site_foot.html:18
+#: .\loans\templates\loans\about.html:62
+msgid "Limits"
+msgstr "সীমাবদ্ধতা"
+
+#: .\loans\templates\loans\_site_foot.html:19
+msgid "Photographs"
+msgstr "আলোকচিত্র"
+
+#: .\loans\templates\loans\_site_foot.html:28
+#: .\loans\templates\loans\base.html:29
+msgid ""
+"Loanrisk gives an estimate to support a lending decision. It does not "
+"replace the officer’s judgment, the CIB report or your institution’s credit "
+"policy."
+msgstr ""
+"লোনরিস্ক ঋণ-সিদ্ধান্তে সহায়তার জন্য একটি আনুমানিক হিসাব দেয়। এটি "
+"কর্মকর্তার বিবেচনা, সিআইবি রিপোর্ট বা আপনার প্রতিষ্ঠানের ঋণনীতির বিকল্প নয়।"
+
+#: .\loans\templates\loans\_site_foot.html:29
+#, python-format
+msgid "Model %(v)s"
+msgstr "মডেল %(v)s"
+
+#: .\loans\templates\loans\_switches.html:2
+msgid "Language"
+msgstr "ভাষা"
+
+#: .\loans\templates\loans\_switches.html:5
+msgid "Theme"
+msgstr "থিম"
+
+#: .\loans\templates\loans\_switches.html:6
+#| msgid "slight"
+msgid "Light"
+msgstr "লাইট"
+
+#: .\loans\templates\loans\_switches.html:6
+msgid "Dark"
+msgstr "ডার্ক"
+
+#: .\loans\templates\loans\_topbar.html:4 .\loans\templates\loans\home.html:14
+msgid "Main"
+msgstr "প্রধান"
+
+#: .\loans\templates\loans\_topbar.html:10
+#, python-format
+msgid "Sign out (%(name)s)"
+msgstr "সাইন আউট (%(name)s)"
+
+#: .\loans\templates\loans\about.html:7
+msgid "How the score is made"
+msgstr "স্কোর যেভাবে তৈরি হয়"
+
+#: .\loans\templates\loans\about.html:8
+msgid ""
+"What the model learned from, how well it did on loans it never saw, and "
+"where it is weak."
+msgstr ""
+"মডেলটি কী থেকে শিখেছে, আগে না-দেখা ঋণে কেমন করেছে, আর কোথায় এর দুর্বলতা।"
+
+#: .\loans\templates\loans\about.html:14
+#, python-format
+msgid "%(n)s finished loans"
+msgstr "%(n)sটি সমাপ্ত ঋণ"
+
+#: .\loans\templates\loans\about.html:15
+#, python-format
+msgid ""
+"The model learned from personal loans made by LendingClub, a US lender, "
+"between 2007 and 2018. Every loan in the data had finished, so each one is "
+"marked repaid or not repaid. On average %(rate)s%% of those borrowers did "
+"not repay."
+msgstr ""
+"মডেলটি যুক্তরাষ্ট্রের ঋণদাতা প্রতিষ্ঠান লেন্ডিংক্লাবের ২০০৭ থেকে ২০১৮ সালের "
+"ব্যক্তিগত ঋণ থেকে শিখেছে। প্রতিটি ঋণের মেয়াদ শেষ হয়েছে, তাই প্রতিটি "
+"পরিশোধিত বা অপরিশোধিত হিসেবে চিহ্নিত। গড়ে ওই ঋণগ্রহীতাদের %(rate)s%% ঋণ "
+"পরিশোধ করেননি।"
+
+#: .\loans\templates\loans\about.html:16
+msgid ""
+"Bangladeshi borrowers are different, so the model only uses answers that "
+"mean the same thing in both countries:"
+msgstr ""
+"বাংলাদেশের ঋণগ্রহীতারা আলাদা, তাই মডেলটি শুধু সেই উত্তরগুলো ব্যবহার করে "
+"যেগুলোর অর্থ দুই দেশেই একই:"
+
+#: .\loans\templates\loans\about.html:18
+msgid ""
+"Ratios, not Taka or dollar amounts: the instalment as a share of income, the"
+" loan compared with yearly income, and current instalments as a share of "
+"income."
+msgstr ""
+"টাকা বা ডলারের অঙ্ক নয়, অনুপাত: আয়ের তুলনায় কিস্তির অংশ, বার্ষিক আয়ের "
+"তুলনায় ঋণ, এবং আয়ের তুলনায় বর্তমান কিস্তির অংশ।"
+
+#: .\loans\templates\loans\about.html:19
+msgid ""
+"Credit behaviour, the same items a CIB report shows: late payments, court "
+"cases, write-offs, recent applications and length of credit history."
+msgstr ""
+"ঋণ আচরণ, সিআইবি রিপোর্টে যা থাকে: দেরিতে কিস্তি, মামলা, অবলোপন, সাম্প্রতিক "
+"আবেদন এবং ঋণ ইতিহাসের দৈর্ঘ্য।"
+
+#: .\loans\templates\loans\about.html:20
+msgid ""
+"Background: years in the job or business, housing, the purpose of the loan "
+"and the repayment period."
+msgstr ""
+"পটভূমি: চাকরি বা ব্যবসায় কত বছর, বাসস্থান, ঋণের উদ্দেশ্য ও পরিশোধের মেয়াদ।"
+
+#: .\loans\templates\loans\about.html:22
+msgid ""
+"Two adjustments for Bangladesh. The number of loans and cards a person holds"
+" is left out, because a short credit file is normal here and would push "
+"almost everyone to high risk. And every homeowner counts as a homeowner, "
+"with or without a home loan."
+msgstr ""
+"বাংলাদেশের জন্য দুটি সমন্বয়। একজনের কয়টি ঋণ ও কার্ড আছে তা বাদ রাখা "
+"হয়েছে, কারণ এখানে ছোট ঋণ-ইতিহাস স্বাভাবিক এবং তা প্রায় সবাইকে উচ্চ ঝুঁকিতে"
+" ঠেলে দিত। আর গৃহঋণ থাকুক বা না থাকুক, বাড়ির মালিককে বাড়ির মালিক হিসেবেই "
+"ধরা হয়।"
+
+#: .\loans\templates\loans\about.html:23
+msgid ""
+"It does not use gender, religion, district, age or any other personal trait."
+msgstr ""
+"এটি লিঙ্গ, ধর্ম, জেলা, বয়স বা অন্য কোনো ব্যক্তিগত বৈশিষ্ট্য ব্যবহার করে না।"
+
+#: .\loans\templates\loans\about.html:30
+#, python-format
+msgid "Right %(auc)s times out of 100"
+msgstr "১০০ বারে %(auc)s বার সঠিক"
+
+#: .\loans\templates\loans\about.html:31
+#, python-format
+msgid ""
+"The model was tested on %(n)s loans it had never seen. Pick one borrower who"
+" repaid and one who did not, and it gives the second the higher score about "
+"that often (ROC-AUC %(auc)s). That is useful for sorting applicants, but far"
+" from certain, which is why the result is advice for the officer, not a "
+"decision."
+msgstr ""
+"মডেলটি আগে কখনো দেখেনি এমন %(n)sটি ঋণে পরীক্ষা করা হয়েছে। যিনি পরিশোধ "
+"করেছেন আর যিনি করেননি, এমন দুজনকে বেছে নিলে প্রায় ততবারই মডেল দ্বিতীয়জনকে "
+"বেশি স্কোর দেয় (ROC-AUC %(auc)s)। আবেদনকারীদের সাজাতে এটি কাজের, কিন্তু "
+"নিশ্চিত নয়; তাই ফলাফল কর্মকর্তার জন্য পরামর্শ, সিদ্ধান্ত নয়।"
+
+#: .\loans\templates\loans\about.html:36
+msgid "The four bands, on the test loans"
+msgstr "চারটি স্তর, পরীক্ষার ঋণে"
+
+#: .\loans\templates\loans\about.html:38
+msgid "Each band defaulted more often than the one before"
+msgstr "প্রতিটি স্তরে খেলাপি আগেরটির চেয়ে বেশি"
+
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+#: .\loans\views.py:252
+msgid "Band"
+msgstr "স্তর"
+
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+msgid "Estimated chance"
+msgstr "আনুমানিক সম্ভাবনা"
+
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+msgid "Share of borrowers"
+msgstr "ঋণগ্রহীতাদের অংশ"
+
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+msgid "Actually did not repay"
+msgstr "আসলে পরিশোধ করেননি"
+
+#: .\loans\templates\loans\about.html:44 .\loans\templates\loans\home.html:146
+#, python-format
+msgid "%(lo)s%% and above"
+msgstr "%(lo)s%% ও তার বেশি"
+
+#: .\loans\templates\loans\about.html:53
+msgid "Behaviour"
+msgstr "আচরণ"
+
+#: .\loans\templates\loans\about.html:55
+msgid "It behaves logically"
+msgstr "এটি যুক্তিসংগত আচরণ করে"
+
+#: .\loans\templates\loans\about.html:56
+msgid ""
+"The model is built so that, with everything else the same, a smaller loan, "
+"less existing debt, fewer late payments, fewer court cases or write-offs, "
+"fewer recent applications or a longer credit history can never make the risk"
+" go up. The safer options and the what-if tool rely on this."
+msgstr ""
+"মডেলটি এমনভাবে তৈরি যে, বাকি সব একই থাকলে ছোট ঋণ, কম বর্তমান দেনা, কম দেরিতে"
+" কিস্তি, কম মামলা বা অবলোপন, কম সাম্প্রতিক আবেদন বা দীর্ঘ ঋণ ইতিহাস কখনো "
+"ঝুঁকি বাড়ায় না। নিরাপদ বিকল্প ও “অন্য সংখ্যা দিয়ে দেখুন” অংশ এর ওপর "
+"নির্ভর করে।"
+
+#: .\loans\templates\loans\about.html:57
+msgid ""
+"The reasons under “Why this score” come from the model’s own calculation for"
+" that applicant (SHAP values), not from a fixed checklist."
+msgstr ""
+"“কেন এই স্কোর” অংশের কারণগুলো সেই আবেদনকারীর জন্য মডেলের নিজের হিসাব (SHAP "
+"মান) থেকে আসে, কোনো বাঁধা তালিকা থেকে নয়।"
+
+#: .\loans\templates\loans\about.html:64
+msgid "Limits you should know"
+msgstr "যে সীমাবদ্ধতাগুলো জানা দরকার"
+
+#: .\loans\templates\loans\about.html:66
+msgid ""
+"Most of the US borrowers took loans smaller than half a year’s income, "
+"repaid over 3 or 5 years. Bigger loans, other periods or very high "
+"instalments are outside that experience; the result page warns you when this"
+" happens."
+msgstr ""
+"যুক্তরাষ্ট্রের বেশিরভাগ ঋণগ্রহীতা ছয় মাসের আয়ের চেয়ে ছোট ঋণ নিয়েছিলেন, ৩"
+" বা ৫ বছরে পরিশোধযোগ্য। বড় ঋণ, অন্য মেয়াদ বা খুব বেশি কিস্তি সেই অভিজ্ঞতার"
+" বাইরে; এমন হলে ফলাফলের পাতায় সতর্ক করা হয়।"
+
+#: .\loans\templates\loans\about.html:67
+msgid ""
+"Default rates in Bangladesh differ by lender and product. Treat the "
+"percentage as a way to compare applicants, and watch how your own borrowers "
+"repay over time."
+msgstr ""
+"বাংলাদেশে খেলাপির হার ঋণদাতা ও ঋণপণ্য ভেদে আলাদা। শতাংশটিকে আবেদনকারীদের "
+"তুলনার উপায় হিসেবে দেখুন, এবং সময়ের সাথে আপনার নিজের ঋণগ্রহীতারা কীভাবে "
+"পরিশোধ করেন তা লক্ষ রাখুন।"
+
+#: .\loans\templates\loans\about.html:68
+#, python-format
+msgid ""
+"The %(l)s%% limit on all instalments is a common rule of thumb that your "
+"administrator can change. Follow your institution’s and Bangladesh Bank’s "
+"rules."
+msgstr ""
+"সব কিস্তির ওপর %(l)s%% সীমা একটি প্রচলিত নিয়ম, যা আপনার প্রশাসক বদলাতে "
+"পারেন। আপনার প্রতিষ্ঠান ও বাংলাদেশ ব্যাংকের নিয়ম মেনে চলুন।"
+
+#: .\loans\templates\loans\about.html:69
+msgid "Always confirm income and CIB information from documents."
+msgstr "আয় ও সিআইবি তথ্য সবসময় কাগজপত্র দেখে নিশ্চিত করুন।"
+
+#: .\loans\templates\loans\base.html:7
+msgid ""
+"Loan default risk check for Bangladeshi banks, NBFIs and microfinance "
+"lenders. Plain answers, an estimated chance of default and the reasons "
+"behind it."
+msgstr ""
+"বাংলাদেশের ব্যাংক, আর্থিক প্রতিষ্ঠান ও ক্ষুদ্রঋণ প্রতিষ্ঠানের জন্য ঋণ খেলাপি"
+" ঝুঁকি যাচাই। সহজ প্রশ্ন, খেলাপি হওয়ার আনুমানিক সম্ভাবনা এবং তার কারণ।"
+
+#: .\loans\templates\loans\base.html:18
+msgid "Skip to content"
+msgstr "মূল অংশে যান"
+
+#: .\loans\templates\loans\base.html:23
+msgid ""
+"Saved assessments are stored temporarily on this server and may be lost when"
+" it restarts. Connect a database (DATABASE_URL) to keep them."
+msgstr ""
+"সংরক্ষিত মূল্যায়নগুলো এই সার্ভারে অস্থায়ীভাবে রাখা আছে এবং রিস্টার্ট হলে "
+"হারিয়ে যেতে পারে। স্থায়ীভাবে রাখতে একটি ডেটাবেস (DATABASE_URL) যুক্ত করুন।"
+
+#: .\loans\templates\loans\check.html:7
+msgid ""
+"Fill in what the applicant and the CIB report tell you. The result shows the"
+" chance of default, the reasons, and safer amounts."
+msgstr ""
+"আবেদনকারী ও সিআইবি রিপোর্ট যা বলে তা পূরণ করুন। ফলাফলে খেলাপি হওয়ার "
+"সম্ভাবনা, তার কারণ এবং নিরাপদ পরিমাণ দেখাবে।"
+
+#: .\loans\templates\loans\check.html:12
+msgid "Some answers need fixing"
+msgstr "কিছু উত্তর ঠিক করতে হবে"
+
+#: .\loans\templates\loans\check.html:14
+msgid "The boxes with a red border show what to change."
+msgstr "লাল দাগের ঘরগুলোতে কী বদলাতে হবে তা দেখানো আছে।"
+
+#: .\loans\templates\loans\check.html:20
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:123
+#: .\loans\views.py:139 .\loans\views.py:251
+msgid "Applicant"
+msgstr "আবেদনকারী"
+
+#: .\loans\templates\loans\check.html:21
+msgid "Saved with the assessment so you can find it later."
+msgstr "মূল্যায়নের সাথে সংরক্ষিত হবে, যাতে পরে খুঁজে পান।"
+
+#: .\loans\templates\loans\check.html:21
+msgid "Not saved. Sign in to keep a record."
+msgstr "সংরক্ষিত হবে না। রেকর্ড রাখতে সাইন ইন করুন।"
+
+#: .\loans\templates\loans\check.html:31
+msgid "See the risk"
+msgstr "ঝুঁকি দেখুন"
+
+#: .\loans\templates\loans\check.html:32
+msgid "The result is saved to your assessments."
+msgstr "ফলাফলটি আপনার মূল্যায়নসমূহে সংরক্ষিত হবে।"
+
+#: .\loans\templates\loans\check.html:32
+msgid "Nothing is stored. You can type Bangla or English digits."
+msgstr "কিছুই সংরক্ষিত হয় না। বাংলা বা ইংরেজি অঙ্কে লিখতে পারেন।"
+
+#: .\loans\templates\loans\dashboard.html:6
+#: .\loans\templates\loans\result.html:6
+msgid "All assessments"
+msgstr "সব মূল্যায়ন"
+
+#: .\loans\templates\loans\dashboard.html:6
+msgid "My assessments"
+msgstr "আমার মূল্যায়নসমূহ"
+
+#: .\loans\templates\loans\dashboard.html:7
+#, python-format
+msgid "%(shown)s assessment is waiting for a decision."
+msgid_plural "%(shown)s assessments are waiting for a decision."
+msgstr[0] "%(shown)sটি মূল্যায়ন সিদ্ধান্তের অপেক্ষায়।"
+msgstr[1] "%(shown)sটি মূল্যায়ন সিদ্ধান্তের অপেক্ষায়।"
+
+#: .\loans\templates\loans\dashboard.html:7
+#, python-format
+msgid "The oldest is from %(d)s."
+msgstr "সবচেয়ে পুরোনোটি %(d)s তারিখের।"
+
+#: .\loans\templates\loans\dashboard.html:7
+msgid "Every assessment has a decision."
+msgstr "প্রতিটি মূল্যায়নের সিদ্ধান্ত হয়ে গেছে।"
+
+#: .\loans\templates\loans\dashboard.html:14
+msgid "Average chance of default"
+msgstr "খেলাপির গড় সম্ভাবনা"
+
+#: .\loans\templates\loans\dashboard.html:15
+msgid "High or very high risk"
+msgstr "উচ্চ বা অতি উচ্চ ঝুঁকি"
+
+#: .\loans\templates\loans\dashboard.html:16
+msgid "Waiting for a decision"
+msgstr "সিদ্ধান্তের অপেক্ষায়"
+
+#: .\loans\templates\loans\dashboard.html:21
+msgid "Risk mix"
+msgstr "ঝুঁকির বিন্যাস"
+
+#: .\loans\templates\loans\dashboard.html:22
+#: .\loans\templates\loans\dashboard.html:26
+#: .\loans\templates\loans\result.html:54
+msgid "Low"
+msgstr "কম"
+
+#: .\loans\templates\loans\dashboard.html:22
+#: .\loans\templates\loans\dashboard.html:27
+#: .\loans\templates\loans\result.html:54
+msgid "Medium"
+msgstr "মাঝারি"
+
+#: .\loans\templates\loans\dashboard.html:22
+#: .\loans\templates\loans\dashboard.html:28
+#: .\loans\templates\loans\result.html:54
+msgid "High"
+msgstr "উচ্চ"
+
+#: .\loans\templates\loans\dashboard.html:22
+#: .\loans\templates\loans\dashboard.html:29
+#: .\loans\templates\loans\result.html:54
+msgid "Very high"
+msgstr "অতি উচ্চ"
+
+#: .\loans\templates\loans\dashboard.html:35
+msgid "Search name or file no."
+msgstr "নাম বা ফাইল নম্বর খুঁজুন"
+
+#: .\loans\templates\loans\dashboard.html:36
+msgid "Risk band"
+msgstr "ঝুঁকির স্তর"
+
+#: .\loans\templates\loans\dashboard.html:37
+msgid "All bands"
+msgstr "সব স্তর"
+
+#: .\loans\templates\loans\dashboard.html:40
+msgid "All decisions"
+msgstr "সব সিদ্ধান্ত"
+
+#: .\loans\templates\loans\dashboard.html:42
+msgid "Apply"
+msgstr "দেখান"
+
+#: .\loans\templates\loans\dashboard.html:43
+msgid "Clear"
+msgstr "মুছুন"
+
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:251
+msgid "Date"
+msgstr "তারিখ"
+
+#: .\loans\templates\loans\dashboard.html:49
+msgid "Amount"
+msgstr "পরিমাণ"
+
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:252
+msgid "Purpose"
+msgstr "উদ্দেশ্য"
+
+#: .\loans\templates\loans\dashboard.html:49
+msgid "Chance of default"
+msgstr "খেলাপির সম্ভাবনা"
+
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:253
+msgid "Officer"
+msgstr "কর্মকর্তা"
+
+#: .\loans\templates\loans\dashboard.html:66
+msgid "Newer"
+msgstr "নতুনগুলো"
+
+#: .\loans\templates\loans\dashboard.html:67
+#, python-format
+msgid "Page %(n)s of %(total)s"
+msgstr "পাতা %(n)s / %(total)s"
+
+#: .\loans\templates\loans\dashboard.html:68
+msgid "Older"
+msgstr "পুরোনোগুলো"
+
+#: .\loans\templates\loans\dashboard.html:70
+msgid "Download these as a spreadsheet (CSV)"
+msgstr "এগুলো স্প্রেডশিট (CSV) হিসেবে ডাউনলোড করুন"
+
+#: .\loans\templates\loans\dashboard.html:73
+msgid "No assessments match these filters."
+msgstr "এই ফিল্টারে কোনো মূল্যায়ন নেই।"
+
+#: .\loans\templates\loans\dashboard.html:73
+msgid "Clear the filters"
+msgstr "ফিল্টার মুছুন"
+
+#: .\loans\templates\loans\dashboard.html:74
+msgid "No assessments yet"
+msgstr "এখনো কোনো মূল্যায়ন নেই"
+
+#: .\loans\templates\loans\dashboard.html:74
+msgid ""
+"Each loan you check while signed in is kept here with its score, reasons and"
+" your decision."
+msgstr ""
+"সাইন ইন অবস্থায় যাচাই করা প্রতিটি ঋণ এখানে স্কোর, কারণ ও আপনার সিদ্ধান্তসহ "
+"থাকে।"
+
+#: .\loans\templates\loans\dashboard.html:74
+msgid "Check your first loan"
+msgstr "প্রথম ঋণটি যাচাই করুন"
+
+#: .\loans\templates\loans\home.html:2
+msgid "Loan default risk check for Bangladesh"
+msgstr "বাংলাদেশের জন্য ঋণ খেলাপি ঝুঁকি যাচাই"
+
+#: .\loans\templates\loans\home.html:8
+msgid ""
+"A default-risk check for banks, NBFIs and microfinance lenders in "
+"Bangladesh. Type in the applicant’s answers and see the chance of default, "
+"the reasons, and a safer amount."
+msgstr ""
+"বাংলাদেশের ব্যাংক, আর্থিক প্রতিষ্ঠান ও ক্ষুদ্রঋণ প্রতিষ্ঠানের জন্য খেলাপি "
+"ঝুঁকি যাচাই। আবেদনকারীর উত্তরগুলো লিখুন, দেখুন খেলাপি হওয়ার সম্ভাবনা, তার "
+"কারণ এবং নিরাপদ পরিমাণ।"
+
+#: .\loans\templates\loans\home.html:10
+msgid ""
+"Free to use. No sign-in needed, and nothing is stored unless an officer "
+"signs in."
+msgstr ""
+"বিনামূল্যে ব্যবহার করুন। সাইন ইন লাগে না, আর কর্মকর্তা সাইন ইন না করলে কিছুই"
+" সংরক্ষিত হয় না।"
+
+#: .\loans\templates\loans\home.html:21
+msgid "Know before"
+msgstr "আগে ঝুঁকি,"
+
+#: .\loans\templates\loans\home.html:21
+msgid "you lend."
+msgstr "পরে ঋণ।"
+
+#: .\loans\templates\loans\home.html:23
+msgid ""
+"finished loans the model learned from, each marked repaid or not repaid."
+msgstr ""
+"সমাপ্ত ঋণ থেকে মডেলটি শিখেছে, প্রতিটি পরিশোধিত বা অপরিশোধিত হিসেবে চিহ্নিত।"
+
+#: .\loans\templates\loans\home.html:24
+msgid "Example result"
+msgstr "নমুনা ফলাফল"
+
+#: .\loans\templates\loans\home.html:28
+#, python-format
+msgid "%(amount)s over %(months)s months"
+msgstr "%(months)s মাসে %(amount)s"
+
+#: .\loans\templates\loans\home.html:33 .\loans\templates\loans\home.html:100
+#: .\loans\templates\loans\result.html:62
+msgid "Monthly instalment (EMI)"
+msgstr "মাসিক কিস্তি (ইএমআই)"
+
+#: .\loans\templates\loans\home.html:34 .\loans\templates\loans\home.html:101
+#: .\loans\templates\loans\result.html:63
+msgid "All instalments after this loan"
+msgstr "এই ঋণসহ মোট কিস্তি"
+
+#: .\loans\templates\loans\home.html:34 .\loans\templates\loans\result.html:62
+#: .\loans\templates\loans\result.html:65
+#, python-format
+msgid "%(p)s%% of income"
+msgstr "আয়ের %(p)s%%"
+
+#: .\loans\templates\loans\home.html:35 .\loans\templates\loans\result.html:95
+msgid "Largest amount at low risk"
+msgstr "কম ঝুঁকিতে সর্বোচ্চ পরিমাণ"
+
+#: .\loans\templates\loans\home.html:46
+msgid "A morning’s files"
+msgstr "এক সকালের ফাইল"
+
+#: .\loans\templates\loans\home.html:47
+msgid ""
+"Seven example applicants, scored by the real model. The people are made up; "
+"every figure is what Loanrisk returns for them."
+msgstr ""
+"সাতজন নমুনা আবেদনকারী, আসল মডেলে যাচাই করা। মানুষগুলো কাল্পনিক; প্রতিটি "
+"সংখ্যা লোনরিস্ক তাদের জন্য যা দেয় তাই।"
+
+#: .\loans\templates\loans\home.html:57 .\loans\templates\loans\home.html:71
+#, python-format
+msgid "%(m)s mo"
+msgstr "%(m)s মাস"
+
+#: .\loans\templates\loans\home.html:61 .\loans\templates\loans\result.html:72
+msgid "Pushing risk up"
+msgstr "ঝুঁকি বাড়াচ্ছে"
+
+#: .\loans\templates\loans\home.html:62 .\loans\templates\loans\result.html:74
+msgid "Bringing risk down"
+msgstr "ঝুঁকি কমাচ্ছে"
+
+#: .\loans\templates\loans\home.html:63
+msgid "Safer"
+msgstr "নিরাপদ পথ"
+
+#: .\loans\templates\loans\home.html:63
+#, python-format
+msgid "a loan of up to %(amount)s on the same terms stays at low risk."
+msgstr "একই শর্তে %(amount)s পর্যন্ত ঋণ কম ঝুঁকিতে থাকে।"
+
+#: .\loans\templates\loans\home.html:79
+#, python-format
+msgid ""
+"Every row above is a live result, computed when this page loaded. <a "
+"href=\"%(check_url)s\">Check one of your own files</a> the same way."
+msgstr ""
+"ওপরের প্রতিটি সারি সরাসরি ফলাফল, পাতাটি খোলার সময় হিসাব করা। একইভাবে <a "
+"href=\"%(check_url)s\">আপনার নিজের একটি ফাইল যাচাই করুন</a>।"
+
+#: .\loans\templates\loans\home.html:84
+msgid "Three steps, one page."
+msgstr "তিন ধাপ, এক পাতা।"
+
+#: .\loans\templates\loans\home.html:85
+#, python-format
+msgid "How a check works, shown with %(name)s’s file."
+msgstr "%(name)s-এর ফাইল দিয়ে দেখানো, যাচাই কীভাবে কাজ করে।"
+
+#: .\loans\templates\loans\home.html:89
+msgid "You type what the applicant and the CIB report tell you."
+msgstr "আবেদনকারী ও সিআইবি রিপোর্ট যা বলে, আপনি তা লেখেন।"
+
+#: .\loans\templates\loans\home.html:92
+#, python-format
+msgid "Interest rate (%% per year)"
+msgstr "সুদের হার (%% বার্ষিক)"
+
+#: .\loans\templates\loans\home.html:107
+msgid "It estimates the chance of default, and says why."
+msgstr "এটি খেলাপি হওয়ার সম্ভাবনা হিসাব করে, এবং কারণ বলে।"
+
+#: .\loans\templates\loans\home.html:117
+#: .\loans\templates\loans\result.html:50
+#, python-format
+msgid "Riskier than %(p)s%% of 1.3 million past borrowers"
+msgstr "১৩ লাখ পূর্ববর্তী ঋণগ্রহীতার %(p)s%%-এর চেয়ে বেশি ঝুঁকিপূর্ণ"
+
+#: .\loans\templates\loans\home.html:123
+msgid "And it shows what would make the loan safer."
+msgstr "আর দেখায়, কী করলে ঋণটি নিরাপদ হবে।"
+
+#: .\loans\templates\loans\home.html:126
+#: .\loans\templates\loans\result.html:83
+msgid "Option"
+msgstr "বিকল্প"
+
+#: .\loans\templates\loans\home.html:126
+#: .\loans\templates\loans\result.html:83 .\loans\views.py:252
+msgid "EMI"
+msgstr "ইএমআই"
+
+#: .\loans\templates\loans\home.html:126
+#: .\loans\templates\loans\result.html:83
+msgid "Risk"
+msgstr "ঝুঁকি"
+
+#: .\loans\templates\loans\home.html:128
+#: .\loans\templates\loans\result.html:85
+msgid "As requested"
+msgstr "যেমন চাওয়া হয়েছে"
+
+#: .\loans\templates\loans\home.html:138
+#, python-format
+msgid ""
+"<span class=\"step\">Tested on</span> <span class=\"step\">%(n)s "
+"loans</span> <span class=\"step\">it never saw.</span>"
+msgstr ""
+"<span class=\"step\">আগে না-দেখা</span> <span class=\"step\">%(n)sটি "
+"ঋণে</span> <span class=\"step\">পরীক্ষিত।</span>"
+
+#: .\loans\templates\loans\home.html:139
+msgid "A shopkeeper behind his counter in Bangladesh"
+msgstr "বাংলাদেশে দোকানের কাউন্টারে এক দোকানি"
+
+#: .\loans\templates\loans\home.html:139
+msgid "A shopkeeper in Bangladesh."
+msgstr "বাংলাদেশের এক দোকানি।"
+
+#: .\loans\templates\loans\home.html:152
+#, python-format
+msgid ""
+"The bands sort borrowers the right way: each one defaulted more often than "
+"the one before. Pick one borrower who repaid and one who did not, and the "
+"model gives the second the higher score %(auc)s times out of 100. That makes"
+" it a useful second opinion, not a verdict."
+msgstr ""
+"স্তরগুলো ঋণগ্রহীতাদের ঠিক ক্রমে সাজায়: প্রতিটি স্তরে খেলাপি আগেরটির চেয়ে "
+"বেশি। যিনি পরিশোধ করেছেন আর যিনি করেননি, এমন দুজনকে বেছে নিলে ১০০ বারে "
+"%(auc)s বার মডেল দ্বিতীয়জনকে বেশি স্কোর দেয়। তাই এটি কাজের দ্বিতীয় মত, "
+"চূড়ান্ত রায় নয়।"
+
+#: .\loans\templates\loans\home.html:156
+msgid "Questions officers ask"
+msgstr "কর্মকর্তারা যা জানতে চান"
+
+#: .\loans\templates\loans\home.html:157
+msgid "Is this a credit score?"
+msgstr "এটা কি ক্রেডিট স্কোর?"
+
+#: .\loans\templates\loans\home.html:157
+msgid ""
+"No. It estimates the chance that this loan, on these terms, ends in default."
+" The same person can get a different result for a smaller amount or a longer"
+" period, which is why the page also shows safer options."
+msgstr ""
+"না। এটি হিসাব করে, এই শর্তে এই ঋণটি খেলাপি হওয়ার সম্ভাবনা কত। একই মানুষ কম "
+"পরিমাণ বা দীর্ঘ মেয়াদে ভিন্ন ফল পেতে পারেন, তাই পাতায় নিরাপদ বিকল্পও "
+"দেখানো হয়।"
+
+#: .\loans\templates\loans\home.html:158
+msgid "Why trust a model trained on loans from abroad?"
+msgstr "বিদেশি ঋণে শেখা মডেলে কেন আস্থা রাখবেন?"
+
+#: .\loans\templates\loans\home.html:158
+msgid ""
+"No public Bangladeshi loan records of this size exist, so the model learned "
+"from 1.3 million finished US personal loans. It only uses answers that mean "
+"the same in any country: instalment against income, loan size against "
+"income, and the credit history a CIB report shows. When an answer is outside"
+" what it learned from, the result says so."
+msgstr ""
+"এত বড় আকারের কোনো উন্মুক্ত বাংলাদেশি ঋণ-তথ্য নেই, তাই মডেলটি যুক্তরাষ্ট্রের"
+" ১৩ লাখ সমাপ্ত ব্যক্তিগত ঋণ থেকে শিখেছে। এটি শুধু সেই উত্তরগুলো ব্যবহার করে "
+"যেগুলোর অর্থ সব দেশে একই: আয়ের তুলনায় কিস্তি, আয়ের তুলনায় ঋণের আকার, আর "
+"সিআইবি রিপোর্টে থাকা ঋণ ইতিহাস। কোনো উত্তর তার শেখা সীমার বাইরে গেলে ফলাফলে "
+"তা জানানো হয়।"
+
+#: .\loans\templates\loans\home.html:159
+msgid "Does it replace the CIB report?"
+msgstr "এটা কি সিআইবি রিপোর্টের বিকল্প?"
+
+#: .\loans\templates\loans\home.html:159
+msgid ""
+"No. The CIB report is one of its inputs: late payments, court cases, write-"
+"offs and recent applications come from it. Confirm income and CIB details "
+"from documents, and follow your institution’s and Bangladesh Bank’s rules."
+msgstr ""
+"না। সিআইবি রিপোর্ট এর একটি উপাদান: দেরিতে কিস্তি, মামলা, অবলোপন ও সাম্প্রতিক"
+" আবেদন সেখান থেকেই আসে। আয় ও সিআইবি তথ্য কাগজপত্র দেখে নিশ্চিত করুন, এবং "
+"আপনার প্রতিষ্ঠান ও বাংলাদেশ ব্যাংকের নিয়ম মেনে চলুন।"
+
+#: .\loans\templates\loans\home.html:160
+msgid "Is the applicant’s information stored?"
+msgstr "আবেদনকারীর তথ্য কি সংরক্ষিত হয়?"
+
+#: .\loans\templates\loans\home.html:160
+msgid ""
+"Not unless an officer is signed in. Signed-in officers keep their own "
+"assessments and decisions; each officer sees only their own, and an "
+"administrator sees all of them."
+msgstr ""
+"কর্মকর্তা সাইন ইন না করলে নয়। সাইন ইন করা কর্মকর্তারা নিজেদের মূল্যায়ন ও "
+"সিদ্ধান্ত রাখেন; প্রত্যেকে শুধু নিজেরগুলো দেখেন, আর প্রশাসক সবগুলো দেখেন।"
+
+#: .\loans\templates\loans\home.html:161
+msgid "Can I use it in Bangla?"
+msgstr "বাংলায় কি ব্যবহার করা যায়?"
+
+#: .\loans\templates\loans\home.html:161
+msgid ""
+"Yes. Every page, result and reason is available in Bangla and English. Use "
+"the language link at the top of any page; you can type numbers with Bangla "
+"or English digits."
+msgstr ""
+"হ্যাঁ। প্রতিটি পাতা, ফলাফল ও কারণ বাংলা ও ইংরেজিতে আছে। যেকোনো পাতার ওপরের "
+"ভাষার লিংক ব্যবহার করুন; সংখ্যা বাংলা বা ইংরেজি অঙ্কে লিখতে পারেন।"
+
+#: .\loans\templates\loans\home.html:170
+#, python-format
+msgid ""
+"Have a file on your desk? <a href=\"%(check_url)s\">Check it now</a>. It "
+"takes about two minutes."
+msgstr ""
+"টেবিলে কোনো ফাইল পড়ে আছে? <a href=\"%(check_url)s\">এখনই যাচাই করুন</a>। "
+"মাত্র দুই মিনিট লাগে।"
+
+#: .\loans\templates\loans\home.html:171
+msgid ""
+"No sign-in and nothing stored. Officers who sign in keep every assessment, "
+"its reasons and the decision."
+msgstr ""
+"সাইন ইন লাগে না, কিছু সংরক্ষিতও হয় না। সাইন ইন করা কর্মকর্তারা প্রতিটি "
+"মূল্যায়ন, তার কারণ ও সিদ্ধান্ত রেখে দিতে পারেন।"
+
+#: .\loans\templates\loans\result.html:2
+#, python-format
+msgid "Risk result: %(name)s"
+msgstr "ঝুঁকির ফলাফল: %(name)s"
+
+#: .\loans\templates\loans\result.html:5
+msgid "Page"
+msgstr "পাতা"
+
+#: .\loans\templates\loans\result.html:7
+msgid "Back to the saved assessment"
+msgstr "সংরক্ষিত মূল্যায়নে ফিরে যান"
+
+#: .\loans\templates\loans\result.html:14
+#, python-format
+msgid "%(amount)s over %(months)s months at %(rate)s%% a year"
+msgstr "%(months)s মাসে %(amount)s, বার্ষিক %(rate)s%% সুদে"
+
+#: .\loans\templates\loans\result.html:14
+msgid "File"
+msgstr "ফাইল"
+
+#: .\loans\templates\loans\result.html:21
+msgid "What-if result"
+msgstr "বিকল্প হিসাবের ফলাফল"
+
+#: .\loans\templates\loans\result.html:21
+msgid "not saved"
+msgstr "সংরক্ষিত নয়"
+
+#: .\loans\templates\loans\result.html:23
+msgid "Before"
+msgstr "আগে"
+
+#: .\loans\templates\loans\result.html:25
+msgid "After"
+msgstr "পরে"
+
+#: .\loans\templates\loans\result.html:29
+msgid "No numbers were changed."
+msgstr "কোনো সংখ্যা বদলানো হয়নি।"
+
+#: .\loans\templates\loans\result.html:33
+msgid "Save these numbers as a new assessment"
+msgstr "এই সংখ্যাগুলো নতুন মূল্যায়ন হিসেবে সংরক্ষণ করুন"
+
+#: .\loans\templates\loans\result.html:39
+#, python-format
+msgid ""
+"This assessment was scored with an earlier model (%(v)s). The score is the "
+"one saved at the time; the options below use the current model."
+msgstr ""
+"এই মূল্যায়নটি আগের একটি মডেলে (%(v)s) করা। স্কোরটি তখন যা সংরক্ষিত হয়েছিল "
+"তাই; নিচের বিকল্পগুলো বর্তমান মডেলে হিসাব করা।"
+
+#: .\loans\templates\loans\result.html:41
+msgid "Read with care"
+msgstr "সতর্কতার সাথে পড়ুন"
+
+#: .\loans\templates\loans\result.html:47
+msgid "Estimated chance of default"
+msgstr "খেলাপি হওয়ার আনুমানিক সম্ভাবনা"
+
+#: .\loans\templates\loans\result.html:60
+msgid "Repayment"
+msgstr "পরিশোধ"
+
+#: .\loans\templates\loans\result.html:63
+#, python-format
+msgid "Limit %(l)s%% of income"
+msgstr "সীমা আয়ের %(l)s%%"
+
+#: .\loans\templates\loans\result.html:64
+msgid "within the limit"
+msgstr "সীমার মধ্যে"
+
+#: .\loans\templates\loans\result.html:64
+msgid "above the limit"
+msgstr "সীমার বেশি"
+
+#: .\loans\templates\loans\result.html:65
+msgid "Current instalments"
+msgstr "বর্তমান কিস্তি"
+
+#: .\loans\templates\loans\result.html:66
+msgid "Loan size"
+msgstr "ঋণের আকার"
+
+#: .\loans\templates\loans\result.html:66
+msgid "compared with income"
+msgstr "আয়ের তুলনায়"
+
+#: .\loans\templates\loans\result.html:66
+#, python-format
+msgid "%(m)s%% of a year’s income"
+msgstr "এক বছরের আয়ের %(m)s%%"
+
+#: .\loans\templates\loans\result.html:71
+msgid "Why this score"
+msgstr "কেন এই স্কোর"
+
+#: .\loans\templates\loans\result.html:76
+msgid ""
+"Every answer is close to a typical borrower, so no single factor stands out."
+msgstr ""
+"প্রতিটি উত্তর সাধারণ ঋণগ্রহীতার কাছাকাছি, তাই আলাদা করে কোনো কারণ চোখে পড়ে "
+"না।"
+
+#: .\loans\templates\loans\result.html:80
+msgid "Safer options"
+msgstr "নিরাপদ বিকল্প"
+
+#: .\loans\templates\loans\result.html:80
+msgid "same rate unless stated"
+msgstr "উল্লেখ না থাকলে একই হার"
+
+#: .\loans\templates\loans\result.html:95
+#: .\loans\templates\loans\result.html:96
+msgid "not reachable by amount alone"
+msgstr "শুধু পরিমাণ কমিয়ে সম্ভব নয়"
+
+#: .\loans\templates\loans\result.html:96
+msgid "Largest amount at medium risk or lower"
+msgstr "মাঝারি বা কম ঝুঁকিতে সর্বোচ্চ পরিমাণ"
+
+#: .\loans\templates\loans\result.html:97
+#, python-format
+msgid "Largest amount within the %(l)s%% limit"
+msgstr "%(l)s%% সীমার মধ্যে সর্বোচ্চ পরিমাণ"
+
+#: .\loans\templates\loans\result.html:97
+msgid "none: current instalments already use the limit"
+msgstr "নেই: বর্তমান কিস্তিতেই সীমা পূর্ণ"
+
+#: .\loans\templates\loans\result.html:99
+msgid "Amounts are rounded down to the nearest ৳1,000."
+msgstr "পরিমাণগুলো নিচের দিকে নিকটতম ৳১,০০০-এ মেলানো হয়েছে।"
+
+#: .\loans\templates\loans\result.html:103
+msgid "Try different numbers"
+msgstr "অন্য সংখ্যা দিয়ে দেখুন"
+
+#: .\loans\templates\loans\result.html:103
+msgid "nothing is saved"
+msgstr "কিছুই সংরক্ষিত হয় না"
+
+#: .\loans\templates\loans\result.html:104
+msgid "Please correct the highlighted numbers."
+msgstr "চিহ্নিত সংখ্যাগুলো ঠিক করুন।"
+
+#: .\loans\templates\loans\result.html:112
+msgid "Recalculate"
+msgstr "আবার হিসাব করুন"
+
+#: .\loans\templates\loans\result.html:119
+msgid "Current"
+msgstr "বর্তমান"
+
+#: .\loans\templates\loans\result.html:124
+msgid "Record decision"
+msgstr "সিদ্ধান্ত লিখুন"
+
+#: .\loans\templates\loans\result.html:128
+msgid "Answers given"
+msgstr "দেওয়া উত্তর"
+
+#: .\loans\templates\loans\result.html:130 .\loans\views.py:252
+msgid "Monthly income"
+msgstr "মাসিক আয়"
+
+#: .\loans\templates\loans\result.html:138
+msgid "Checked by"
+msgstr "যাচাই করেছেন"
+
+#: .\loans\templates\loans\result.html:144
+#, python-format
+msgid ""
+"This result was not saved. <a href=\"%(login_url)s\">Sign in</a> to keep "
+"assessments and record decisions."
+msgstr ""
+"এই ফলাফল সংরক্ষিত হয়নি। মূল্যায়ন রাখতে ও সিদ্ধান্ত লিখতে <a "
+"href=\"%(login_url)s\">সাইন ইন করুন</a>।"
+
+#: .\loans\templates\loans\result.html:146
+msgid "To print or keep a PDF copy, press Ctrl+P."
+msgstr "প্রিন্ট বা পিডিএফ কপি রাখতে Ctrl+P চাপুন।"
+
+#: .\loans\templates\loans\too_many.html:2
+msgid "Too many requests"
+msgstr "অনেক বেশি অনুরোধ"
+
+#: .\loans\templates\loans\too_many.html:4
+msgid "Please wait a few minutes"
+msgstr "কয়েক মিনিট অপেক্ষা করুন"
+
+#: .\loans\templates\loans\too_many.html:5
+msgid ""
+"Too many checks were sent from this connection in a short time. Try again in"
+" about ten minutes."
+msgstr ""
+"অল্প সময়ে এই সংযোগ থেকে অনেক বেশি যাচাই পাঠানো হয়েছে। প্রায় দশ মিনিট পরে "
+"আবার চেষ্টা করুন।"
+
+#: .\loans\templates\loans\too_many.html:6
+msgid "Back to the home page"
+msgstr "হোম পাতায় ফিরে যান"
+
+#: .\loans\templates\registration\login.html:7
+msgid "Every file, with its reasons."
+msgstr "প্রতিটি ফাইল, কারণসহ।"
+
+#: .\loans\templates\registration\login.html:8
+msgid ""
+"Signed-in officers keep each assessment, record the decision, and download "
+"the list for the credit committee. Each officer sees only their own files."
+msgstr ""
+"সাইন ইন করা কর্মকর্তারা প্রতিটি মূল্যায়ন রাখেন, সিদ্ধান্ত লেখেন এবং ঋণ "
+"কমিটির জন্য তালিকা ডাউনলোড করেন। প্রত্যেক কর্মকর্তা শুধু নিজের ফাইল দেখেন।"
+
+#: .\loans\templates\registration\login.html:12
+msgid "Check a loan without signing in"
+msgstr "সাইন ইন ছাড়াই ঋণ যাচাই করুন"
+
+#: .\loans\templates\registration\login.html:16
+msgid "Use the username your administrator gave you."
+msgstr "প্রশাসক আপনাকে যে সদস্যনাম দিয়েছেন তা ব্যবহার করুন।"
+
+#: .\loans\templates\registration\login.html:17
+msgid "The username or password is not correct. Both are case-sensitive."
+msgstr ""
+"সদস্যনাম বা পাসওয়ার্ড ঠিক নয়। দুটোতেই বড় ও ছোট হাতের অক্ষর আলাদা ধরা হয়।"
+
+#: .\loans\templates\registration\login.html:18
+msgid "Your account cannot open that page."
+msgstr "আপনার অ্যাকাউন্ট দিয়ে ওই পাতা খোলা যায় না।"
+
+#: .\loans\templates\registration\login.html:23
+msgid ""
+"No account? Ask your branch administrator. Accounts are created in the admin"
+" panel; there is no public sign-up."
+msgstr ""
+"অ্যাকাউন্ট নেই? আপনার শাখার প্রশাসককে বলুন। অ্যাকাউন্ট অ্যাডমিন প্যানেলে "
+"তৈরি হয়; সবার জন্য খোলা সাইন-আপ নেই।"
+
+#: .\loans\views.py:117
+msgid "Assessment saved."
+msgstr "মূল্যায়ন সংরক্ষিত হয়েছে।"
+
+#: .\loans\views.py:136
+msgid "The original answers were missing. Please start a new check."
+msgstr "আগের উত্তরগুলো পাওয়া যায়নি। নতুন করে যাচাই শুরু করুন।"
+
+#: .\loans\views.py:189
+msgid "Decision recorded."
+msgstr "সিদ্ধান্ত লেখা হয়েছে।"
+
+#: .\loans\views.py:251
+msgid "Reference"
+msgstr "রেফারেন্স"
+
+#: .\loans\views.py:251
+msgid "Loan amount"
+msgstr "ঋণের পরিমাণ"
+
+#: .\loans\views.py:251
+msgid "Rate %"
+msgstr "হার %"
+
+#: .\loans\views.py:251
+msgid "Months"
+msgstr "মাস"
+
+#: .\loans\views.py:252
+msgid "Default risk %"
+msgstr "খেলাপি ঝুঁকি %"

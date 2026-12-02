@@ -62,6 +62,8 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'loans.preferences.RememberLanguage',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -108,7 +110,10 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'home'
 
-LANGUAGE_CODE = 'en-us'
+# English at /, Bangla at /bn/ (see core/urls.py)
+LANGUAGE_CODE = 'en'
+LANGUAGES = [('en', 'English'), ('bn', 'বাংলা')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'Asia/Dhaka'
 USE_I18N = True
 USE_TZ = True

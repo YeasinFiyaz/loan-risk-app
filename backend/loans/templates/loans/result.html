@@ -1,178 +1,148 @@
-{% extends 'loans/base.html' %}{% load money %}
-{% block title %}Risk result: {{ name }}{% endblock %}
+{% extends 'loans/base.html' %}{% load i18n money %}
+{% block title %}{% blocktranslate %}Risk result: {{ name }}{% endblocktranslate %}{% endblock %}
 {% block content %}
 {% with b=result.band|band_class %}
+<nav class="crumbs no-print" aria-label="{% translate 'Page' %}">
+  {% if saved %}<a href="{% url 'dashboard' %}">&larr; {% translate 'All assessments' %}</a>{% endif %}
+  {% if source_id %}<a href="{% url 'assessment' source_id %}">&larr; {% translate 'Back to the saved assessment' %}</a>{% endif %}
+  <a href="{% url 'check' %}">{% translate 'New check' %}</a>
+</nav>
 
-<div class="actions no-print" style="margin-bottom:16px">
-  {% if saved %}<a href="{% url 'dashboard' %}">&larr; All assessments</a>{% endif %}
-  {% if source_id %}<a href="{% url 'assessment' source_id %}">&larr; Back to the saved assessment</a>{% endif %}
-  <a href="{% url 'check' %}">New check</a>
+<div class="title-row">
+  <div>
+    <h1>{{ name }}</h1>
+    <p class="finding">{% blocktranslate with amount=inputs.loan_amount|taka months=inputs.tenure_months|plain rate=inputs.interest_rate|plain %}{{ amount }} over {{ months }} months at {{ rate }}% a year{% endblocktranslate %} · {{ purpose_label }}{% if saved.reference %} · {% translate 'File' %} {{ saved.reference }}{% endif %}{% if saved %} · {{ saved.created_at|date:"j M Y, g:i A"|digits }}{% endif %}</p>
+  </div>
+  {% if saved %}<span class="tag neutral">{{ saved.get_decision_display }}</span>{% endif %}
 </div>
 
 {% if compare %}
-<div class="card">
-  <h2>What-if result (not saved)</h2>
+<section class="panel" style="margin-bottom:20px" aria-labelledby="cmp">
+  <h2 id="cmp">{% translate 'What-if result' %} <small>{% translate 'not saved' %}</small></h2>
   <div class="compare">
-    <span>Before: <strong>{{ compare.percent }}%</strong> <span class="pill {{ compare.band|band_class }}">{{ compare.band_label }}</span></span>
-    <span class="arrow" aria-hidden="true">&rarr;</span>
-    <span>After: <strong>{{ result.percent }}%</strong> <span class="pill {{ b }}">{{ result.band_label }}</span></span>
+    <span>{% translate 'Before' %} <b class="fig {{ compare.band|band_class }}">{{ compare.percent|num:1 }}%</b> <span class="tag {{ compare.band|band_class }}">{{ compare.band_label }}</span></span>
+    <span aria-hidden="true">&rarr;</span>
+    <span>{% translate 'After' %} <b class="fig {{ b }}">{{ result.percent|num:1 }}%</b> <span class="tag {{ b }}">{{ result.band_label }}</span></span>
   </div>
   {% if changes %}
-    <ul style="margin:12px 0 0">
-      {% for label, old, new in changes %}<li>{{ label }}: {{ old }} &rarr; <strong>{{ new }}</strong></li>{% endfor %}
-    </ul>
-  {% else %}
-    <p class="muted" style="margin-top:8px">No numbers were changed.</p>
-  {% endif %}
+    <ul class="changes">{% for label, old, new in changes %}<li>{{ label }}: {{ old }} &rarr; <strong>{{ new }}</strong></li>{% endfor %}</ul>
+  {% else %}<p style="margin:10px 0 0">{% translate 'No numbers were changed.' %}</p>{% endif %}
   {% if save_form and user.is_authenticated %}
-    <form method="post" action="{% url 'check' %}" class="no-print" style="margin-top:14px">
+    <form method="post" action="{% url 'check' %}" class="no-print" style="margin-top:16px">
       {% csrf_token %}{% for f in save_form %}{{ f.as_hidden }}{% endfor %}
-      <button class="btn small secondary" type="submit">Save these numbers as a new assessment</button>
+      <button class="btn small quiet" type="submit">{% translate 'Save these numbers as a new assessment' %}</button>
     </form>
   {% endif %}
-</div>
-{% endif %}
-
-<section class="card verdict {{ b }}" aria-labelledby="verdict-title">
-  <div class="verdict-head">
-    <div>
-      <h1 id="verdict-title" style="margin-bottom:4px">{{ name }}</h1>
-      <div class="muted">
-        {{ inputs.loan_amount|taka }} for {{ inputs.tenure_months }} months at {{ inputs.interest_rate|floatformat:"-2" }}% · {{ purpose_label }}
-        {% if saved.reference %} · File {{ saved.reference }}{% endif %}
-        {% if saved %} · {{ saved.created_at|date:"j M Y, g:i A" }}{% endif %}
-      </div>
-    </div>
-    <span class="pill {{ b }}" style="font-size:1rem">{{ result.band_label }}</span>
-  </div>
-
-  <div class="grid-2" style="margin-top:20px;align-items:end">
-    <div>
-      <div class="muted">Estimated chance of default</div>
-      <div class="big-number {{ b }}">{{ result.percent }}%</div>
-    </div>
-    <div>
-      <p style="margin:0"><strong>Riskier than {{ result.percentile }}% of past borrowers.</strong></p>
-      <p style="margin:4px 0 0">Suggested action: {{ result.action }}</p>
-    </div>
-  </div>
-
-  <div class="scale" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <div class="scale-marker" aria-hidden="true"><i style="left: {{ result.percentile }}%"></i></div>
-  <div class="scale-labels" aria-hidden="true"><span>Lower risk</span><span>Higher risk</span></div>
 </section>
-
-{% if model_changed %}
-  <div class="notice">This assessment was scored with an earlier model version ({{ saved.model_version }}). The score shown is the one saved at the time; the options below use the current model.</div>
 {% endif %}
 
+{% if model_changed %}<div class="notice">{% blocktranslate with v=saved.model_version %}This assessment was scored with an earlier model ({{ v }}). The score is the one saved at the time; the options below use the current model.{% endblocktranslate %}</div>{% endif %}
 {% if result.warnings %}
-<div class="notice warn">
-  <strong>Read with care</strong>
-  <ul>{% for w in result.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
-</div>
+<div class="notice warn" role="note"><strong>{% translate 'Read with care' %}</strong>
+  <ul>{% for w in result.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>
 {% endif %}
 
-<div class="grid-4" style="margin-bottom:20px">
-  <div class="stat"><div class="label">Monthly instalment (EMI)</div><div class="value">{{ result.emi|taka }}</div>
-    <div class="sub muted">{{ result.payment_to_income|floatformat:0 }}% of income</div></div>
-  <div class="stat"><div class="label">All instalments after this loan</div><div class="value">{{ result.total_burden|floatformat:0 }}%</div>
-    <div class="sub {% if burden_ok %}ok{% else %}bad{% endif %}">{% if burden_ok %}Within{% else %}Above{% endif %} the {{ debt_burden_limit|floatformat:0 }}% limit</div></div>
-  <div class="stat"><div class="label">Loan size</div><div class="value">{{ result.loan_to_income|times100|floatformat:0|default:0 }}%</div>
-    <div class="sub muted">of a year's income</div></div>
-  <div class="stat"><div class="label">Existing instalments</div><div class="value">{{ inputs.existing_emi|taka }}</div>
-    <div class="sub muted">{{ result.dti|floatformat:0 }}% of income</div></div>
-</div>
-
-<div class="grid-2">
-  <section class="card">
-    <h2>Why this score</h2>
-    {% if result.raising %}
-      <h3 class="up">Pushing risk up</h3>
-      <ul class="factors">{% for f in result.raising %}<li><span>{{ f.text }}</span><span class="tag">{{ f.strength }}</span></li>{% endfor %}</ul>
-    {% endif %}
-    {% if result.lowering %}
-      <h3 class="down" style="margin-top:16px">Bringing risk down</h3>
-      <ul class="factors">{% for f in result.lowering %}<li><span>{{ f.text }}</span><span class="tag">{{ f.strength }}</span></li>{% endfor %}</ul>
-    {% endif %}
-    {% if not result.raising and not result.lowering %}<p class="muted">Every answer is close to a typical borrower, so no single factor stands out.</p>{% endif %}
+<div class="grid">
+  <section class="panel verdict span-7" aria-labelledby="verdict">
+    <h2 id="verdict">{% translate 'Estimated chance of default' %}</h2>
+    <div class="verdict-figure fig {{ b }}">{{ result.percent|num:1 }}%</div>
+    <div class="verdict-sub"><span class="solid {{ b }}">{{ result.band_label }}</span>
+      <span>{% blocktranslate with p=result.percentile|num %}Riskier than {{ p }}% of 1.3 million past borrowers{% endblocktranslate %}</span></div>
+    <div class="ladder" aria-hidden="true">
+      <div class="ladder-bar"><span></span><span></span><span></span><span></span></div>
+      <div class="ladder-mark"><i style="left: {{ result.percentile }}%"></i></div>
+      <div class="ladder-labels"><span>{% translate 'Low' %}</span><span>{% translate 'Medium' %}</span><span>{% translate 'High' %}</span><span>{% translate 'Very high' %}</span></div>
+    </div>
+    <p class="action">{{ result.action }}</p>
   </section>
 
-  <section class="card">
-    <h2>Safer options</h2>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Option</th><th class="num">EMI</th><th class="num">Risk</th></tr></thead>
+  <section class="panel span-5" aria-labelledby="money">
+    <h2 id="money">{% translate 'Repayment' %}</h2>
+    <dl class="kv">
+      <dt>{% translate 'Monthly instalment (EMI)' %}<small>{% blocktranslate with p=result.payment_to_income|num %}{{ p }}% of income{% endblocktranslate %}</small></dt><dd>{{ result.emi|taka }}</dd>
+      <dt>{% translate 'All instalments after this loan' %}<small>{% blocktranslate with l=debt_burden_limit|num %}Limit {{ l }}% of income{% endblocktranslate %}</small></dt>
+      <dd class="{% if burden_ok %}ok{% else %}bad{% endif %}">{{ result.total_burden|num }}%<small>{% if burden_ok %}{% translate 'within the limit' %}{% else %}{% translate 'above the limit' %}{% endif %}</small></dd>
+      <dt>{% translate 'Current instalments' %}<small>{% blocktranslate with p=result.dti|num %}{{ p }}% of income{% endblocktranslate %}</small></dt><dd>{{ inputs.existing_emi|taka }}</dd>
+      <dt>{% translate 'Loan size' %}<small>{% translate 'compared with income' %}</small></dt><dd>{% blocktranslate with m=result.loan_to_income|times100|num:0 %}{{ m }}% of a year’s income{% endblocktranslate %}</dd>
+    </dl>
+  </section>
+
+  <section class="panel span-6" aria-labelledby="why">
+    <h2 id="why">{% translate 'Why this score' %}</h2>
+    {% if result.raising %}<p class="factor-head">{% translate 'Pushing risk up' %}</p>
+      <ul class="factors up">{% for f in result.raising %}<li><span>{{ f.text }}</span><span class="str">{{ f.strength_label }}</span></li>{% endfor %}</ul>{% endif %}
+    {% if result.lowering %}<p class="factor-head">{% translate 'Bringing risk down' %}</p>
+      <ul class="factors down">{% for f in result.lowering %}<li><span>{{ f.text }}</span><span class="str">{{ f.strength_label }}</span></li>{% endfor %}</ul>{% endif %}
+    {% if not result.raising and not result.lowering %}<p>{% translate 'Every answer is close to a typical borrower, so no single factor stands out.' %}</p>{% endif %}
+  </section>
+
+  <section class="panel span-6" aria-labelledby="safer">
+    <h2 id="safer">{% translate 'Safer options' %} <small>{% translate 'same rate unless stated' %}</small></h2>
+    <div class="table-wrap" style="box-shadow:none">
+      <table class="data">
+        <thead><tr><th>{% translate 'Option' %}</th><th class="num">{% translate 'EMI' %}</th><th class="num">{% translate 'Risk' %}</th></tr></thead>
         <tbody>
-          <tr><td>As requested</td><td class="num">{{ result.emi|taka }}</td><td class="num risk">{{ result.percent }}% <span class="pill {{ b }}">{{ result.band_label }}</span></td></tr>
+          <tr class="now"><td>{% translate 'As requested' %}</td><td class="num">{{ result.emi|taka }}</td><td class="num">{{ result.percent|num:1 }}% <span class="tag {{ b }}">{{ result.band_label }}</span></td></tr>
           {% for s in scenarios %}
-          <tr><td>{{ s.label }}{% if 'amount' in s.label %}<br><small class="muted">{{ s.loan_amount|taka }}</small>{% endif %}</td>
-              <td class="num">{{ s.emi|taka }}</td>
-              <td class="num risk">{{ s.probability }}% <span class="pill {{ s.band|band_class }}">{{ s.band_label }}</span></td></tr>
+          <tr><td>{{ s.label }}{% if s.amount_changed %}<small style="display:block;color:var(--muted)">{{ s.loan_amount|taka }}</small>{% endif %}</td>
+            <td class="num">{{ s.emi|taka }}</td>
+            <td class="num">{{ s.probability|num:1 }}% <span class="tag {{ s.band|band_class }}">{{ s.band_label }}</span></td></tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    <dl class="details" style="margin-top:16px">
-      <dt>Largest amount at low risk</dt>
-      <dd>{% if max_low %}{{ max_low|taka }}{% else %}Not reachable by amount alone{% endif %}</dd>
-      <dt>Largest amount at medium risk or lower</dt>
-      <dd>{% if max_medium %}{{ max_medium|taka }}{% else %}Not reachable by amount alone{% endif %}</dd>
-      <dt>Largest amount within the {{ debt_burden_limit|floatformat:0 }}% limit</dt>
-      <dd>{% if max_burden %}{{ max_burden|taka }}{% else %}None: existing instalments already use the limit{% endif %}</dd>
+    <dl class="kv" style="margin-top:14px">
+      <dt>{% translate 'Largest amount at low risk' %}</dt><dd>{% if max_low %}{{ max_low|taka }}{% else %}<small>{% translate 'not reachable by amount alone' %}</small>{% endif %}</dd>
+      <dt>{% translate 'Largest amount at medium risk or lower' %}</dt><dd>{% if max_medium %}{{ max_medium|taka }}{% else %}<small>{% translate 'not reachable by amount alone' %}</small>{% endif %}</dd>
+      <dt>{% blocktranslate with l=debt_burden_limit|num %}Largest amount within the {{ l }}% limit{% endblocktranslate %}</dt><dd>{% if max_burden %}{{ max_burden|taka }}{% else %}<small>{% translate 'none: current instalments already use the limit' %}</small>{% endif %}</dd>
     </dl>
-    <p class="muted" style="margin-top:10px"><small>Same interest rate and period. Amounts rounded down to the nearest ৳1,000.</small></p>
+    <p style="margin:12px 0 0;font-size:var(--step-small);color:var(--muted)">{% translate 'Amounts are rounded down to the nearest ৳1,000.' %}</p>
   </section>
-</div>
 
-<section class="card no-print" id="what-if">
-  <h2>Try different numbers</h2>
-  <p class="muted">Change any of these and recalculate. Nothing is saved.</p>
-  {% if whatif_errors %}<div class="notice error">Please correct the highlighted numbers.</div>{% endif %}
-  <form method="post" action="{% url 'whatif' %}">
-    {% csrf_token %}
-    {% for f in base_form %}{{ f.as_hidden }}{% endfor %}
-    {% if saved %}<input type="hidden" name="source_id" value="{{ saved.pk }}">{% endif %}
-    <div class="fields three">
-      {% for field in whatif_form %}
-        {% if field.name in whatif_fields %}{% include 'loans/_field.html' %}{% else %}{{ field.as_hidden }}{% endif %}
-      {% endfor %}
-    </div>
-    <button class="btn" type="submit">Recalculate</button>
-  </form>
-</section>
-
-{% if saved %}
-<div class="grid-2">
-  <section class="card">
-    <h2>Decision</h2>
-    <p>Current: <span class="pill neutral">{{ saved.get_decision_display }}</span>
-      {% if saved.decided_at %}<small class="muted">on {{ saved.decided_at|date:"j M Y" }}</small>{% endif %}</p>
-    {% if saved.decision_note %}<p class="muted">{{ saved.decision_note|linebreaksbr }}</p>{% endif %}
-    <form method="post" class="no-print">
+  <section class="panel span-12 no-print" id="what-if" aria-labelledby="wi">
+    <h2 id="wi">{% translate 'Try different numbers' %} <small>{% translate 'nothing is saved' %}</small></h2>
+    {% if whatif_errors %}<div class="notice error" role="alert">{% translate 'Please correct the highlighted numbers.' %}</div>{% endif %}
+    <form method="post" action="{% url 'whatif' %}" novalidate>
       {% csrf_token %}
-      {% for field in decision_form %}{% include 'loans/_field.html' %}{% endfor %}
-      <button class="btn small" type="submit">Record decision</button>
+      {% for f in base_form %}{{ f.as_hidden }}{% endfor %}
+      {% if saved %}<input type="hidden" name="source_id" value="{{ saved.pk }}">{% elif source_id %}<input type="hidden" name="source_id" value="{{ source_id }}">{% endif %}
+      <div class="fields three">
+        {% for field in whatif_form %}{% if field.name in whatif_fields %}{% include 'loans/_field.html' %}{% else %}{{ field.as_hidden }}{% endif %}{% endfor %}
+      </div>
+      <button class="btn" type="submit">{% translate 'Recalculate' %}</button>
     </form>
   </section>
-  <section class="card">
-    <h2>Answers given</h2>
-    <dl class="details">
-      <dt>Monthly income</dt><dd>{{ inputs.monthly_income|taka }}</dd>
-      <dt>Years in job or business</dt><dd>{{ inputs.employment_years|floatformat:"-1" }}</dd>
-      <dt>Home</dt><dd>{{ home_label }}</dd>
-      <dt>Years of credit history</dt><dd>{{ inputs.credit_history_years|floatformat:"-1" }}</dd>
-      <dt>Late payments (2 years)</dt><dd>{{ inputs.late_payments_2y }}</dd>
-      <dt>Applications (6 months)</dt><dd>{{ inputs.recent_applications_6m }}</dd>
-      <dt>Court cases over debt</dt><dd>{{ inputs.legal_records }}</dd>
-      <dt>Bankruptcy or written off</dt><dd>{{ inputs.bankruptcies }}</dd>
-      <dt>Checked by</dt><dd>{{ saved.created_by.get_username|default:"—" }}</dd>
+
+  {% if saved %}
+  <section class="panel span-6" aria-labelledby="dec">
+    <h2 id="dec">{% translate 'Decision' %}</h2>
+    <p>{% translate 'Current' %}: <span class="tag neutral">{{ saved.get_decision_display }}</span>
+      {% if saved.decided_at %}<small style="color:var(--muted)">{{ saved.decided_at|date:"j M Y"|digits }}</small>{% endif %}</p>
+    {% if saved.decision_note %}<p>{{ saved.decision_note|linebreaksbr }}</p>{% endif %}
+    <form method="post" class="no-print">{% csrf_token %}
+      {% for field in decision_form %}{% include 'loans/_field.html' %}{% endfor %}
+      <button class="btn small" type="submit">{% translate 'Record decision' %}</button>
+    </form>
+  </section>
+  <section class="panel span-6" aria-labelledby="ans">
+    <h2 id="ans">{% translate 'Answers given' %}</h2>
+    <dl class="kv">
+      <dt>{% translate 'Monthly income' %}</dt><dd>{{ inputs.monthly_income|taka }}</dd>
+      <dt>{% translate 'Years in job or business' %}</dt><dd>{{ inputs.employment_years|plain }}</dd>
+      <dt>{% translate 'Home' %}</dt><dd>{{ home_label }}</dd>
+      <dt>{% translate 'Years of credit history' %}</dt><dd>{{ inputs.credit_history_years|plain }}</dd>
+      <dt>{% translate 'Late payments, last 2 years' %}</dt><dd>{{ inputs.late_payments_2y|plain }}</dd>
+      <dt>{% translate 'Loan applications, last 6 months' %}</dt><dd>{{ inputs.recent_applications_6m|plain }}</dd>
+      <dt>{% translate 'Court cases over debt' %}</dt><dd>{{ inputs.legal_records|plain }}</dd>
+      <dt>{% translate 'Bankruptcy or written-off loans' %}</dt><dd>{{ inputs.bankruptcies|plain }}</dd>
+      <dt>{% translate 'Checked by' %}</dt><dd>{{ saved.created_by.get_username|default:"—" }}</dd>
     </dl>
   </section>
+  {% endif %}
 </div>
-{% elif not user.is_authenticated %}
-  <p class="muted no-print">This result was not saved. <a href="{% url 'login' %}">Sign in</a> to keep assessments and record decisions.</p>
+{% if not saved and not user.is_authenticated %}
+<p class="no-print" style="margin-top:24px">{% url 'login' as login_url %}{% blocktranslate %}This result was not saved. <a href="{{ login_url }}">Sign in</a> to keep assessments and record decisions.{% endblocktranslate %}</p>
 {% endif %}
-<p class="muted no-print"><small>To print or keep a PDF copy, press Ctrl+P.</small></p>
+<p class="no-print" style="color:var(--muted);font-size:var(--step-small)">{% translate 'To print or keep a PDF copy, press Ctrl+P.' %}</p>
 {% endwith %}
 {% endblock %}

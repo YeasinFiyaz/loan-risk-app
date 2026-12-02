@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from .scoring import BAND_LABELS, HOME_STATUSES, PURPOSES
 
@@ -9,10 +10,10 @@ class Assessment(models.Model):
 
     BAND_CHOICES = list(BAND_LABELS.items())
     DECISION_CHOICES = [
-        ('PENDING', 'Pending'),
-        ('APPROVED', 'Approved'),
-        ('APPROVED_CONDITIONS', 'Approved with conditions'),
-        ('DECLINED', 'Declined'),
+        ('PENDING', _('Pending')),
+        ('APPROVED', _('Approved')),
+        ('APPROVED_CONDITIONS', _('Approved with conditions')),
+        ('DECLINED', _('Declined')),
     ]
 
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL,
@@ -20,7 +21,7 @@ class Assessment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     applicant_name = models.CharField(max_length=120)
-    reference = models.CharField('file or account no.', max_length=60, blank=True)
+    reference = models.CharField(_('file or account no.'), max_length=60, blank=True)
 
     # Loan
     loan_amount = models.DecimalField(max_digits=14, decimal_places=2)

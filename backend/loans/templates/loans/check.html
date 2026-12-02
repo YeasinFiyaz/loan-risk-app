@@ -1,42 +1,35 @@
-{% extends 'loans/base.html' %}
-{% block title %}Check a loan{% endblock %}
+{% extends 'loans/base.html' %}{% load i18n %}
+{% block title %}{% translate 'Check a loan' %}{% endblock %}
 {% block content %}
-<div class="narrow">
-  <h1>Check a loan</h1>
-  {% if user.is_authenticated %}
-    <p class="muted">The result is saved to your assessments.</p>
-  {% else %}
-    <p class="muted">Nothing you enter here is saved. <a href="{% url 'login' %}">Sign in</a> as an officer to keep a record of each assessment.</p>
-  {% endif %}
-
-  {% if form.errors %}
-    <div class="notice error" role="alert">
-      <strong>Please correct the highlighted answers.</strong>
-      {% if form.non_field_errors %}<ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
-    </div>
-  {% endif %}
-
-  <form method="post" action="{% url 'check' %}" novalidate>
-    {% csrf_token %}
-    <fieldset>
-      <legend>Applicant</legend>
-      <div class="fields">
-        {% with field=form.applicant_name %}{% include 'loans/_field.html' %}{% endwith %}
-        {% with field=form.reference %}{% include 'loans/_field.html' %}{% endwith %}
-      </div>
-    </fieldset>
-    {% for title, fields in form.sections %}
-      <fieldset>
-        <legend>{{ title }}</legend>
-        <div class="fields">
-          {% for field in fields %}{% include 'loans/_field.html' %}{% endfor %}
-        </div>
-      </fieldset>
-    {% endfor %}
-    <div class="actions">
-      <button class="btn" type="submit">Check risk</button>
-      <span class="muted"><small>Monthly instalment, debt-to-income and other ratios are worked out for you.</small></span>
-    </div>
-  </form>
+<div class="title-row">
+  <div>
+    <h1>{% translate 'Check a loan' %}</h1>
+    <p class="finding">{% translate 'Fill in what the applicant and the CIB report tell you. The result shows the chance of default, the reasons, and safer amounts.' %}</p>
+  </div>
 </div>
+{% if form.errors %}
+<div class="notice error" role="alert">
+  <strong>{% translate 'Some answers need fixing' %}</strong>
+  {% if form.non_field_errors %}<ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  {% translate 'The boxes with a red border show what to change.' %}
+</div>
+{% endif %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  <section class="form-section" aria-labelledby="s-applicant">
+    <div><h2 id="s-applicant">{% translate 'Applicant' %}</h2>
+      <p class="note">{% if user.is_authenticated %}{% translate 'Saved with the assessment so you can find it later.' %}{% else %}{% translate 'Not saved. Sign in to keep a record.' %}{% endif %}</p></div>
+    <div class="fields">{% with field=form.applicant_name %}{% include 'loans/_field.html' %}{% endwith %}{% with field=form.reference %}{% include 'loans/_field.html' %}{% endwith %}</div>
+  </section>
+  {% for title, note, fields in form.sections %}
+  <section class="form-section" aria-labelledby="s-{{ forloop.counter }}">
+    <div><h2 id="s-{{ forloop.counter }}">{{ title }}</h2><p class="note">{{ note }}</p></div>
+    <div class="fields">{% for field in fields %}{% include 'loans/_field.html' %}{% endfor %}</div>
+  </section>
+  {% endfor %}
+  <div class="submit-bar">
+    <button class="btn" type="submit">{% translate 'See the risk' %} <span class="arrow" aria-hidden="true">&rarr;</span></button>
+    <p>{% if user.is_authenticated %}{% translate 'The result is saved to your assessments.' %}{% else %}{% translate 'Nothing is stored. You can type Bangla or English digits.' %}{% endif %}</p>
+  </div>
+</form>
 {% endblock %}

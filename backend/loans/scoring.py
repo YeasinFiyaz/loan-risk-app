@@ -2,7 +2,8 @@
 Risk scoring: turns a loan officer's answers into model features, runs the
 XGBoost model, explains the result and computes "what if" alternatives.
 
-Pure Python + numpy + xgboost. No database access here.
+Pure Python + numpy + xgboost. No database access here. Every sentence shown
+to people is translatable (English / Bangla).
 """
 import json
 import math
@@ -13,56 +14,65 @@ from functools import lru_cache
 import numpy as np
 import xgboost as xgb
 from django.conf import settings
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
+from django.utils.translation import ngettext
+
+from .templatetags.money import localize_digits, taka
 
 BANDS = ['LOW', 'MEDIUM', 'HIGH', 'VERY_HIGH']
-BAND_LABELS = {'LOW': 'Low risk', 'MEDIUM': 'Medium risk', 'HIGH': 'High risk', 'VERY_HIGH': 'Very high risk'}
+BAND_LABELS = {
+    'LOW': gettext_lazy('Low risk'),
+    'MEDIUM': gettext_lazy('Medium risk'),
+    'HIGH': gettext_lazy('High risk'),
+    'VERY_HIGH': gettext_lazy('Very high risk'),
+}
 BAND_ACTIONS = {
-    'LOW': 'Normal approval process.',
-    'MEDIUM': 'Approve with the usual checks. Verify income documents and CIB report.',
-    'HIGH': 'Senior review needed. Consider a smaller amount, a guarantor or collateral.',
-    'VERY_HIGH': 'Decline or restructure. Risk is well above typical borrowers.',
+    'LOW': gettext_lazy('Normal approval process.'),
+    'MEDIUM': gettext_lazy('Approve with the usual checks. Verify income documents and the CIB report.'),
+    'HIGH': gettext_lazy('Senior review needed. Consider a smaller amount, a guarantor or collateral.'),
+    'VERY_HIGH': gettext_lazy('Decline or restructure. Risk is well above typical borrowers.'),
 }
 
 # Officer-facing choices -> category the model was trained on
 PURPOSES = [
-    ('small_business',     'Small business or trade',        'small_business'),
-    ('home_improvement',   'Home repair or renovation',      'home_improvement'),
-    ('house',              'Buy or build a house',           'house'),
-    ('vehicle',            'Vehicle (car, motorbike, CNG)',  'car'),
-    ('medical',            'Medical treatment',              'medical'),
-    ('education',          'Education',                      'educational'),
-    ('wedding',            'Wedding or family event',        'wedding'),
-    ('pay_off_loans',      'Pay off other loans',            'debt_consolidation'),
-    ('credit_card',        'Clear credit card balance',      'credit_card'),
-    ('household_goods',    'Household goods or appliances',  'major_purchase'),
-    ('moving',             'Moving or relocation',           'moving'),
-    ('travel',             'Travel',                         'vacation'),
-    ('solar',              'Solar or renewable energy',      'renewable_energy'),
-    ('other',              'Other',                          'other'),
+    ('small_business',   gettext_lazy('Small business or trade'),       'small_business'),
+    ('home_improvement', gettext_lazy('Home repair or renovation'),     'home_improvement'),
+    ('house',            gettext_lazy('Buy or build a house'),          'house'),
+    ('vehicle',          gettext_lazy('Vehicle (car, motorbike, CNG)'), 'car'),
+    ('medical',          gettext_lazy('Medical treatment'),             'medical'),
+    ('education',        gettext_lazy('Education'),                     'educational'),
+    ('wedding',          gettext_lazy('Wedding or family event'),       'wedding'),
+    ('pay_off_loans',    gettext_lazy('Pay off other loans'),           'debt_consolidation'),
+    ('credit_card',      gettext_lazy('Clear credit card balance'),     'credit_card'),
+    ('household_goods',  gettext_lazy('Household goods or appliances'), 'major_purchase'),
+    ('moving',           gettext_lazy('Moving or relocation'),          'moving'),
+    ('travel',           gettext_lazy('Travel'),                        'vacation'),
+    ('solar',            gettext_lazy('Solar or renewable energy'),     'renewable_energy'),
+    ('other',            gettext_lazy('Other'),                         'other'),
 ]
-PURPOSE_TO_MODEL = {k: m for k, _, m in PURPOSES}
-PURPOSE_LABELS = {k: label for k, label, _ in PURPOSES}
+PURPOSE_TO_MODEL = {k: m for k, _l, m in PURPOSES}
+PURPOSE_LABELS = {k: label for k, label, _m in PURPOSES}
 
 # In the US data the "MORTGAGE" group is simply homeowners (most US owners have one);
 # owners who have fully paid off are a small, unusual group there. So any Bangladeshi
 # homeowner is treated as a homeowner, and a rent-free family house as "OWN".
 HOME_STATUSES = [
-    ('RENT',     'Rented',                         'RENT'),
-    ('OWN',      'Own house, no home loan',        'MORTGAGE'),
-    ('OWN_LOAN', 'Own house, paying a home loan',  'MORTGAGE'),
-    ('FAMILY',   'Family house, no rent',          'OWN'),
+    ('RENT',     gettext_lazy('Rented'),                        'RENT'),
+    ('OWN',      gettext_lazy('Own house, no home loan'),       'MORTGAGE'),
+    ('OWN_LOAN', gettext_lazy('Own house, paying a home loan'), 'MORTGAGE'),
+    ('FAMILY',   gettext_lazy('Family house, no rent'),         'OWN'),
 ]
-HOME_TO_MODEL = {k: m for k, _, m in HOME_STATUSES}
-HOME_LABELS = {k: label for k, label, _ in HOME_STATUSES}
+HOME_TO_MODEL = {k: m for k, _l, m in HOME_STATUSES}
+HOME_LABELS = {k: label for k, label, _m in HOME_STATUSES}
 
-# Ratio features where values outside the training range make the result less reliable
 # (label, side): only the side where an unusual value makes the score less reliable.
 # Very low debt is not a concern; a very short credit history is.
 RANGE_CHECKED = {
-    'payment_to_income': ('New instalment as % of income', 'high'),
-    'loan_to_income': ('Loan compared with yearly income', 'high'),
-    'dti': ('Existing instalments as % of income', 'high'),
-    'credit_history_years': ('Years of credit history', 'low'),
+    'payment_to_income': (gettext_lazy('The new instalment as a share of income'), 'high'),
+    'loan_to_income': (gettext_lazy('The loan compared with yearly income'), 'high'),
+    'dti': (gettext_lazy('Existing instalments as a share of income'), 'high'),
+    'credit_history_years': (gettext_lazy('The length of credit history'), 'low'),
 }
 
 
@@ -163,45 +173,79 @@ def percentile_for(p, meta):
     return max(0, min(100, bisect_right(meta['percentile_grid'], p) - 1))
 
 
-def _plural(n, word):
-    n = int(round(n))
-    return f'{n} {word}' + ('' if n == 1 else 's')
+def _n(value, digits=0):
+    """A number in the active language's digits."""
+    return localize_digits(f'{value:.{digits}f}' if digits else f'{round(value):d}')
 
 
 def describe(name, value, inp):
-    """Plain-language sentence for one factor."""
+    """Plain-language sentence for one factor, in the active language."""
+    v = int(round(value))
     if name == 'payment_to_income':
-        return f'New instalment takes {value:.0f}% of monthly income'
+        return _('The new instalment takes %(pct)s%% of monthly income') % {'pct': _n(value)}
     if name == 'loan_to_income':
-        return f'Loan equals {value * 12:.1f} months of income'
+        return _('The loan equals %(months)s months of income') % {'months': _n(value * 12, 1)}
     if name == 'dti':
-        return ('No other loan instalments' if value == 0
-                else f'Existing instalments take {value:.0f}% of income')
+        if value == 0:
+            return _('No other loan instalments')
+        return _('Existing instalments take %(pct)s%% of income') % {'pct': _n(value)}
     if name == 'term_months':
-        return f'Repayment period of {int(value)} months'
+        return _('Repayment over %(months)s months') % {'months': _n(value)}
     if name == 'emp_length':
-        return f'{float(inp["employment_years"]):g} years in current job or business'
+        years = float(inp['employment_years'])
+        return _('%(years)s years in the current job or business') % {'years': localize_digits(f'{years:g}')}
     if name == 'home_ownership':
-        return f'Home: {HOME_LABELS[inp["home_status"]].lower()}'
+        return _('Home: %(home)s') % {'home': HOME_LABELS[inp['home_status']]}
     if name == 'purpose':
-        return f'Purpose: {PURPOSE_LABELS[inp["purpose"]].lower()}'
+        return _('Purpose: %(purpose)s') % {'purpose': PURPOSE_LABELS[inp['purpose']]}
     if name == 'delinq_2yrs':
-        return 'No late payments in the last 2 years' if value == 0 else f'{_plural(value, "late payment")} in the last 2 years'
+        if v == 0:
+            return _('No late payments in the last 2 years')
+        return ngettext('%(n)s late payment in the last 2 years', '%(n)s late payments in the last 2 years',
+                        v) % {'n': _n(v)}
     if name == 'pub_rec':
-        return 'No court cases over debt' if value == 0 else f'{_plural(value, "court case")} over debt'
+        if v == 0:
+            return _('No court cases over debt')
+        return ngettext('%(n)s court case over debt', '%(n)s court cases over debt', v) % {'n': _n(v)}
     if name == 'pub_rec_bankruptcies':
-        return 'No bankruptcy or written-off loan' if value == 0 else f'{_plural(value, "bankruptcy or written-off loan")}'
+        if v == 0:
+            return _('No bankruptcy or written-off loan')
+        return ngettext('%(n)s bankruptcy or written-off loan', '%(n)s bankruptcies or written-off loans',
+                        v) % {'n': _n(v)}
     if name == 'inq_last_6mths':
-        return 'No other loan applications in 6 months' if value == 0 else f'{_plural(value, "loan application")} in the last 6 months'
+        if v == 0:
+            return _('No other loan applications in 6 months')
+        return ngettext('%(n)s loan application in the last 6 months',
+                        '%(n)s loan applications in the last 6 months', v) % {'n': _n(v)}
     if name == 'credit_history_years':
-        return ('First loan or card (no credit history)' if value == 0
-                else f'{value:g} years since first loan or card')
+        if value == 0:
+            return _('First loan or card (no credit history)')
+        return _('%(years)s years since the first loan or card') % {'years': localize_digits(f'{value:g}')}
     return name
 
 
 def _strength(c):
     c = abs(c)
     return 'strong' if c >= 0.25 else 'moderate' if c >= 0.08 else 'slight'
+
+
+STRENGTH_LABELS = {
+    'strong': gettext_lazy('strong'),
+    'moderate': gettext_lazy('moderate'),
+    'slight': gettext_lazy('slight'),
+}
+
+
+def with_text(items, inp):
+    """Add the sentence and strength label (in the active language) to stored factors."""
+    out = []
+    for i in items:
+        i = dict(i)
+        if 'feature' in i:
+            i['text'] = describe(i['feature'], i['value'], inp)
+        i['strength_label'] = STRENGTH_LABELS.get(i.get('strength'), '')
+        out.append(i)
+    return out
 
 
 @dataclass
@@ -232,7 +276,24 @@ class Result:
 
     @property
     def factors(self):
-        return {'raising': self.raising, 'lowering': self.lowering}
+        """What is stored in the database: no sentences, so they can be shown in any language."""
+        keep = ('feature', 'value', 'weight', 'strength')
+        return {k: [{f: i[f] for f in keep} for i in getattr(self, k)] for k in ('raising', 'lowering')}
+
+
+def warnings_for(inp, feats=None):
+    meta = model_meta()
+    feats = feats or features(inp, meta)
+    out = []
+    for name, (label, side) in RANGE_CHECKED.items():
+        lo, hi = meta['ranges_p1_p99'][name]
+        v = feats[name]
+        if (side == 'high' and v > hi) or (side == 'low' and v < lo):
+            out.append(_('%(what)s is outside what the model learned from (usually %(range)s). '
+                         'Treat the score with extra care.') % {'what': label, 'range': _fmt_range(name, lo, hi)})
+    if not 36 <= int(inp['tenure_months']) <= 60:
+        out.append(_('The model learned from 3- and 5-year loans. For other periods the score is an approximation.'))
+    return out
 
 
 def assess(inp):
@@ -246,33 +307,25 @@ def assess(inp):
     for name, c in zip(meta['features'], contribs[:-1]):
         if abs(c) < 0.02:
             continue
-        items.append({'text': describe(name, feats[name], inp), 'strength': _strength(c), 'weight': round(float(c), 4)})
+        items.append({'feature': name, 'value': round(float(feats[name]), 4),
+                      'weight': round(float(c), 4), 'strength': _strength(c)})
     raising = sorted([i for i in items if i['weight'] > 0], key=lambda i: -i['weight'])[:4]
     lowering = sorted([i for i in items if i['weight'] < 0], key=lambda i: i['weight'])[:3]
-
-    warnings = []
-    for name, (label, side) in RANGE_CHECKED.items():
-        lo, hi = meta['ranges_p1_p99'][name]
-        v = feats[name]
-        if (side == 'high' and v > hi) or (side == 'low' and v < lo):
-            warnings.append(f'{label} is outside what the model learned from '
-                            f'(typical range {_fmt_range(name, lo, hi)}). Treat the score with extra care.')
-    if not 36 <= int(inp['tenure_months']) <= 60:
-        warnings.append('The model learned from 3- and 5-year loans. For other periods the score is an approximation.')
 
     d = derived(inp)
     return Result(probability=p, band=band_for(p, meta), percentile=percentile_for(p, meta),
                   emi=d['emi'], dti=d['dti'], payment_to_income=d['payment_to_income'],
                   loan_to_income=d['loan_to_income'], total_burden=d['total_burden'],
-                  raising=raising, lowering=lowering, warnings=warnings)
+                  raising=with_text(raising, inp), lowering=with_text(lowering, inp),
+                  warnings=warnings_for(inp, feats))
 
 
 def _fmt_range(name, lo, hi):
     if name == 'loan_to_income':
-        return f'{lo * 12:.1f} to {hi * 12:.1f} months of income'
+        return _('%(lo)s to %(hi)s months of income') % {'lo': _n(lo * 12, 1), 'hi': _n(hi * 12, 1)}
     if name == 'credit_history_years':
-        return f'{lo:.0f} to {hi:.0f} years'
-    return f'{lo:.0f}% to {hi:.0f}%'
+        return _('%(lo)s to %(hi)s years') % {'lo': _n(lo), 'hi': _n(hi)}
+    return _('%(lo)s%% to %(hi)s%%') % {'lo': _n(lo), 'hi': _n(hi)}
 
 
 def _round_down(x, step):
@@ -290,7 +343,7 @@ def max_amount_for_band(inp, band='LOW', upper=None):
         return None
     if probabilities([{**inp, 'loan_amount': hi}])[0] < limit:
         return _round_down(hi, 1000)
-    for _ in range(25):
+    for _i in range(25):
         mid = (lo + hi) / 2
         if probabilities([{**inp, 'loan_amount': mid}])[0] < limit:
             lo = mid
@@ -310,20 +363,21 @@ def scenarios(inp):
     """A few common restructuring options, each re-scored."""
     amount = float(inp['loan_amount'])
     options = [
-        ('Loan amount 20% smaller', {'loan_amount': _round_down(amount * 0.8, 1000) or amount * 0.8}),
-        ('Loan amount 40% smaller', {'loan_amount': _round_down(amount * 0.6, 1000) or amount * 0.6}),
+        (_('Loan %(pct)s%% smaller') % {'pct': _n(20)}, {'loan_amount': _round_down(amount * 0.8, 1000) or amount * 0.8}),
+        (_('Loan %(pct)s%% smaller') % {'pct': _n(40)}, {'loan_amount': _round_down(amount * 0.6, 1000) or amount * 0.6}),
     ]
     longer = min(int(inp['tenure_months']) + 12, 360)
     if longer != int(inp['tenure_months']):
-        options.append((f'Repay over {longer} months', {'tenure_months': longer}))
+        options.append((_('Repay over %(months)s months') % {'months': _n(longer)}, {'tenure_months': longer}))
     if float(inp['existing_emi']) > 0:
-        options.append(('Other loans paid down by half', {'existing_emi': float(inp['existing_emi']) / 2}))
-    variants = [{**inp, **changes} for _, changes in options]
+        options.append((_('Other loans paid down by half'), {'existing_emi': float(inp['existing_emi']) / 2}))
+    variants = [{**inp, **changes} for _l, changes in options]
     meta = model_meta()
     out = []
     for (label, changes), v, p in zip(options, variants, probabilities(variants)):
         d = derived(v)
-        out.append({'label': label, 'probability': round(p * 100, 1), 'band': band_for(p, meta),
-                    'band_label': BAND_LABELS[band_for(p, meta)], 'emi': d['emi'],
-                    'loan_amount': float(v['loan_amount'])})
+        band = band_for(p, meta)
+        out.append({'label': label, 'probability': round(p * 100, 1), 'band': band,
+                    'band_label': BAND_LABELS[band], 'emi': d['emi'], 'loan_amount': float(v['loan_amount']),
+                    'amount_changed': 'loan_amount' in changes})
     return out
