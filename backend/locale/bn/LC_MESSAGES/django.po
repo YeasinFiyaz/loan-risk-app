@@ -2885,3 +2885,6 @@ msgstr "সাইট খুলুন"
 
 #~ msgid "Never"
 #~ msgstr "শেষ হয় না"
+
+msgid "Admin panel"
+msgstr "অ্যাডমিন প্যানেল"

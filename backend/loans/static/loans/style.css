@@ -483,6 +483,13 @@ html:lang(bn) .signin-form h2 { letter-spacing: 0; }
 .site-foot .maker:hover { border-color: var(--black-ink); background: var(--black-2); color: var(--black-ink); }
 .site-foot .maker-text small, .site-foot .maker-go { color: var(--black-muted); }
 .site-foot .maker:hover .maker-go { color: var(--accent-bright); }
+/* Admin panel link, beside the maker badge in every footer corner */
+.foot-corner, .foot-legal > .foot-corner { display: inline-flex; align-items: center; gap: var(--s3); flex: none; flex-wrap: wrap; max-width: none; margin-left: auto; }
+.admin-link, .signin-foot a.admin-link { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-size: var(--t-sm); font-weight: 600; text-decoration: none; transition: border-color .15s, background-color .15s; }
+.admin-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; flex: none; }
+.admin-link:hover, .signin-foot a.admin-link:hover { color: var(--ink); border-color: var(--ink); background: var(--surface); }
+.site-foot .admin-link { color: var(--black-ink); border-color: var(--black-line); }
+.site-foot .admin-link:hover { color: var(--black-ink); border-color: var(--black-ink); background: var(--black-2); }
 
 /* Ownership panel at the top of the site footer */
 .own { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s6) clamp(32px, 6vw, 96px); padding-bottom: var(--s8); margin-bottom: var(--s8); border-bottom: 1px solid var(--black-line); }
