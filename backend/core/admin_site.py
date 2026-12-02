@@ -12,7 +12,7 @@ from django.contrib.admin.apps import AdminConfig
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied
 from django.db.models import Count, Q, Sum
-from django.http import HttpResponseNotAllowed
+from django.http import Http404, HttpResponseNotAllowed
 from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils import timezone
@@ -21,6 +21,7 @@ from django.utils.translation import gettext as _, gettext_lazy
 
 CHART_DAYS = 14
 BANDS = ['LOW', 'MEDIUM', 'HIGH', 'VERY_HIGH']
+MAIN_LIST = ('Purchase', 'Assessment', 'User')   # the list each section opens on
 
 
 class LoanriskAdminSite(admin.AdminSite):
@@ -72,6 +73,19 @@ class LoanriskAdminSite(admin.AdminSite):
             if a['app_label'] == 'billing':
                 a['models'].sort(key=lambda m: m['object_name'] != 'Purchase')
         return apps
+
+    def app_index(self, request, app_label, extra_context=None):
+        """A section link in the breadcrumbs (for example /admin/billing/) opens that section's main list.
+
+        Django's section page is built on the admin home template, which is now the dashboard,
+        so it would have nothing to show; the main list is what people want there anyway.
+        """
+        apps = self.get_app_list(request, app_label)
+        if not apps:
+            raise Http404
+        models = [m for m in apps[0]['models'] if m.get('admin_url')]
+        main = next((m for m in models if m['object_name'] in MAIN_LIST), models[0] if models else None)
+        return redirect(main['admin_url'] if main else reverse('admin:index'))
 
     def each_context(self, request):
         ctx = super().each_context(request)

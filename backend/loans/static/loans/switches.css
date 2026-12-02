@@ -19,6 +19,12 @@
   }
 }
 
+/* Moving between pages: a short cross-fade instead of a blank flash (browsers that
+   support it; others simply load the page as before). Switching theme or language
+   reloads the page, so this is what makes the switch feel smooth. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: ease-out; }
+
 /* ---------- Stretch: dark / light ---------- */
 .ts { display: inline-flex; vertical-align: middle; line-height: 1; }
 .ts .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -104,6 +110,7 @@
 @keyframes ls-ink { 0%, 35% { color: var(--sw-muted); } 100% { color: var(--sw-on-ink); } }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
   .ts-thumb, .ls-thumb, .ls a { transition: none; }
   .ts.is-moved .ts-thumb, .ls.is-moved .ls-thumb, .ls.is-moved a[aria-current] { animation: none; }
 }

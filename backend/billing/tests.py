@@ -217,6 +217,13 @@ class AdminDashboardTests(TestCase):
     def url(self, verdict, pk=None):
         return reverse('admin:decide_payment', args=[pk or self.p.pk, verdict])
 
+    def test_section_links_open_the_main_list(self):
+        for app, model in [('billing', 'purchase'), ('loans', 'assessment'), ('auth', 'user')]:
+            for prefix in ('', '/bn'):
+                resp = self.client.get(f'{prefix}/admin/{app}/')
+                self.assertRedirects(resp, f'{prefix}/admin/{app}/{model}/', fetch_redirect_response=False)
+                self.assertEqual(self.client.get(resp['Location']).status_code, 200)
+
     def test_dashboard_shows_the_waiting_payment(self):
         resp = self.client.get('/admin/')
         self.assertContains(resp, 'Payment queue')
