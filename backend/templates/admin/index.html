@@ -1,4 +1,4 @@
-{% extends "admin/base_site.html" %}{% load money humanize %}
+{% extends "admin/base_site.html" %}{% load i18n money humanize %}
 
 {% block coltype %}colM{% endblock %}
 {% block bodyclass %}{{ block.super }} lr-dash{% endblock %}
@@ -10,84 +10,84 @@
 {% url 'admin:loans_assessment_changelist' as assessments %}
 <div class="lr-head">
   <div>
-    <p class="lr-date">{{ lr_now|date:"l, j F Y" }}</p>
-    <h1>{% if lr_now.hour < 12 %}Good morning{% elif lr_now.hour < 17 %}Good afternoon{% else %}Good evening{% endif %}, {{ user.get_short_name|default:user.get_username }}</h1>
-    <p class="lr-lead">{% if lr_pending_n %}{{ lr_pending_n }} bKash payment{{ lr_pending_n|pluralize }} {{ lr_pending_n|pluralize:"is,are" }} waiting for you to confirm.{% else %}No payments are waiting. You are all caught up.{% endif %}</p>
+    <p class="lr-date">{{ lr_now|date:"l, j F Y"|digits }}</p>
+    <h1>{% with name=user.get_short_name|default:user.get_username %}{% if lr_now.hour < 12 %}{% blocktranslate %}Good morning, {{ name }}{% endblocktranslate %}{% elif lr_now.hour < 17 %}{% blocktranslate %}Good afternoon, {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate %}Good evening, {{ name }}{% endblocktranslate %}{% endif %}{% endwith %}</h1>
+    <p class="lr-lead">{% if lr_pending_n %}{% blocktranslate count c=lr_pending_n with n=lr_pending_n|num %}{{ n }} bKash payment is waiting for you to confirm.{% plural %}{{ n }} bKash payments are waiting for you to confirm.{% endblocktranslate %}{% else %}{% translate 'No payments are waiting. You are all caught up.' %}{% endif %}</p>
   </div>
-  <a class="lr-btn lr-btn-quiet" href="{{ payments }}">All payments</a>
+  <a class="lr-btn lr-btn-quiet" href="{{ payments }}">{% translate 'All payments' %}</a>
 </div>
 
 <div class="lr-grid">
   <section class="lr-card lr-queue" aria-labelledby="q-title">
     <header class="lr-card-head">
-      <h2 id="q-title">Payment queue</h2>
-      {% if lr_pending_n %}<span class="lr-pill lr-pill-wait">{{ lr_pending_n }} waiting · {{ lr_pending_bdt|taka }}</span>{% endif %}
+      <h2 id="q-title">{% translate 'Payment queue' %}</h2>
+      {% if lr_pending_n %}<span class="lr-pill lr-pill-wait">{% blocktranslate with n=lr_pending_n|num amount=lr_pending_bdt|taka %}{{ n }} waiting · {{ amount }}{% endblocktranslate %}</span>{% endif %}
     </header>
     {% if lr_pending_list %}
-    <p class="lr-hint">Find each Transaction ID in your bKash app, check the amount, then confirm.</p>
+    <p class="lr-hint">{% translate 'Find each Transaction ID in your bKash app, check the amount, then confirm.' %}</p>
     <ul class="lr-queue-list">
       {% for p in lr_pending_list %}
       <li class="lr-pay">
         <div class="lr-pay-who">
           <span class="lr-avatar" aria-hidden="true">{{ p.user.get_username|slice:":1"|upper }}</span>
-          <div><b>{{ p.user.get_username }}</b><span>{{ p.checks }} checks · {{ p.pack|capfirst }} · {{ p.created_at|naturaltime }}</span></div>
+          <div><b>{{ p.user.get_username }}</b><span>{% blocktranslate count c=p.checks with n=p.checks|num %}{{ n }} check{% plural %}{{ n }} checks{% endblocktranslate %} · {{ p.created_at|naturaltime|digits }}</span></div>
         </div>
         <dl class="lr-pay-facts">
-          <div><dt>Amount</dt><dd class="lr-money">{{ p.amount_bdt|taka }}</dd></div>
-          <div><dt>From</dt><dd>{{ p.sender_number }}</dd></div>
+          <div><dt>{% translate 'Amount' %}</dt><dd class="lr-money">{{ p.amount_bdt|taka }}</dd></div>
+          <div><dt>{% translate 'From' %}</dt><dd>{{ p.sender_number|digits }}</dd></div>
           <div><dt>TrxID</dt><dd class="lr-mono">{{ p.trx_id }}</dd></div>
         </dl>
         <div class="lr-pay-do">
           <form method="post" action="{% url 'admin:decide_payment' p.pk 'approve' %}">{% csrf_token %}
-            <button class="lr-btn lr-btn-ok" type="submit">Payment received</button></form>
+            <button class="lr-btn lr-btn-ok" type="submit">{% translate 'Payment received' %}</button></form>
           <form method="post" action="{% url 'admin:decide_payment' p.pk 'reject' %}">{% csrf_token %}
-            <button class="lr-btn lr-btn-ghost" type="submit">Not found</button></form>
+            <button class="lr-btn lr-btn-ghost" type="submit">{% translate 'Not found' %}</button></form>
         </div>
       </li>
       {% endfor %}
     </ul>
-    {% if lr_pending_n > lr_pending_list|length %}<a class="lr-more" href="{{ payments }}?status__exact=pending">See all {{ lr_pending_n }} waiting payments</a>{% endif %}
+    {% if lr_pending_n > lr_pending_list|length %}<a class="lr-more" href="{{ payments }}?status__exact=pending">{% blocktranslate with n=lr_pending_n|num %}See all {{ n }} waiting payments{% endblocktranslate %}</a>{% endif %}
     {% else %}
     <div class="lr-empty">
       <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M17 28l4 4 9-9"/></svg>
-      <p><b>No payments waiting.</b> When someone sends money by bKash and types their TrxID, it appears here with one-click buttons.</p>
+      <p><b>{% translate 'No payments waiting.' %}</b> {% translate 'When someone sends money by bKash and types their TrxID, it appears here with one-click buttons.' %}</p>
     </div>
     {% endif %}
   </section>
 
   <div class="lr-stats">
     <a class="lr-stat" href="{{ payments }}?status__exact=approved">
-      <span class="lr-stat-label">Money in this month</span>
+      <span class="lr-stat-label">{% translate 'Money in this month' %}</span>
       <b class="lr-stat-num">{{ lr_month_bdt|taka }}</b>
-      <span class="lr-stat-sub">{{ lr_month_n }} pack{{ lr_month_n|pluralize }} since {{ lr_month_start|date:"j M" }} · {{ lr_all_bdt|taka }} in total</span>
+      <span class="lr-stat-sub">{% blocktranslate count c=lr_month_n with n=lr_month_n|num date=lr_month_start|date:"j M"|digits total=lr_all_bdt|taka %}{{ n }} pack since {{ date }} · {{ total }} in total{% plural %}{{ n }} packs since {{ date }} · {{ total }} in total{% endblocktranslate %}</span>
     </a>
     <a class="lr-stat" href="{{ assessments }}">
-      <span class="lr-stat-label">Checks run, last 7 days</span>
+      <span class="lr-stat-label">{% translate 'Checks run, last 7 days' %}</span>
       <b class="lr-stat-num">{{ lr_week_checks|num }}</b>
-      <span class="lr-stat-sub">{{ lr_today_checks|num }} today · {{ lr_undecided|num }} still without a decision</span>
+      <span class="lr-stat-sub">{% blocktranslate with today=lr_today_checks|num open=lr_undecided|num %}{{ today }} today · {{ open }} still without a decision{% endblocktranslate %}</span>
     </a>
     <a class="lr-stat" href="{% url 'admin:auth_user_changelist' %}">
-      <span class="lr-stat-label">Officers</span>
+      <span class="lr-stat-label">{% translate 'Officers' %}</span>
       <b class="lr-stat-num">{{ lr_users|num }}</b>
-      <span class="lr-stat-sub">{{ lr_users_week|num }} joined in the last 7 days</span>
+      <span class="lr-stat-sub">{% blocktranslate with n=lr_users_week|num %}{{ n }} joined in the last 7 days{% endblocktranslate %}</span>
     </a>
     <a class="lr-stat" href="{% url 'admin:billing_allowance_changelist' %}">
-      <span class="lr-stat-label">Paid checks not yet used</span>
+      <span class="lr-stat-label">{% translate 'Paid checks not yet used' %}</span>
       <b class="lr-stat-num">{{ lr_live_credits|num }}</b>
-      <span class="lr-stat-sub">Across all accounts, still in date</span>
+      <span class="lr-stat-sub">{% translate 'Across all accounts, still in date' %}</span>
     </a>
   </div>
 
   <section class="lr-card lr-chart-card" aria-labelledby="c-title">
     <header class="lr-card-head">
-      <h2 id="c-title">Checks run per day</h2>
-      <span class="lr-muted">{{ lr_chart_total|num }} in the last 14 days</span>
+      <h2 id="c-title">{% translate 'Checks run per day' %}</h2>
+      <span class="lr-muted">{% blocktranslate with n=lr_chart_total|num %}{{ n }} in the last 14 days{% endblocktranslate %}</span>
     </header>
-    <ol class="lr-chart" aria-label="Checks run on each of the last 14 days">
+    <ol class="lr-chart" aria-label="{% translate 'Checks run on each of the last 14 days' %}">
       {% for c in lr_chart %}
       <li class="{% if c.today %}is-today{% endif %}{% if not c.n %} is-zero{% endif %}">
-        <span class="lr-bar" style="--h: {{ c.pct }}%"><span class="lr-tip">{{ c.n }} on {{ c.day|date:"j M" }}</span></span>
-        <span class="lr-day">{% if c.today %}Today{% else %}{{ c.day|date:"j" }}{% endif %}</span>
+        <span class="lr-bar" style="--h: {{ c.pct }}%"><span class="lr-tip">{% blocktranslate with n=c.n|num day=c.day|date:"j M"|digits %}{{ n }} on {{ day }}{% endblocktranslate %}</span></span>
+        <span class="lr-day">{% if c.today %}{% translate 'Today' %}{% else %}{{ c.day|date:"j"|digits }}{% endif %}</span>
       </li>
       {% endfor %}
     </ol>
@@ -95,45 +95,45 @@
 
   <section class="lr-card lr-mix-card" aria-labelledby="m-title">
     <header class="lr-card-head">
-      <h2 id="m-title">Risk mix</h2>
-      <span class="lr-muted">{{ lr_mix_total|num }} check{{ lr_mix_total|pluralize }}, 14 days</span>
+      <h2 id="m-title">{% translate 'Risk mix' %}</h2>
+      <span class="lr-muted">{% blocktranslate count c=lr_mix_total with n=lr_mix_total|num %}{{ n }} check, 14 days{% plural %}{{ n }} checks, 14 days{% endblocktranslate %}</span>
     </header>
     {% if lr_mix_total %}
-    <div class="lr-mix" role="img" aria-label="{% for m in lr_mix %}{{ m.label }} {{ m.pct }}%{% if not forloop.last %}, {% endif %}{% endfor %}">
+    <div class="lr-mix" role="img" aria-label="{% for m in lr_mix %}{{ m.label }} {{ m.pct|num }}%{% if not forloop.last %}, {% endif %}{% endfor %}">
       {% for m in lr_mix %}{% if m.n %}<span class="band-{{ m.key }}" style="flex: {{ m.n }}"></span>{% endif %}{% endfor %}
     </div>
     <ul class="lr-mix-legend">
       {% for m in lr_mix %}
-      <li><a href="{{ assessments }}?band__exact={{ m.code }}"><i class="band-{{ m.key }}"></i>{{ m.label }}<b>{{ m.n|num }}</b><span>{{ m.pct }}%</span></a></li>
+      <li><a href="{{ assessments }}?band__exact={{ m.code }}"><i class="band-{{ m.key }}"></i>{{ m.label }}<b>{{ m.n|num }}</b><span>{{ m.pct|num }}%</span></a></li>
       {% endfor %}
     </ul>
     {% else %}
-    <p class="lr-empty-line">No checks in the last 14 days yet.</p>
+    <p class="lr-empty-line">{% translate 'No checks in the last 14 days yet.' %}</p>
     {% endif %}
   </section>
 
   <section class="lr-card lr-recent" aria-labelledby="r-title">
     <header class="lr-card-head">
-      <h2 id="r-title">Latest checks</h2>
-      <a class="lr-link" href="{{ assessments }}">All assessments</a>
+      <h2 id="r-title">{% translate 'Latest checks' %}</h2>
+      <a class="lr-link" href="{{ assessments }}">{% translate 'All assessments' %}</a>
     </header>
     {% if lr_recent %}
     <table class="lr-table">
-      <thead><tr><th scope="col">Applicant</th><th scope="col">Loan</th><th scope="col">Risk</th><th scope="col">Decision</th><th scope="col">When</th></tr></thead>
+      <thead><tr><th scope="col">{% translate 'Applicant' %}</th><th scope="col">{% translate 'Loan' %}</th><th scope="col">{% translate 'Risk' %}</th><th scope="col">{% translate 'Decision' %}</th><th scope="col">{% translate 'When' %}</th></tr></thead>
       <tbody>
       {% for a in lr_recent %}
       <tr>
-        <th scope="row"><a href="{% url 'admin:loans_assessment_change' a.pk %}">{{ a.applicant_name }}</a><span>{{ a.created_by|default:"Visitor" }}{% if a.reference %} · {{ a.reference }}{% endif %}</span></th>
+        <th scope="row"><a href="{% url 'admin:loans_assessment_change' a.pk %}">{{ a.applicant_name }}</a><span>{% if a.created_by %}{{ a.created_by }}{% else %}{% translate 'Visitor' %}{% endif %}{% if a.reference %} · {{ a.reference }}{% endif %}</span></th>
         <td class="lr-money">{{ a.loan_amount|taka }}</td>
-        <td><span class="lr-band band-{{ a.band|lower }}">{{ a.get_band_display }} · {% widthratio a.probability 1 100 %}%</span></td>
+        <td><span class="lr-band band-{{ a.band|lower }}">{{ a.get_band_display }} · {% widthratio a.probability 1 100 as pct %}{{ pct|digits }}%</span></td>
         <td><span class="lr-pill lr-dec-{{ a.decision|lower }}">{{ a.get_decision_display }}</span></td>
-        <td class="lr-muted">{{ a.created_at|naturaltime }}</td>
+        <td class="lr-muted">{{ a.created_at|naturaltime|digits }}</td>
       </tr>
       {% endfor %}
       </tbody>
     </table>
     {% else %}
-    <p class="lr-empty-line">No loan checks yet. They appear here as officers use the site.</p>
+    <p class="lr-empty-line">{% translate 'No loan checks yet. They appear here as officers use the site.' %}</p>
     {% endif %}
   </section>
 </div>

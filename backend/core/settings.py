@@ -120,7 +120,7 @@ LOGOUT_REDIRECT_URL = 'home'
 # English at /, Bangla at /bn/ (see core/urls.py)
 LANGUAGE_CODE = 'en'
 LANGUAGES = [('en', 'English'), ('bn', 'বাংলা')]
-LOCALE_PATHS = [BASE_DIR / 'locale']
+LOCALE_PATHS = [BASE_DIR / 'locale', BASE_DIR / 'locale_admin']  # locale_admin: Bangla for gaps in Django's own admin (built by locale_admin/build.py)
 TIME_ZONE = 'Asia/Dhaka'
 USE_I18N = True
 USE_TZ = True

@@ -1,0 +1,326 @@
+#
+msgid ""
+msgstr ""
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ""
+"Please enter the correct %(username)s and password for a staff account. Note"
+" that both fields may be case-sensitive."
+msgstr ""
+"স্টাফ অ্যাকাউন্টের সঠিক %(username)s ও পাসওয়ার্ড দিন। দুটো ঘরেই বড় ও ছোট "
+"হাতের অক্ষর আলাদা ধরা হতে পারে।"
+
+msgid "Addition"
+msgstr "যোগ"
+
+msgid "Deletion"
+msgstr "মুছে ফেলা"
+
+msgid "content type"
+msgstr "কনটেন্টের ধরন"
+
+msgid "Added {name} “{object}”."
+msgstr "{name} “{object}” যোগ হয়েছে।"
+
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} “{object}”-এর {fields} বদলানো হয়েছে।"
+
+msgid "Changed {fields}."
+msgstr "{fields} বদলানো হয়েছে।"
+
+msgid "Deleted {name} “{object}”."
+msgstr "{name} “{object}” মুছে ফেলা হয়েছে।"
+
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "একাধিক বাছতে “Control” (ম্যাকে \"Command\") চেপে ধরুন।"
+
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” সফলভাবে যোগ হয়েছে।"
+
+msgid ""
+"The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” সফলভাবে বদলানো হয়েছে। নিচে আবার সম্পাদনা করতে পারেন।"
+
+msgid ""
+"The {name} “{obj}” was added successfully. You may edit it again below."
+msgstr "{name} “{obj}” সফলভাবে যোগ হয়েছে। নিচে আবার সম্পাদনা করতে পারেন।"
+
+msgid ""
+"The {name} “{obj}” was changed successfully. You may add another {name} "
+"below."
+msgstr ""
+"{name} “{obj}” সফলভাবে বদলানো হয়েছে। নিচে আরেকটি {name} যোগ করতে পারেন।"
+
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” সফলভাবে বদলানো হয়েছে।"
+
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s “%(obj)s” সফলভাবে মুছে ফেলা হয়েছে।"
+
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "“%(key)s” আইডির %(name)s নেই। হয়তো মুছে ফেলা হয়েছে?"
+
+msgid "View %s"
+msgstr "%s দেখুন"
+
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(count)sটি %(name)s সফলভাবে বদলানো হয়েছে।"
+msgstr[1] "%(count)sটি %(name)s সফলভাবে বদলানো হয়েছে।"
+
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)sটি বাছাই করা হয়েছে"
+msgstr[1] "সব %(total_count)sটি বাছাই করা হয়েছে"
+
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+msgid "%(app)s administration"
+msgstr "%(app)s প্রশাসন"
+
+msgid "View site"
+msgstr "সাইট দেখুন"
+
+msgid "Clear all filters"
+msgstr "সব ফিল্টার মুছুন"
+
+msgid "Objects"
+msgstr "বিষয়গুলো"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"বাছাই করা %(objects_name)s কি সত্যিই মুছে ফেলতে চান? নিচের সবকিছু ও এদের "
+"সংশ্লিষ্ট তথ্য মুছে যাবে:"
+
+msgid "Recent actions"
+msgstr "সাম্প্রতিক কাজ"
+
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this"
+" page. Would you like to login to a different account?"
+msgstr ""
+"আপনি %(username)s হিসেবে সাইন ইন করেছেন, কিন্তু এই পাতা দেখার অনুমতি নেই। "
+"অন্য অ্যাকাউন্টে সাইন ইন করবেন?"
+
+msgid "Toggle navigation"
+msgstr "মেনু দেখান বা লুকান"
+
+msgid "Start typing to filter…"
+msgstr "খুঁজতে লিখতে শুরু করুন..."
+
+msgid "Filter navigation items"
+msgstr "মেনুতে খুঁজুন"
+
+msgid "entry"
+msgstr "এন্ট্রি"
+
+msgid "entries"
+msgstr "এন্ট্রি"
+
+msgid ""
+"This object doesn’t have a change history. It probably wasn’t added via this"
+" admin site."
+msgstr ""
+"এর কোনো পরিবর্তনের ইতিহাস নেই। সম্ভবত এটি এই অ্যাডমিন থেকে যোগ করা হয়নি।"
+
+msgid "Popup closing…"
+msgstr "পপআপ বন্ধ হচ্ছে..."
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)sটি ফলাফল"
+msgstr[1] "%(counter)sটি ফলাফল"
+
+msgid "View selected %(model)s"
+msgstr "বাছাই করা %(model)s দেখুন"
+
+msgid "Authentication and Authorization"
+msgstr "ব্যবহারকারী ও অনুমতি"
+
+msgid "Enter the same password as before, for verification."
+msgstr "যাচাইয়ের জন্য একই পাসওয়ার্ড আবার লিখুন।"
+
+msgid ""
+"Please enter a correct %(username)s and password. Note that both fields may "
+"be case-sensitive."
+msgstr ""
+"সঠিক %(username)s ও পাসওয়ার্ড দিন। দুটো ঘরেই বড় ও ছোট হাতের অক্ষর আলাদা "
+"ধরা হতে পারে।"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid ""
+"The groups this user belongs to. A user will get all permissions granted to "
+"each of their groups."
+msgstr ""
+"এই ব্যবহারকারী যে গ্রুপগুলোর সদস্য। প্রতিটি গ্রুপের সব অনুমতি তিনি পাবেন।"
+
+msgid "Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only."
+msgstr "আবশ্যক। ১৫০ অক্ষর বা কম। শুধু অক্ষর, সংখ্যা ও @/./+/-/_।"
+
+msgid ""
+"This password is too short. It must contain at least %(min_length)d "
+"character."
+msgid_plural ""
+"This password is too short. It must contain at least %(min_length)d "
+"characters."
+msgstr[0] "পাসওয়ার্ডটি খুব ছোট। কমপক্ষে %(min_length)dটি অক্ষর লাগবে।"
+msgstr[1] "পাসওয়ার্ডটি খুব ছোট। কমপক্ষে %(min_length)dটি অক্ষর লাগবে।"
+
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "পাসওয়ার্ডে কমপক্ষে %(min_length)dটি অক্ষর থাকতে হবে।"
+msgstr[1] "পাসওয়ার্ডে কমপক্ষে %(min_length)dটি অক্ষর থাকতে হবে।"
+
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "পাসওয়ার্ডটি %(verbose_name)s-এর সঙ্গে খুব মিলে যায়।"
+
+msgid "Your password can't be too similar to your other personal information."
+msgstr "পাসওয়ার্ড আপনার অন্য ব্যক্তিগত তথ্যের সঙ্গে খুব মিলতে পারবে না।"
+
+msgid "This password is too common."
+msgstr "এই পাসওয়ার্ডটি খুব প্রচলিত।"
+
+msgid "Your password can't be a commonly used password."
+msgstr "প্রচলিত কোনো পাসওয়ার্ড ব্যবহার করা যাবে না।"
+
+msgid "This password is entirely numeric."
+msgstr "পাসওয়ার্ডটি শুধু সংখ্যা দিয়ে তৈরি।"
+
+msgid "Your password can't be entirely numeric."
+msgstr "পাসওয়ার্ড শুধু সংখ্যা দিয়ে হতে পারবে না।"
+
+msgid ""
+"Enter a valid username. This value may contain only English letters, "
+"numbers, and @/./+/-/_ characters."
+msgstr "সঠিক ইউজারনেম দিন। শুধু ইংরেজি অক্ষর, সংখ্যা ও @/./+/-/_ চলবে।"
+
+msgid ""
+"Enter a valid username. This value may contain only letters, numbers, and "
+"@/./+/-/_ characters."
+msgstr "সঠিক ইউজারনেম দিন। শুধু অক্ষর, সংখ্যা ও @/./+/-/_ চলবে।"
+
+msgid "Show counts"
+msgstr "সংখ্যা দেখান"
+
+msgid "Hide counts"
+msgstr "সংখ্যা লুকান"
+
+msgid "%(delta)s ago"
+msgstr "%(delta)s আগে"
+
+msgid "%(delta)s from now"
+msgstr "%(delta)s পরে"
+
+msgid ", "
+msgstr ", "
+
+msgctxt "naturaltime-past"
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d বছর"
+msgstr[1] "%(num)d বছর"
+
+msgctxt "naturaltime-future"
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] "%(num)d বছর"
+msgstr[1] "%(num)d বছর"
+
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d বছর"
+msgstr[1] "%d বছর"
+
+msgctxt "naturaltime-past"
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d মাস"
+msgstr[1] "%(num)d মাস"
+
+msgctxt "naturaltime-future"
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] "%(num)d মাস"
+msgstr[1] "%(num)d মাস"
+
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d মাস"
+msgstr[1] "%d মাস"
+
+msgctxt "naturaltime-past"
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d সপ্তাহ"
+msgstr[1] "%(num)d সপ্তাহ"
+
+msgctxt "naturaltime-future"
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] "%(num)d সপ্তাহ"
+msgstr[1] "%(num)d সপ্তাহ"
+
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d সপ্তাহ"
+msgstr[1] "%d সপ্তাহ"
+
+msgctxt "naturaltime-past"
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d দিন"
+msgstr[1] "%(num)d দিন"
+
+msgctxt "naturaltime-future"
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] "%(num)d দিন"
+msgstr[1] "%(num)d দিন"
+
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d দিন"
+msgstr[1] "%d দিন"
+
+msgctxt "naturaltime-past"
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d ঘণ্টা"
+msgstr[1] "%(num)d ঘণ্টা"
+
+msgctxt "naturaltime-future"
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] "%(num)d ঘণ্টা"
+msgstr[1] "%(num)d ঘণ্টা"
+
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d ঘণ্টা"
+msgstr[1] "%d ঘণ্টা"
+
+msgctxt "naturaltime-past"
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d মিনিট"
+msgstr[1] "%(num)d মিনিট"
+
+msgctxt "naturaltime-future"
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] "%(num)d মিনিট"
+msgstr[1] "%(num)d মিনিট"
+
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d মিনিট"
+msgstr[1] "%d মিনিট"

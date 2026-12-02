@@ -129,7 +129,7 @@
     <dl class="kv">
       <dt>{% translate 'Monthly income' %}</dt><dd>{{ inputs.monthly_income|taka }}</dd>
       <dt>{% translate 'Years in job or business' %}</dt><dd>{{ inputs.employment_years|plain }}</dd>
-      <dt>{% translate 'Home' %}</dt><dd>{{ home_label }}</dd>
+      <dt>{% translate 'Home' context 'where the applicant lives' %}</dt><dd>{{ home_label }}</dd>
       <dt>{% translate 'Years of credit history' %}</dt><dd>{{ inputs.credit_history_years|plain }}</dd>
       <dt>{% translate 'Late payments, last 2 years' %}</dt><dd>{{ inputs.late_payments_2y|plain }}</dd>
       <dt>{% translate 'Loan applications, last 6 months' %}</dt><dd>{{ inputs.recent_applications_6m|plain }}</dd>

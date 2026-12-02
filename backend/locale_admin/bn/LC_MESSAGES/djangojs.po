@@ -1,0 +1,108 @@
+#
+msgid ""
+msgstr ""
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%(sel)s of %(cnt)s selected"
+msgid_plural "%(sel)s of %(cnt)s selected"
+msgstr[0] "%(cnt)sটির মধ্যে %(sel)sটি বাছাই করা হয়েছে"
+msgstr[1] "%(cnt)sটির মধ্যে %(sel)sটি বাছাই করা হয়েছে"
+
+msgid ""
+"You have unsaved changes on individual editable fields. If you run an "
+"action, your unsaved changes will be lost."
+msgstr ""
+"কিছু ঘরে বদল এখনো সংরক্ষণ হয়নি। এখন কোনো কাজ চালালে সেগুলো হারিয়ে যাবে।"
+
+msgid ""
+"You have selected an action, but you haven't saved your changes to "
+"individual fields yet. Please click OK to save. You'll need to re-run the "
+"action."
+msgstr ""
+"আপনি একটি কাজ বেছেছেন, কিন্তু ঘরের বদলগুলো এখনো সংরক্ষণ হয়নি। সংরক্ষণ করতে "
+"OK চাপুন, তারপর কাজটি আবার চালান।"
+
+msgid ""
+"You have selected an action, and you haven't made any changes on individual "
+"fields. You're probably looking for the Go button rather than the Save "
+"button."
+msgstr ""
+"আপনি একটি কাজ বেছেছেন, কোনো ঘর বদলাননি। সম্ভবত আপনি Save নয়, Go বোতাম "
+"খুঁজছেন।"
+
+msgid "Choose a Time"
+msgstr "সময় বেছে নিন"
+
+msgid "6 p.m."
+msgstr "সন্ধ্যা ৬টা"
+
+msgid "Choose a Date"
+msgstr "তারিখ বেছে নিন"
+
+msgid "January"
+msgstr "জানুয়ারি"
+
+msgid "February"
+msgstr "ফেব্রুয়ারি"
+
+msgid "March"
+msgstr "মার্চ"
+
+msgid "April"
+msgstr "এপ্রিল"
+
+msgid "May"
+msgstr "মে"
+
+msgid "June"
+msgstr "জুন"
+
+msgid "July"
+msgstr "জুলাই"
+
+msgid "August"
+msgstr "আগস্ট"
+
+msgid "September"
+msgstr "সেপ্টেম্বর"
+
+msgid "October"
+msgstr "অক্টোবর"
+
+msgid "November"
+msgstr "নভেম্বর"
+
+msgid "December"
+msgstr "ডিসেম্বর"
+
+msgctxt "one letter Sunday"
+msgid "S"
+msgstr "র"
+
+msgctxt "one letter Monday"
+msgid "M"
+msgstr "সো"
+
+msgctxt "one letter Tuesday"
+msgid "T"
+msgstr "ম"
+
+msgctxt "one letter Wednesday"
+msgid "W"
+msgstr "বু"
+
+msgctxt "one letter Thursday"
+msgid "T"
+msgstr "বৃ"
+
+msgctxt "one letter Friday"
+msgid "F"
+msgstr "শু"
+
+msgctxt "one letter Saturday"
+msgid "S"
+msgstr "শ"

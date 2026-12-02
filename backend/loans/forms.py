@@ -2,7 +2,7 @@ from decimal import Decimal
 
 from django import forms
 from django.core import validators
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from .models import Assessment
 from .templatetags.money import to_ascii_digits
@@ -31,7 +31,7 @@ LABELS = {
     'monthly_income': _('Monthly income (৳)'),
     'existing_emi': _('Current instalments per month (৳)'),
     'employment_years': _('Years in job or business'),
-    'home_status': _('Home'),
+    'home_status': pgettext_lazy('where the applicant lives', 'Home'),
     'credit_history_years': _('Years of credit history'),
     'late_payments_2y': _('Late payments, last 2 years'),
     'recent_applications_6m': _('Loan applications, last 6 months'),

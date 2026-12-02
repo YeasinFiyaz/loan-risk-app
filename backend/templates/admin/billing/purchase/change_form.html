@@ -1,14 +1,14 @@
-{% extends "admin/change_form.html" %}{% load money %}
+{% extends "admin/change_form.html" %}{% load i18n money %}
 {% block object-tools %}{{ block.super }}
 {% if original and original.status == 'pending' %}
 <div class="lr-card lr-decide">
   <div>
-    <span class="lr-pill lr-st-pending">Waiting</span>
-    <p>Look for <b class="lr-mono">{{ original.trx_id }}</b> in your bKash app: <b>{{ original.amount_bdt|taka }}</b> from <b>{{ original.sender_number }}</b>.</p>
+    <span class="lr-pill lr-st-pending">{% translate 'Waiting' %}</span>
+    <p>{% blocktranslate with trx=original.trx_id amount=original.amount_bdt|taka number=original.sender_number|digits %}Look for <b class="lr-mono">{{ trx }}</b> in your bKash app: <b>{{ amount }}</b> from <b>{{ number }}</b>.{% endblocktranslate %}</p>
   </div>
   <div class="lr-pay-do">
-    <form method="post" action="{% url 'admin:decide_payment' original.pk 'approve' %}">{% csrf_token %}<button class="lr-btn lr-btn-ok" type="submit">Payment received: add {{ original.checks }} checks</button></form>
-    <form method="post" action="{% url 'admin:decide_payment' original.pk 'reject' %}">{% csrf_token %}<button class="lr-btn lr-btn-ghost" type="submit">Not found</button></form>
+    <form method="post" action="{% url 'admin:decide_payment' original.pk 'approve' %}">{% csrf_token %}<button class="lr-btn lr-btn-ok" type="submit">{% blocktranslate with n=original.checks|num %}Payment received: add {{ n }} checks{% endblocktranslate %}</button></form>
+    <form method="post" action="{% url 'admin:decide_payment' original.pk 'reject' %}">{% csrf_token %}<button class="lr-btn lr-btn-ghost" type="submit">{% translate 'Not found' %}</button></form>
   </div>
 </div>
 {% endif %}

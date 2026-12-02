@@ -27,7 +27,7 @@ class Assessment(models.Model):
     loan_amount = models.DecimalField(max_digits=14, decimal_places=2)
     interest_rate = models.DecimalField(max_digits=5, decimal_places=2)
     tenure_months = models.PositiveSmallIntegerField()
-    purpose = models.CharField(max_length=30, choices=[(k, l) for k, l, _ in PURPOSES])
+    purpose = models.CharField(_('purpose'), max_length=30, choices=[(k, l) for k, l, _n in PURPOSES])
 
     # Income and work
     monthly_income = models.DecimalField(max_digits=14, decimal_places=2)
@@ -46,13 +46,13 @@ class Assessment(models.Model):
     emi = models.DecimalField(max_digits=14, decimal_places=2)
     probability = models.FloatField()
     percentile = models.PositiveSmallIntegerField()
-    band = models.CharField(max_length=10, choices=BAND_CHOICES)
+    band = models.CharField(_('risk level'), max_length=10, choices=BAND_CHOICES)
     factors = models.JSONField(default=dict)
     warnings = models.JSONField(default=list)
     model_version = models.CharField(max_length=40)
 
     # Officer decision
-    decision = models.CharField(max_length=20, choices=DECISION_CHOICES, default='PENDING')
+    decision = models.CharField(_('decision'), max_length=20, choices=DECISION_CHOICES, default='PENDING')
     decision_note = models.TextField(blank=True)
     decided_at = models.DateTimeField(null=True, blank=True)
 
@@ -64,6 +64,8 @@ class Assessment(models.Model):
 
     class Meta:
         ordering = ['-created_at']
+        verbose_name = _('assessment')
+        verbose_name_plural = _('assessments')
         indexes = [models.Index(fields=['created_by', '-created_at']), models.Index(fields=['band'])]
 
     def __str__(self):

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 13:28+0600\n"
+"POT-Creation-Date: 2026-12-02 16:10+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,105 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\billing\admin.py:33 .\billing\templates\billing\account.html:30
+#: .\templates\admin\nav_sidebar.html:9
+msgid "Payments"
+msgstr "পেমেন্ট"
+
+#: .\billing\admin.py:36
+msgid "Payment"
+msgstr "পেমেন্ট"
+
+#: .\billing\admin.py:38 .\billing\templates\billing\account.html:33
+msgid "Sent"
+msgstr "পাঠানো"
+
+#: .\billing\admin.py:43
+msgid "Buyer"
+msgstr "ক্রেতা"
+
+#: .\billing\admin.py:45 .\templates\admin\index.html:33
+#, python-format
+msgid "%(n)s check"
+msgid_plural "%(n)s checks"
+msgstr[0] "%(n)sটি যাচাই"
+msgstr[1] "%(n)sটি যাচাই"
+
+#: .\billing\admin.py:50 .\billing\templates\billing\account.html:33
+#: .\loans\templates\loans\dashboard.html:49 .\templates\admin\index.html:36
+msgid "Amount"
+msgstr "পরিমাণ"
+
+#: .\billing\admin.py:54
+msgid "Transaction ID"
+msgstr "ট্রানজেকশন আইডি"
+
+#: .\billing\admin.py:57
+#, python-format
+msgid "from %(number)s"
+msgstr "%(number)s থেকে"
+
+#: .\billing\admin.py:59 .\billing\templates\billing\account.html:33
+msgid "Status"
+msgstr "অবস্থা"
+
+#: .\billing\admin.py:64
+#, python-format
+msgid "valid to %(date)s"
+msgstr "%(date)s পর্যন্ত বৈধ"
+
+#: .\billing\admin.py:65 .\templates\admin\billing\purchase\change_form.html:6
+msgid "Waiting"
+msgstr "অপেক্ষমাণ"
+
+#: .\billing\admin.py:65 .\billing\models.py:35
+msgid "Checks added"
+msgstr "যাচাই যোগ হয়েছে"
+
+#: .\billing\admin.py:65 .\billing\admin.py:80
+#: .\templates\admin\billing\purchase\change_form.html:11
+#: .\templates\admin\index.html:44
+msgid "Not found"
+msgstr "পাওয়া যায়নি"
+
+#: .\billing\admin.py:79
+msgid "Payment found in bKash: add the checks"
+msgstr "বিকাশে পেমেন্ট পাওয়া গেছে: যাচাই যোগ করুন"
+
+#: .\billing\admin.py:79
+msgid "Received"
+msgstr "পাওয়া গেছে"
+
+#: .\billing\admin.py:80
+msgid "Payment not in bKash: reject"
+msgstr "বিকাশে পেমেন্ট নেই: বাতিল করুন"
+
+#: .\billing\admin.py:82
+msgid "Payment received: add the checks"
+msgstr "পেমেন্ট পাওয়া গেছে: যাচাই যোগ করুন"
+
+#: .\billing\admin.py:85
+#, python-format
+msgid "%(n)s payment(s) approved; checks added."
+msgstr "%(n)sটি পেমেন্ট অনুমোদিত; যাচাই যোগ হয়েছে।"
+
+#: .\billing\admin.py:88
+msgid "Payment not found: reject"
+msgstr "পেমেন্ট পাওয়া যায়নি: বাতিল করুন"
+
+#: .\billing\admin.py:91
+#, python-format
+msgid "%(n)s payment(s) rejected."
+msgstr "%(n)sটি পেমেন্ট বাতিল হয়েছে।"
+
+#: .\billing\admin.py:97 .\templates\admin\nav_sidebar.html:10
+msgid "Check balances"
+msgstr "যাচাইয়ের ব্যালান্স"
+
+#: .\billing\apps.py:8
+msgid "Checks and payments"
+msgstr "পেমেন্ট ও যাচাই"
 
 #: .\billing\forms.py:14
 msgid "Email"
@@ -87,7 +186,6 @@ msgid "paid checks left"
 msgstr "কেনা যাচাই বাকি"
 
 #: .\billing\models.py:15
-#| msgid "paid checks left"
 msgid "paid checks valid until"
 msgstr "কেনা যাচাইয়ের মেয়াদ"
 
@@ -115,10 +213,6 @@ msgstr "যাচাইয়ের হিসাব"
 #: .\billing\models.py:35
 msgid "Waiting for confirmation"
 msgstr "নিশ্চিতকরণের অপেক্ষায়"
-
-#: .\billing\models.py:35
-msgid "Checks added"
-msgstr "যাচাই যোগ হয়েছে"
 
 #: .\billing\models.py:36
 msgid "Payment not found"
@@ -193,7 +287,6 @@ msgid "Desk"
 msgstr "ডেস্ক"
 
 #: .\billing\packs.py:13
-#| msgid "For one officer’s files in a busy week."
 msgid "For one officer’s files over a season."
 msgstr "একজন কর্মকর্তার এক মৌসুমের ফাইলের জন্য।"
 
@@ -362,31 +455,14 @@ msgstr[1] ""
 msgid "Get more checks"
 msgstr "আরও যাচাই নিন"
 
-#: .\billing\templates\billing\account.html:30
-msgid "Payments"
-msgstr "পেমেন্ট"
-
-#: .\billing\templates\billing\account.html:33
-msgid "Sent"
-msgstr "পাঠানো"
-
 #: .\billing\templates\billing\account.html:33
 #: .\billing\templates\billing\buy.html:19
 msgid "Checks"
 msgstr "যাচাই"
 
 #: .\billing\templates\billing\account.html:33
-#: .\loans\templates\loans\dashboard.html:49
-msgid "Amount"
-msgstr "পরিমাণ"
-
-#: .\billing\templates\billing\account.html:33
 msgid "TrxID"
 msgstr "TrxID"
-
-#: .\billing\templates\billing\account.html:33
-msgid "Status"
-msgstr "অবস্থা"
 
 #: .\billing\templates\billing\account.html:44
 msgid "No payments yet."
@@ -431,7 +507,6 @@ msgstr[0] "%(n)s দিন"
 msgstr[1] "%(n)s দিন"
 
 #: .\billing\templates\billing\buy.html:22
-#| msgid "Pay by bKash"
 msgid "Pay by"
 msgstr "পরিশোধের মাধ্যম"
 
@@ -458,7 +533,6 @@ msgstr ""
 "তারিখ পর্যন্ত চলবে।"
 
 #: .\billing\templates\billing\buy.html:31
-#| msgid "Payment not found"
 msgid "Payment method"
 msgstr "পরিশোধের মাধ্যম"
 
@@ -467,7 +541,6 @@ msgid "Card · Visa or Mastercard"
 msgstr "কার্ড · ভিসা বা মাস্টারকার্ড"
 
 #: .\billing\templates\billing\buy.html:39
-#| msgid "Pay by bKash"
 msgid "Pay with bKash"
 msgstr "বিকাশে পরিশোধ"
 
@@ -481,7 +554,6 @@ msgstr "সেন্ড মানি · পার্সোনাল"
 
 #: .\billing\templates\billing\buy.html:41
 #, python-format
-#| msgid "%(name)s: %(n)s checks"
 msgid "%(name)s · %(n)s checks · %(d)s days"
 msgstr "%(name)s · %(n)sটি যাচাই · %(d)s দিন"
 
@@ -542,7 +614,6 @@ msgid "Contact the maker"
 msgstr "নির্মাতার সঙ্গে যোগাযোগ"
 
 #: .\billing\templates\billing\buy.html:64
-#| msgid "Choose a pack"
 msgid "Choose your card"
 msgstr "আপনার কার্ড বেছে নিন"
 
@@ -587,7 +658,6 @@ msgstr ""
 "href=\"%(here)s?pay=bkash\">বিকাশে পরিশোধ করুন</a>।"
 
 #: .\billing\templates\billing\buy.html:88
-#| msgid "Checks added"
 msgid "Checks added within seconds"
 msgstr "কয়েক সেকেন্ডে যাচাই যোগ হয়"
 
@@ -652,9 +722,6 @@ msgid "Keep checking"
 msgstr "যাচাই চালিয়ে যান"
 
 #: .\billing\templates\billing\plans.html:17
-#| msgid ""
-#| "The checks are added to your account once the payment is confirmed. They do "
-#| "not run out with time."
 msgid ""
 "The checks are added once the payment is confirmed and stay valid for 30, 90"
 " or 180 days, by pack."
@@ -720,6 +787,88 @@ msgstr ""
 #: .\billing\views.py:104
 msgid "Your account is ready."
 msgstr "আপনার অ্যাকাউন্ট তৈরি।"
+
+#: .\core\admin_site.py:28 .\templates\admin\base_site.html:3
+msgid "Loanrisk admin"
+msgstr "Loanrisk অ্যাডমিন"
+
+#: .\core\admin_site.py:29 .\templates\admin\nav_sidebar.html:4
+msgid "Overview"
+msgstr "সারসংক্ষেপ"
+
+#: .\core\admin_site.py:47
+msgid "That payment no longer exists."
+msgstr "এই পেমেন্টটি আর নেই।"
+
+#: .\core\admin_site.py:51
+#, python-format
+msgid "%(n)s checks added to %(user)s. Valid until %(date)s."
+msgstr ""
+"%(user)s-এর অ্যাকাউন্টে %(n)sটি যাচাই যোগ হয়েছে। মেয়াদ %(date)s পর্যন্ত।"
+
+#: .\core\admin_site.py:54 .\core\admin_site.py:58
+#, python-format
+msgid "Payment %(trx)s was already decided; nothing changed."
+msgstr "পেমেন্ট %(trx)s আগেই নিষ্পত্তি হয়েছে; কিছু বদলায়নি।"
+
+#: .\core\admin_site.py:56
+#, python-format
+msgid "Payment %(trx)s marked as not found. No checks added."
+msgstr ""
+"পেমেন্ট %(trx)s পাওয়া যায়নি বলে চিহ্নিত হয়েছে। কোনো যাচাই যোগ হয়নি।"
+
+#: .\loans\admin.py:23 .\loans\templates\loans\_site_foot.html:14
+#: .\loans\templates\loans\_topbar.html:7
+#: .\loans\templates\loans\dashboard.html:2
+#: .\loans\templates\loans\dashboard.html:13
+#: .\templates\admin\nav_sidebar.html:11
+msgid "Assessments"
+msgstr "মূল্যায়নসমূহ"
+
+#: .\loans\admin.py:25 .\loans\templates\loans\check.html:25
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:134
+#: .\loans\views.py:151 .\loans\views.py:263 .\templates\admin\index.html:122
+msgid "Applicant"
+msgstr "আবেদনকারী"
+
+#: .\loans\admin.py:31 .\templates\admin\index.html:122
+msgid "Loan"
+msgstr "ঋণ"
+
+#: .\loans\admin.py:34
+#, python-format
+msgid "%(n)s mo"
+msgstr "%(n)s মাস"
+
+#: .\loans\admin.py:36 .\loans\templates\loans\home.html:124
+#: .\loans\templates\loans\result.html:83 .\templates\admin\index.html:122
+msgid "Risk"
+msgstr "ঝুঁকি"
+
+#: .\loans\admin.py:43 .\loans\forms.py:125
+#: .\loans\templates\loans\dashboard.html:39
+#: .\loans\templates\loans\dashboard.html:49
+#: .\loans\templates\loans\result.html:118 .\loans\views.py:264
+#: .\templates\admin\index.html:122
+msgid "Decision"
+msgstr "সিদ্ধান্ত"
+
+#: .\loans\admin.py:47 .\loans\templates\loans\dashboard.html:49
+#: .\loans\views.py:265
+msgid "Officer"
+msgstr "কর্মকর্তা"
+
+#: .\loans\admin.py:49 .\templates\admin\index.html:126
+msgid "Visitor"
+msgstr "অতিথি"
+
+#: .\loans\admin.py:51 .\templates\admin\index.html:122
+msgid "When"
+msgstr "কখন"
+
+#: .\loans\apps.py:7 .\templates\admin\nav_sidebar.html:6
+msgid "Loan checks"
+msgstr "ঋণ যাচাই"
 
 #: .\loans\context.py:19
 msgid "Owning Loanrisk for our institution"
@@ -823,6 +972,7 @@ msgid "Years in job or business"
 msgstr "চাকরি বা ব্যবসায় কত বছর"
 
 #: .\loans\forms.py:34 .\loans\templates\loans\result.html:132
+msgctxt "where the applicant lives"
 msgid "Home"
 msgstr "বাসস্থান"
 
@@ -890,12 +1040,6 @@ msgstr ""
 "দেরিতে কিস্তি বা অবলোপন থাকা মানে আবেদনকারী আগে ঋণ নিয়েছেন, তাই ঋণ ইতিহাস ০"
 " বছরের বেশি।"
 
-#: .\loans\forms.py:125 .\loans\templates\loans\dashboard.html:39
-#: .\loans\templates\loans\dashboard.html:49
-#: .\loans\templates\loans\result.html:118 .\loans\views.py:264
-msgid "Decision"
-msgstr "সিদ্ধান্ত"
-
 #: .\loans\forms.py:125
 msgid "Note (optional)"
 msgstr "মন্তব্য (ঐচ্ছিক)"
@@ -919,6 +1063,26 @@ msgstr "প্রত্যাখ্যাত"
 #: .\loans\models.py:24
 msgid "file or account no."
 msgstr "ফাইল বা হিসাব নম্বর"
+
+#: .\loans\models.py:30
+msgid "purpose"
+msgstr "উদ্দেশ্য"
+
+#: .\loans\models.py:49
+msgid "risk level"
+msgstr "ঝুঁকির স্তর"
+
+#: .\loans\models.py:55
+msgid "decision"
+msgstr "সিদ্ধান্ত"
+
+#: .\loans\models.py:67
+msgid "assessment"
+msgstr "মূল্যায়ন"
+
+#: .\loans\models.py:68
+msgid "assessments"
+msgstr "মূল্যায়নসমূহ"
 
 #: .\loans\samples.py:16
 msgid "Rahima Begum"
@@ -1360,13 +1524,6 @@ msgstr "কর্মকর্তাদের জন্য"
 msgid "New check"
 msgstr "নতুন যাচাই"
 
-#: .\loans\templates\loans\_site_foot.html:14
-#: .\loans\templates\loans\_topbar.html:7
-#: .\loans\templates\loans\dashboard.html:2
-#: .\loans\templates\loans\dashboard.html:13
-msgid "Assessments"
-msgstr "মূল্যায়নসমূহ"
-
 #: .\loans\templates\loans\_site_foot.html:15
 #: .\loans\templates\registration\login.html:22
 msgid "Sign in"
@@ -1410,7 +1567,7 @@ msgstr ""
 "লোনরিস্ক ঋণ-সিদ্ধান্তে সহায়তার জন্য একটি আনুমানিক হিসাব দেয়। এটি "
 "কর্মকর্তার বিবেচনা, সিআইবি রিপোর্ট বা আপনার প্রতিষ্ঠানের ঋণনীতির বিকল্প নয়।"
 
-#: .\loans\templates\loans\_switches.html:2
+#: .\loans\templates\loans\_switches.html:2 .\templates\admin\_lang.html:1
 msgid "Language"
 msgstr "ভাষা"
 
@@ -1699,12 +1856,6 @@ msgstr "কিছু উত্তর ঠিক করতে হবে"
 msgid "The boxes with a red border show what to change."
 msgstr "লাল দাগের ঘরগুলোতে কী বদলাতে হবে তা দেখানো আছে।"
 
-#: .\loans\templates\loans\check.html:25
-#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:134
-#: .\loans\views.py:151 .\loans\views.py:263
-msgid "Applicant"
-msgstr "আবেদনকারী"
-
 #: .\loans\templates\loans\check.html:26
 msgid "Saved with the assessment so you can find it later."
 msgstr "মূল্যায়নের সাথে সংরক্ষিত হবে, যাতে পরে খুঁজে পান।"
@@ -1738,7 +1889,7 @@ msgid "Bought checks valid until %(date)s."
 msgstr "কেনা যাচাইয়ের মেয়াদ %(date)s পর্যন্ত।"
 
 #: .\loans\templates\loans\dashboard.html:6
-#: .\loans\templates\loans\result.html:6
+#: .\loans\templates\loans\result.html:6 .\templates\admin\index.html:118
 msgid "All assessments"
 msgstr "সব মূল্যায়ন"
 
@@ -1774,7 +1925,7 @@ msgstr "উচ্চ বা অতি উচ্চ ঝুঁকি"
 msgid "Waiting for a decision"
 msgstr "সিদ্ধান্তের অপেক্ষায়"
 
-#: .\loans\templates\loans\dashboard.html:21
+#: .\loans\templates\loans\dashboard.html:21 .\templates\admin\index.html:98
 msgid "Risk mix"
 msgstr "ঝুঁকির বিন্যাস"
 
@@ -1837,10 +1988,6 @@ msgstr "উদ্দেশ্য"
 #: .\loans\templates\loans\dashboard.html:49
 msgid "Chance of default"
 msgstr "খেলাপির সম্ভাবনা"
-
-#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:265
-msgid "Officer"
-msgstr "কর্মকর্তা"
 
 #: .\loans\templates\loans\dashboard.html:66
 msgid "Newer"
@@ -2071,11 +2218,6 @@ msgstr "বিকল্প"
 msgid "EMI"
 msgstr "ইএমআই"
 
-#: .\loans\templates\loans\home.html:124
-#: .\loans\templates\loans\result.html:83
-msgid "Risk"
-msgstr "ঝুঁকি"
-
 #: .\loans\templates\loans\home.html:126
 #: .\loans\templates\loans\result.html:85
 msgid "As requested"
@@ -2162,11 +2304,6 @@ msgid "What does it cost?"
 msgstr "খরচ কত?"
 
 #: .\loans\templates\loans\home.html:167
-#| msgid ""
-#| "Your first three checks are free. After that, checks come in packs paid by "
-#| "bKash: 10 checks for $2, 20 for $5, or 100 for $20. Bought checks stay in "
-#| "your account until you use them. An institution can also license Loanrisk or"
-#| " own it outright, with no limit."
 msgid ""
 "Your first three checks are free. After that, checks come in packs paid by "
 "bKash or card: 10 checks for $2 valid 30 days, 30 for $5 valid 90 days, or "
@@ -2489,6 +2626,198 @@ msgstr "মাস"
 msgid "Default risk %"
 msgstr "খেলাপি ঝুঁকি %"
 
+#: .\templates\admin\base_site.html:15
+msgid "admin"
+msgstr "অ্যাডমিন"
+
+#: .\templates\admin\billing\purchase\change_form.html:7
+#, python-format
+msgid ""
+"Look for <b class=\"lr-mono\">%(trx)s</b> in your bKash app: "
+"<b>%(amount)s</b> from <b>%(number)s</b>."
+msgstr ""
+"আপনার বিকাশ অ্যাপে <b class=\"lr-mono\">%(trx)s</b> খুঁজুন: "
+"<b>%(number)s</b> থেকে <b>%(amount)s</b>।"
+
+#: .\templates\admin\billing\purchase\change_form.html:10
+#, python-format
+msgid "Payment received: add %(n)s checks"
+msgstr "পেমেন্ট পাওয়া গেছে: %(n)sটি যাচাই যোগ করুন"
+
+#: .\templates\admin\index.html:14
+#, python-format
+msgid "Good morning, %(name)s"
+msgstr "সুপ্রভাত, %(name)s"
+
+#: .\templates\admin\index.html:14
+#, python-format
+msgid "Good afternoon, %(name)s"
+msgstr "শুভ অপরাহ্ন, %(name)s"
+
+#: .\templates\admin\index.html:14
+#, python-format
+msgid "Good evening, %(name)s"
+msgstr "শুভ সন্ধ্যা, %(name)s"
+
+#: .\templates\admin\index.html:15
+#, python-format
+msgid "%(n)s bKash payment is waiting for you to confirm."
+msgid_plural "%(n)s bKash payments are waiting for you to confirm."
+msgstr[0] "%(n)sটি বিকাশ পেমেন্ট আপনার নিশ্চিতকরণের অপেক্ষায়।"
+msgstr[1] "%(n)sটি বিকাশ পেমেন্ট আপনার নিশ্চিতকরণের অপেক্ষায়।"
+
+#: .\templates\admin\index.html:15
+msgid "No payments are waiting. You are all caught up."
+msgstr "কোনো পেমেন্ট অপেক্ষায় নেই। সব কাজ শেষ।"
+
+#: .\templates\admin\index.html:17
+msgid "All payments"
+msgstr "সব পেমেন্ট"
+
+#: .\templates\admin\index.html:23
+msgid "Payment queue"
+msgstr "পেমেন্টের সারি"
+
+#: .\templates\admin\index.html:24
+#, python-format
+msgid "%(n)s waiting · %(amount)s"
+msgstr "%(n)sটি অপেক্ষায় · %(amount)s"
+
+#: .\templates\admin\index.html:27
+msgid ""
+"Find each Transaction ID in your bKash app, check the amount, then confirm."
+msgstr ""
+"প্রতিটি ট্রানজেকশন আইডি আপনার বিকাশ অ্যাপে খুঁজুন, পরিমাণ মিলিয়ে দেখুন, "
+"তারপর নিশ্চিত করুন।"
+
+#: .\templates\admin\index.html:37
+msgid "From"
+msgstr "যে নম্বর থেকে"
+
+#: .\templates\admin\index.html:42
+msgid "Payment received"
+msgstr "পেমেন্ট পাওয়া গেছে"
+
+#: .\templates\admin\index.html:49
+#, python-format
+msgid "See all %(n)s waiting payments"
+msgstr "অপেক্ষমাণ সব %(n)sটি পেমেন্ট দেখুন"
+
+#: .\templates\admin\index.html:53
+msgid "No payments waiting."
+msgstr "কোনো পেমেন্ট অপেক্ষায় নেই।"
+
+#: .\templates\admin\index.html:53
+msgid ""
+"When someone sends money by bKash and types their TrxID, it appears here "
+"with one-click buttons."
+msgstr ""
+"কেউ বিকাশে টাকা পাঠিয়ে TrxID লিখলে তা এখানে এক ক্লিকের বোতামসহ দেখা যাবে।"
+
+#: .\templates\admin\index.html:60
+msgid "Money in this month"
+msgstr "এ মাসে আয়"
+
+#: .\templates\admin\index.html:62
+#, python-format
+msgid "%(n)s pack since %(date)s · %(total)s in total"
+msgid_plural "%(n)s packs since %(date)s · %(total)s in total"
+msgstr[0] "%(date)s থেকে %(n)sটি প্যাক · মোট %(total)s"
+msgstr[1] "%(date)s থেকে %(n)sটি প্যাক · মোট %(total)s"
+
+#: .\templates\admin\index.html:65
+msgid "Checks run, last 7 days"
+msgstr "যাচাই, গত ৭ দিনে"
+
+#: .\templates\admin\index.html:67
+#, python-format
+msgid "%(today)s today · %(open)s still without a decision"
+msgstr "আজ %(today)sটি · %(open)sটির সিদ্ধান্ত এখনো বাকি"
+
+#: .\templates\admin\index.html:70 .\templates\admin\nav_sidebar.html:12
+msgid "Officers"
+msgstr "কর্মকর্তা"
+
+#: .\templates\admin\index.html:72
+#, python-format
+msgid "%(n)s joined in the last 7 days"
+msgstr "গত ৭ দিনে যোগ দিয়েছেন %(n)s জন"
+
+#: .\templates\admin\index.html:75
+msgid "Paid checks not yet used"
+msgstr "কেনা যাচাই, এখনো অব্যবহৃত"
+
+#: .\templates\admin\index.html:77
+msgid "Across all accounts, still in date"
+msgstr "সব অ্যাকাউন্ট মিলিয়ে, মেয়াদ আছে এমন"
+
+#: .\templates\admin\index.html:83
+msgid "Checks run per day"
+msgstr "দৈনিক যাচাই"
+
+#: .\templates\admin\index.html:84
+#, python-format
+msgid "%(n)s in the last 14 days"
+msgstr "গত ১৪ দিনে %(n)sটি"
+
+#: .\templates\admin\index.html:86
+msgid "Checks run on each of the last 14 days"
+msgstr "গত ১৪ দিনের প্রতিদিনের যাচাই"
+
+#: .\templates\admin\index.html:89
+#, python-format
+msgid "%(n)s on %(day)s"
+msgstr "%(day)s: %(n)sটি"
+
+#: .\templates\admin\index.html:90
+msgid "Today"
+msgstr "আজ"
+
+#: .\templates\admin\index.html:99
+#, python-format
+msgid "%(n)s check, 14 days"
+msgid_plural "%(n)s checks, 14 days"
+msgstr[0] "%(n)sটি যাচাই, ১৪ দিনে"
+msgstr[1] "%(n)sটি যাচাই, ১৪ দিনে"
+
+#: .\templates\admin\index.html:111
+msgid "No checks in the last 14 days yet."
+msgstr "গত ১৪ দিনে কোনো যাচাই হয়নি।"
+
+#: .\templates\admin\index.html:117
+msgid "Latest checks"
+msgstr "সাম্প্রতিক যাচাই"
+
+#: .\templates\admin\index.html:136
+msgid "No loan checks yet. They appear here as officers use the site."
+msgstr ""
+"এখনো কোনো ঋণ যাচাই হয়নি। কর্মকর্তারা সাইট ব্যবহার করলে এখানে দেখা যাবে।"
+
+#: .\templates\admin\nav_sidebar.html:2
+msgid "Admin sections"
+msgstr "অ্যাডমিন বিভাগ"
+
+#: .\templates\admin\nav_sidebar.html:6
+msgid "People and access"
+msgstr "ব্যবহারকারী ও অনুমতি"
+
+#: .\templates\admin\nav_sidebar.html:6
+msgid "Payments and checks"
+msgstr "পেমেন্ট ও যাচাই"
+
+#: .\templates\admin\nav_sidebar.html:9
+#, python-format
+msgid "%(n)s waiting for confirmation"
+msgstr "%(n)sটি নিশ্চিতকরণের অপেক্ষায়"
+
+#: .\templates\admin\nav_sidebar.html:13
+msgid "Groups"
+msgstr "গ্রুপ"
+
+#: .\templates\admin\nav_sidebar.html:17
+msgid "Open the site"
+msgstr "সাইট খুলুন"
+
 #~ msgid ""
 #~ "Pay by bKash. Checks are added to your account and do not run out with time."
 #~ msgstr ""
@@ -2510,6 +2839,3 @@ msgstr "খেলাপি ঝুঁকি %"
 
 #~ msgid "Never"
 #~ msgstr "শেষ হয় না"
-
-#~ msgid "I have paid: add my checks"
-#~ msgstr "পরিশোধ করেছি: যাচাই যোগ করুন"

@@ -17,15 +17,16 @@ from django.shortcuts import redirect
 from django.urls import path, reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _, gettext_lazy
 
 CHART_DAYS = 14
-BANDS = [('LOW', 'Low'), ('MEDIUM', 'Medium'), ('HIGH', 'High'), ('VERY_HIGH', 'Very high')]
+BANDS = ['LOW', 'MEDIUM', 'HIGH', 'VERY_HIGH']
 
 
 class LoanriskAdminSite(admin.AdminSite):
     site_header = 'Loanrisk'
-    site_title = 'Loanrisk admin'
-    index_title = 'Overview'
+    site_title = gettext_lazy('Loanrisk admin')
+    index_title = gettext_lazy('Overview')
 
     def get_urls(self):
         return [
@@ -36,24 +37,25 @@ class LoanriskAdminSite(admin.AdminSite):
     def decide_payment(self, request, pk, verdict):
         """One click from the dashboard or the payments list: approve or reject one payment."""
         from billing.models import Purchase
+        from loans.templatetags.money import local_date, localize_digits
         if request.method != 'POST' or verdict not in ('approve', 'reject'):
             return HttpResponseNotAllowed(['POST'])
         if not request.user.has_perm('billing.change_purchase'):
             raise PermissionDenied
         p = Purchase.objects.select_related('user').filter(pk=pk).first()
         if p is None:
-            messages.error(request, 'That payment no longer exists.')
+            messages.error(request, _('That payment no longer exists.'))
         elif verdict == 'approve':
             if Purchase.approve(pk, request.user):
                 p.refresh_from_db()
-                messages.success(request, f'{p.checks} checks added to {p.user}. '
-                                          f'Valid until {timezone.localtime(p.valid_until):%d %b %Y}.')
+                messages.success(request, _('%(n)s checks added to %(user)s. Valid until %(date)s.') % {
+                    'n': localize_digits(p.checks), 'user': p.user, 'date': local_date(p.valid_until)})
             else:
-                messages.warning(request, f'Payment {p.trx_id} was already decided; nothing changed.')
+                messages.warning(request, _('Payment %(trx)s was already decided; nothing changed.') % {'trx': p.trx_id})
         elif Purchase.reject(pk, request.user):
-            messages.warning(request, f'Payment {p.trx_id} marked as not found. No checks added.')
+            messages.warning(request, _('Payment %(trx)s marked as not found. No checks added.') % {'trx': p.trx_id})
         else:
-            messages.warning(request, f'Payment {p.trx_id} was already decided; nothing changed.')
+            messages.warning(request, _('Payment %(trx)s was already decided; nothing changed.') % {'trx': p.trx_id})
         # Back to the page the button was on (the dashboard or the payments list).
         # Only its path is kept, so the redirect never leaves this site.
         back = urlsplit(request.META.get('HTTP_REFERER', ''))
@@ -85,6 +87,7 @@ class LoanriskAdminSite(admin.AdminSite):
 def dashboard():
     from billing.models import Allowance, Purchase
     from loans.models import Assessment
+    from loans.scoring import BAND_LABELS
 
     now = timezone.localtime()
     today = now.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -115,8 +118,8 @@ def dashboard():
     mix_rows = dict(Assessment.objects.filter(created_at__gte=chart_start)
                     .values_list('band').annotate(n=Count('id')))
     mix_total = sum(mix_rows.values())
-    mix = [{'key': k.lower(), 'code': k, 'label': label, 'n': mix_rows.get(k, 0),
-            'pct': round(mix_rows.get(k, 0) * 100 / mix_total) if mix_total else 0} for k, label in BANDS]
+    mix = [{'key': k.lower(), 'code': k, 'label': BAND_LABELS[k], 'n': mix_rows.get(k, 0),
+            'pct': round(mix_rows.get(k, 0) * 100 / mix_total) if mix_total else 0} for k in BANDS]
 
     User = get_user_model()
     live = Q(credits_until__isnull=True) | Q(credits_until__gt=now)

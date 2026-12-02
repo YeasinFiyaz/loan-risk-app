@@ -170,9 +170,15 @@ class PreferenceTests(TestCase):
         self.assertRedirects(self.client.get('/language/en/?next=/bn/check/'), '/check/', fetch_redirect_response=False)
         self.assertContains(self.client.get('/check/'), '<html lang="en"')
 
-    def test_admin_reachable_after_choosing_bangla(self):
+    def test_admin_follows_the_chosen_language(self):
         self.client.get('/language/bn/?next=/')
-        self.assertRedirects(self.client.get('/admin/'), '/admin/login/?next=/admin/')
+        self.assertRedirects(self.client.get('/admin/'), '/bn/admin/', fetch_redirect_response=False)
+        resp = self.client.get('/bn/admin/login/')
+        self.assertContains(resp, '<html lang="bn"')
+        self.assertContains(resp, 'বাংলা')
+        # The switch goes back to the English admin
+        self.assertRedirects(self.client.get('/language/en/?next=/bn/admin/login/'), '/admin/login/',
+                             fetch_redirect_response=False)
 
     def test_theme_switch(self):
         self.assertNotContains(self.client.get('/'), 'data-theme=')  # follows the device until chosen

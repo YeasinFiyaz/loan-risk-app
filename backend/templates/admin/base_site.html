@@ -1,6 +1,6 @@
-{% extends "admin/base.html" %}{% load static %}
+{% extends "admin/base.html" %}{% load i18n static %}
 
-{% block title %}{% if subtitle %}{{ subtitle }} · {% endif %}{{ title }} · Loanrisk admin{% endblock %}
+{% block title %}{% if subtitle %}{{ subtitle }} · {% endif %}{{ title }} · {% translate 'Loanrisk admin' %}{% endblock %}
 
 {% block extrastyle %}{{ block.super }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +12,10 @@
 {% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'loans/admin.css' %}">{% endblock %}
 
 {% block branding %}
-<div id="site-name"><a href="{% url 'admin:index' %}" class="lr-brand">{% include 'loans/_gauge.svg.html' %}<b>loanrisk</b><span>admin</span></a></div>
-{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+<div id="site-name"><a href="{% url 'admin:index' %}" class="lr-brand">{% include 'loans/_gauge.svg.html' %}<b>loanrisk</b><span>{% translate 'admin' %}</span></a></div>
+{% if user.is_anonymous %}{% include "admin/_lang.html" %}{% include "admin/color_theme_toggle.html" %}{% endif %}
 {% endblock %}
+
+{% block welcome-msg %}{% include "admin/_lang.html" %}{{ block.super }}{% endblock %}
 
 {% block nav-global %}{% endblock %}

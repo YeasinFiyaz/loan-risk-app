@@ -19,6 +19,13 @@ def localize_digits(text):
     return text.translate(BN_DIGITS) if (translation.get_language() or '').startswith('bn') else text
 
 
+def local_date(dt, fmt='j M Y'):
+    """A date in the page's language and time zone, with Bangla digits on Bangla pages."""
+    from django.utils import timezone
+    from django.utils.formats import date_format
+    return localize_digits(date_format(timezone.localtime(dt), fmt)) if dt else ''
+
+
 def to_ascii_digits(text):
     return str(text).translate(TO_ASCII)
 

@@ -2,10 +2,16 @@ from django.contrib import admin, messages
 from django.contrib.humanize.templatetags.humanize import naturaltime
 from django.urls import reverse
 from django.utils.html import format_html
+from django.utils.translation import gettext as _, gettext_lazy, ngettext
 
-from loans.templatetags.money import taka
+from loans.templatetags.money import local_date, localize_digits, taka
 
+from . import packs
 from .models import Allowance, Purchase
+
+
+def pack_name(code):
+    return next((p['name'] for p in packs.PACKS if p['code'] == code), code.capitalize())
 
 
 @admin.register(Purchase)
@@ -24,36 +30,39 @@ class PurchaseAdmin(admin.ModelAdmin):
         return False
 
     def changelist_view(self, request, extra_context=None):
-        return super().changelist_view(request, {'title': 'Payments', **(extra_context or {})})
+        return super().changelist_view(request, {'title': _('Payments'), **(extra_context or {})})
 
     def change_view(self, request, object_id, form_url='', extra_context=None):
-        return super().change_view(request, object_id, form_url, {'title': 'Payment', **(extra_context or {})})
+        return super().change_view(request, object_id, form_url, {'title': _('Payment'), **(extra_context or {})})
 
-    @admin.display(description='Sent', ordering='created_at')
+    @admin.display(description=gettext_lazy('Sent'), ordering='created_at')
     def sent(self, p):
-        return format_html('<span title="{}">{}</span>', p.created_at.strftime('%d %b %Y, %H:%M'),
-                           naturaltime(p.created_at))
+        return format_html('<span title="{}">{}</span>', local_date(p.created_at, 'j M Y, H:i'),
+                           localize_digits(naturaltime(p.created_at)))
 
-    @admin.display(description='Buyer', ordering='user__username')
+    @admin.display(description=gettext_lazy('Buyer'), ordering='user__username')
     def buyer(self, p):
+        checks = ngettext('%(n)s check', '%(n)s checks', p.checks) % {'n': localize_digits(p.checks)}
         return format_html('<span class="lr-who"><span class="lr-avatar" aria-hidden="true">{}</span>'
-                           '<span>{}<small>{} · {} checks</small></span></span>',
-                           p.user.get_username()[:1].upper(), p.user.get_username(), p.pack.capitalize(), p.checks)
+                           '<span>{}<small>{} · {}</small></span></span>',
+                           p.user.get_username()[:1].upper(), p.user.get_username(), pack_name(p.pack), checks)
 
-    @admin.display(description='Amount', ordering='amount_bdt')
+    @admin.display(description=gettext_lazy('Amount'), ordering='amount_bdt')
     def amount(self, p):
         return format_html('<span class="lr-money">{}</span>', taka(p.amount_bdt))
 
-    @admin.display(description='Transaction ID', ordering='trx_id')
+    @admin.display(description=gettext_lazy('Transaction ID'), ordering='trx_id')
     def trx(self, p):
-        return format_html('<span class="lr-mono">{}</span><small class="lr-sub">from {}</small>', p.trx_id, p.sender_number)
+        return format_html('<span class="lr-mono">{}</span><small class="lr-sub">{}</small>', p.trx_id,
+                           _('from %(number)s') % {'number': localize_digits(p.sender_number)})
 
-    @admin.display(description='Status', ordering='status')
+    @admin.display(description=gettext_lazy('Status'), ordering='status')
     def status_pill(self, p):
         extra = ''
         if p.status == Purchase.APPROVED and p.valid_until:
-            extra = format_html('<small class="lr-sub">valid to {}</small>', p.valid_until.strftime('%d %b %Y'))
-        short = {Purchase.PENDING: 'Waiting', Purchase.APPROVED: 'Checks added', Purchase.REJECTED: 'Not found'}
+            extra = format_html('<small class="lr-sub">{}</small>',
+                                _('valid to %(date)s') % {'date': local_date(p.valid_until)})
+        short = {Purchase.PENDING: _('Waiting'), Purchase.APPROVED: _('Checks added'), Purchase.REJECTED: _('Not found')}
         return format_html('<span class="lr-pill lr-st-{}" title="{}">{}</span>{}', p.status, p.get_status_display(),
                            short.get(p.status, p.get_status_display()), extra)
 
@@ -64,25 +73,28 @@ class PurchaseAdmin(admin.ModelAdmin):
         url = lambda v: reverse('admin:decide_payment', args=[p.pk, v])
         return format_html(
             '<span class="lr-row-do">'
-            '<button class="lr-btn lr-btn-ok lr-btn-sm" type="submit" formaction="{}" title="Payment found in bKash: add the checks">Received</button>'
-            '<button class="lr-btn lr-btn-ghost lr-btn-sm" type="submit" formaction="{}" title="Payment not in bKash: reject">Not found</button>'
-            '</span>', url('approve'), url('reject'))
+            '<button class="lr-btn lr-btn-ok lr-btn-sm" type="submit" formaction="{}" title="{}">{}</button>'
+            '<button class="lr-btn lr-btn-ghost lr-btn-sm" type="submit" formaction="{}" title="{}">{}</button>'
+            '</span>',
+            url('approve'), _('Payment found in bKash: add the checks'), _('Received'),
+            url('reject'), _('Payment not in bKash: reject'), _('Not found'))
 
-    @admin.action(description='Payment received: add the checks')
+    @admin.action(description=gettext_lazy('Payment received: add the checks'))
     def approve(self, request, queryset):
         done = sum(Purchase.approve(p.pk, request.user) for p in queryset)
-        self.message_user(request, f'{done} purchase(s) approved; checks added.', messages.SUCCESS)
+        self.message_user(request, _('%(n)s payment(s) approved; checks added.') % {'n': localize_digits(done)},
+                          messages.SUCCESS)
 
-    @admin.action(description='Payment not found: reject')
+    @admin.action(description=gettext_lazy('Payment not found: reject'))
     def reject(self, request, queryset):
         done = sum(Purchase.reject(p.pk, request.user) for p in queryset)
-        self.message_user(request, f'{done} purchase(s) rejected.', messages.WARNING)
+        self.message_user(request, _('%(n)s payment(s) rejected.') % {'n': localize_digits(done)}, messages.WARNING)
 
 
 @admin.register(Allowance)
 class AllowanceAdmin(admin.ModelAdmin):
     def changelist_view(self, request, extra_context=None):
-        return super().changelist_view(request, {'title': 'Check balances', **(extra_context or {})})
+        return super().changelist_view(request, {'title': _('Check balances'), **(extra_context or {})})
 
     list_display = ['user', 'free_used', 'credits', 'credits_until', 'unlimited']
     list_filter = ['unlimited']

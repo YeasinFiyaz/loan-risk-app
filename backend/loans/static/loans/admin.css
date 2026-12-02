@@ -478,3 +478,20 @@ body.login { background: var(--lr-bg); }
 .lr-decide { clear: both; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 .lr-decide p { margin: 8px 0 0; font-size: 14px; color: var(--lr-ink-2); }
 .lr-decide b { color: var(--lr-ink); }
+
+/* English | বাংলা switch, the same pill as on the site */
+.lr-lang {
+  display: inline-flex; padding: 3px; gap: 2px; margin-right: 12px; vertical-align: middle;
+  background: var(--lr-surface); border: 1px solid var(--lr-line); border-radius: 999px; line-height: 1;
+}
+#user-tools .lr-lang a, .lr-lang a:link, .lr-lang a:visited {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px;
+  color: var(--lr-muted); font-size: 13px; font-weight: 500; text-decoration: none;
+  transition: color .15s, background-color .15s;
+}
+#user-tools .lr-lang a:hover { color: var(--lr-ink); background: transparent; }
+#user-tools .lr-lang a[aria-current], .lr-lang a[aria-current] {
+  background: var(--lr-paper); color: var(--lr-ink); font-weight: 600; box-shadow: 0 0 0 1px var(--lr-line);
+}
+.login #header .lr-lang { margin: 0 8px 0 12px; }
+html[lang="bn"] body { line-height: 1.6; }
