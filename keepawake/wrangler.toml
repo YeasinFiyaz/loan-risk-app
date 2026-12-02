@@ -1,0 +1,12 @@
+# Deploy from this folder on the yeasinfiyaz@gmail.com Cloudflare account (never the NRF one):
+#   XDG_CONFIG_HOME=/e/Projects/GoliCat/share/.wrangler-home npx wrangler@4 deploy
+name = "loanrisk-keepawake"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false   # no public address; it only runs on its timer
+
+[triggers]
+# Every 10 minutes from 00:00 to 19:50 UTC = 06:00 to 01:50 in Bangladesh (UTC+6).
+# The server then sleeps from about 02:05 to 06:00, which keeps the account well inside
+# Render's 750 free hours a month shared by all its services (this uses about 620).
+crons = ["*/10 0-19 * * *"]
