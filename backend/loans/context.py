@@ -8,7 +8,7 @@ from django.utils.translation import gettext as _
 
 from billing import allowance
 
-from .preferences import THEME_COOKIE, THEMES, switch_url
+from .preferences import MOVED, MOVED_COOKIE, THEME_COOKIE, THEMES, switch_url
 
 
 # The person who made Loanrisk, and how an institution reaches him to license or buy it.
@@ -37,6 +37,7 @@ def site(request):
         'other_lang_url': reverse('set_language', args=[other]) + '?next=' + here,
         'lang_urls': {code: reverse('set_language', args=[code]) + '?next=' + here for code, _n in settings.LANGUAGES},
         'theme': theme if theme in THEMES else 'auto',
+        'moved': request.COOKIES.get(MOVED_COOKIE) if request.COOKIES.get(MOVED_COOKIE) in MOVED else '',
         'checks': SimpleLazyObject(lambda: allowance.status(request)),
         'maker': MAKER,
         'owner_mailto': _owner_mailto(),

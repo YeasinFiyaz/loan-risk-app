@@ -1,0 +1,109 @@
+/* Loanrisk switches, shared by the website and the admin.
+   Stretch (dark / light) and Slider (English / বাংলা). Flat colours, no gradients or glows.
+   Both are plain links: the server switches the theme or language, and on the next page
+   the knob or bar travels across once (class is-moved, from a one-time cookie). */
+
+:root {
+  --sw-rail: #ffffff; --sw-line: #cfcfc9; --sw-muted: #5d615e; --sw-ink: #0d0f0e;
+  --sw-sun: #e3a21a; --sw-night: #f1f2ee; --sw-on: #006a4e; --sw-on-ink: #ffffff; --sw-focus: #006a4e;
+  --sw-spring: cubic-bezier(.3, 1.35, .5, 1); --sw-ease: cubic-bezier(.65, 0, .35, 1);
+}
+:root[data-theme="dark"] {
+  --sw-rail: #181b19; --sw-line: #3b403c; --sw-muted: #a1a6a2; --sw-ink: #f1f2ee;
+  --sw-on: #00835f; --sw-focus: #4fe0a7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sw-rail: #181b19; --sw-line: #3b403c; --sw-muted: #a1a6a2; --sw-ink: #f1f2ee;
+    --sw-on: #00835f; --sw-focus: #4fe0a7;
+  }
+}
+
+/* ---------- Stretch: dark / light ---------- */
+.ts { display: inline-flex; vertical-align: middle; line-height: 1; }
+.ts .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ts a.ts-rail, .ts a.ts-rail:link, .ts a.ts-rail:visited {
+  position: relative; width: 64px; height: 32px; box-sizing: border-box; flex: none;
+  border: 1px solid var(--sw-line); border-radius: 16px; background: var(--sw-rail);
+  text-decoration: none; border-bottom: 1px solid var(--sw-line); padding: 0; margin: 0;
+  transition: border-color .2s;
+}
+.ts a.ts-rail:hover { border-color: var(--sw-muted); }
+.ts a.ts-rail:focus-visible { outline: 2px solid var(--sw-focus); outline-offset: 3px; }
+.ts-thumb {
+  position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 12px;
+  background: var(--sw-sun); transition: left .3s var(--sw-ease), width .3s var(--sw-ease);
+}
+.ts-ico {
+  position: absolute; top: 8px; width: 14px; height: 14px; z-index: 1; fill: none;
+  stroke: var(--sw-muted); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+}
+.ts-sun { left: 8px; }
+.ts-moon { left: 40px; }
+
+/* Light on screen: knob on the sun, the link goes to dark */
+.ts-to-dark .ts-sun { stroke: #0d0f0e; }
+.ts-to-dark:hover .ts-thumb { width: 30px; }
+/* Dark on screen: knob on the moon, the link goes to light */
+.ts-to-light .ts-thumb { left: 35px; background: var(--sw-night); }
+.ts-to-light .ts-moon { stroke: #111312; }
+.ts-to-light:hover .ts-thumb { left: 29px; width: 30px; }
+
+/* Which of the two links is shown: the one that leads away from the theme on screen.
+   The hiding rules are !important so no page style (the admin's phone layout shows every
+   header link) can bring back the second link. */
+.ts a.ts-rail { display: inline-block; }
+:root[data-theme="light"] .ts .ts-to-light { display: none !important; }
+:root[data-theme="dark"] .ts .ts-to-dark { display: none !important; }
+@media not (prefers-color-scheme: dark) { :root:not([data-theme]) .ts .ts-to-light { display: none !important; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .ts .ts-to-dark { display: none !important; } }
+
+/* Just switched: the knob stretches across, then settles */
+.ts.is-moved .ts-to-light .ts-thumb { animation: ts-to-right .55s var(--sw-ease) .05s both; }
+.ts.is-moved .ts-to-dark .ts-thumb { animation: ts-to-left .55s var(--sw-ease) .05s both; }
+@keyframes ts-to-right {
+  0% { left: 3px; width: 24px; background: var(--sw-sun); }
+  50% { left: 3px; width: 56px; }
+  100% { left: 35px; width: 24px; background: var(--sw-night); }
+}
+@keyframes ts-to-left {
+  0% { left: 35px; width: 24px; background: var(--sw-night); }
+  50% { left: 3px; width: 56px; }
+  100% { left: 3px; width: 24px; background: var(--sw-sun); }
+}
+
+/* ---------- Slider: English / বাংলা ---------- */
+.ls {
+  position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; vertical-align: middle;
+  padding: 3px; box-sizing: border-box; border: 1px solid var(--sw-line); border-radius: 999px;
+  background: var(--sw-rail); line-height: 1;
+}
+.ls-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px;
+  background: var(--sw-on); transition: transform .45s var(--sw-spring);
+}
+.ls-bn .ls-thumb { transform: translateX(100%); }
+.ls a, .ls a:link, .ls a:visited {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 26px; padding: 0 12px; border-radius: 999px; border: 0;
+  font-family: "Instrument Sans", "Anek Bangla", system-ui, sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--sw-muted); text-decoration: none; text-transform: none; letter-spacing: 0;
+  transition: color .2s;
+}
+.ls a[lang="bn"] { font-family: "Anek Bangla", "Instrument Sans", system-ui, sans-serif; font-size: 14px; }
+.ls a:hover { color: var(--sw-ink); text-decoration: none; }
+.ls a[aria-current], .ls a[aria-current]:hover { color: var(--sw-on-ink); }
+.ls a:focus-visible { outline: 2px solid var(--sw-focus); outline-offset: 2px; }
+
+/* Just switched: the green bar slides over to the new language */
+.ls-bn.is-moved .ls-thumb { animation: ls-to-bn .55s var(--sw-spring) .05s both; }
+.ls-en.is-moved .ls-thumb { animation: ls-to-en .55s var(--sw-spring) .05s both; }
+.ls.is-moved a[aria-current] { animation: ls-ink .55s linear .05s both; }
+@keyframes ls-to-bn { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes ls-to-en { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes ls-ink { 0%, 35% { color: var(--sw-muted); } 100% { color: var(--sw-on-ink); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-thumb, .ls-thumb, .ls a { transition: none; }
+  .ts.is-moved .ts-thumb, .ls.is-moved .ls-thumb, .ls.is-moved a[aria-current] { animation: none; }
+}

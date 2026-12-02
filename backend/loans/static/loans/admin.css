@@ -479,19 +479,19 @@ body.login { background: var(--lr-bg); }
 .lr-decide p { margin: 8px 0 0; font-size: 14px; color: var(--lr-ink-2); }
 .lr-decide b { color: var(--lr-ink); }
 
-/* English | বাংলা switch, the same pill as on the site */
-.lr-lang {
-  display: inline-flex; padding: 3px; gap: 2px; margin-right: 12px; vertical-align: middle;
-  background: var(--lr-surface); border: 1px solid var(--lr-line); border-radius: 999px; line-height: 1;
-}
-#user-tools .lr-lang a, .lr-lang a:link, .lr-lang a:visited {
-  display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px;
-  color: var(--lr-muted); font-size: 13px; font-weight: 500; text-decoration: none;
-  transition: color .15s, background-color .15s;
-}
-#user-tools .lr-lang a:hover { color: var(--lr-ink); background: transparent; }
-#user-tools .lr-lang a[aria-current], .lr-lang a[aria-current] {
-  background: var(--lr-paper); color: var(--lr-ink); font-weight: 600; box-shadow: 0 0 0 1px var(--lr-line);
-}
-.login #header .lr-lang { margin: 0 8px 0 12px; }
+/* English | বাংলা and dark / light switches (look: switches.css) */
+#user-tools .ls { margin-right: 12px; }
+#user-tools .ls a, #user-tools .ls a:hover { display: inline-flex; line-height: 1; padding: 0 12px; border-radius: 999px; background: transparent; }
+#user-tools .ls a { color: var(--sw-muted); }
+#user-tools .ls a:hover { color: var(--sw-ink); }
+#user-tools .ls a[aria-current] { color: var(--sw-on-ink); }
+#user-tools .ts a.ts-rail, #user-tools .ts a.ts-rail:hover { padding: 0; border: 1px solid var(--sw-line); border-radius: 16px; background: var(--sw-rail); }
+#user-tools .ts a.ts-rail:hover { border-color: var(--sw-muted); }
+#user-tools .ts { margin-left: 12px; }
+.login #branding { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
+.login #header .ls, .login #header .ts { margin: 0; }
+.login #branding #site-name { flex: 1 0 100%; display: flex; justify-content: center; }
+#header .ls a:link, #header .ls a:visited { color: var(--sw-muted); }
+#header .ls a:hover { color: var(--sw-ink); }
+#header .ls a[aria-current]:link, #header .ls a[aria-current]:visited { color: var(--sw-on-ink); }
 html[lang="bn"] body { line-height: 1.6; }

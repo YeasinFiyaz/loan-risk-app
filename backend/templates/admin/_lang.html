@@ -1,1 +1,1 @@
-{% load i18n %}<span class="lr-lang" role="group" aria-label="{% translate 'Language' %}"><a href="{{ lang_urls.en }}" lang="en" hreflang="en" rel="nofollow"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a><a href="{{ lang_urls.bn }}" lang="bn" hreflang="bn" rel="nofollow"{% if lang == 'bn' %} aria-current="true"{% endif %}>বাংলা</a></span>
+{% include 'loans/_lang_switch.html' %}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 16:10+0600\n"
+"POT-Creation-Date: 2026-12-02 16:52+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -608,7 +608,7 @@ msgstr ""
 "দেওয়া হবে।"
 
 #: .\billing\templates\billing\buy.html:61
-#: .\loans\templates\loans\base.html:32
+#: .\loans\templates\loans\base.html:33
 #: .\loans\templates\registration\login.html:26
 msgid "Contact the maker"
 msgstr "নির্মাতার সঙ্গে যোগাযোগ"
@@ -1430,6 +1430,10 @@ msgstr "এই পাতাটি নেই"
 msgid "The link may be old, or the assessment may belong to another officer."
 msgstr "লিংকটি পুরোনো হতে পারে, অথবা মূল্যায়নটি অন্য কোনো কর্মকর্তার।"
 
+#: .\loans\templates\loans\_lang_switch.html:1
+msgid "Language"
+msgstr "ভাষা"
+
 #: .\loans\templates\loans\_maker.html:1
 msgid "Designed and built by"
 msgstr "ডিজাইন ও তৈরি করেছেন"
@@ -1503,7 +1507,7 @@ msgstr ""
 
 #: .\loans\templates\loans\_site_foot.html:7
 #: .\loans\templates\loans\_topbar.html:8 .\loans\templates\loans\about.html:2
-#: .\loans\templates\loans\base.html:35 .\loans\templates\loans\home.html:14
+#: .\loans\templates\loans\base.html:36 .\loans\templates\loans\home.html:14
 msgid "How it works"
 msgstr "কীভাবে কাজ করে"
 
@@ -1558,7 +1562,7 @@ msgid "Model %(v)s"
 msgstr "মডেল %(v)s"
 
 #: .\loans\templates\loans\_site_foot.html:29
-#: .\loans\templates\loans\base.html:35
+#: .\loans\templates\loans\base.html:36
 msgid ""
 "Loanrisk gives an estimate to support a lending decision. It does not "
 "replace the officer’s judgment, the CIB report or your institution’s credit "
@@ -1567,21 +1571,13 @@ msgstr ""
 "লোনরিস্ক ঋণ-সিদ্ধান্তে সহায়তার জন্য একটি আনুমানিক হিসাব দেয়। এটি "
 "কর্মকর্তার বিবেচনা, সিআইবি রিপোর্ট বা আপনার প্রতিষ্ঠানের ঋণনীতির বিকল্প নয়।"
 
-#: .\loans\templates\loans\_switches.html:2 .\templates\admin\_lang.html:1
-msgid "Language"
-msgstr "ভাষা"
+#: .\loans\templates\loans\_theme_switch.html:4
+msgid "Switch to dark mode"
+msgstr "ডার্ক মোডে যান"
 
-#: .\loans\templates\loans\_switches.html:5
-msgid "Theme"
-msgstr "থিম"
-
-#: .\loans\templates\loans\_switches.html:6
-msgid "Light"
-msgstr "লাইট"
-
-#: .\loans\templates\loans\_switches.html:6
-msgid "Dark"
-msgstr "ডার্ক"
+#: .\loans\templates\loans\_theme_switch.html:5
+msgid "Switch to light mode"
+msgstr "লাইট মোডে যান"
 
 #: .\loans\templates\loans\_topbar.html:4
 msgid "Main"
@@ -1807,11 +1803,11 @@ msgstr ""
 "বাংলাদেশের ব্যাংক, আর্থিক প্রতিষ্ঠান ও ক্ষুদ্রঋণ প্রতিষ্ঠানের জন্য ঋণ খেলাপি"
 " ঝুঁকি যাচাই। সহজ প্রশ্ন, খেলাপি হওয়ার আনুমানিক সম্ভাবনা এবং তার কারণ।"
 
-#: .\loans\templates\loans\base.html:19
+#: .\loans\templates\loans\base.html:20
 msgid "Skip to content"
 msgstr "মূল অংশে যান"
 
-#: .\loans\templates\loans\base.html:24
+#: .\loans\templates\loans\base.html:25
 msgid ""
 "Saved assessments are stored temporarily on this server and may be lost when"
 " it restarts. Connect a database (DATABASE_URL) to keep them."
@@ -1819,12 +1815,12 @@ msgstr ""
 "সংরক্ষিত মূল্যায়নগুলো এই সার্ভারে অস্থায়ীভাবে রাখা আছে এবং রিস্টার্ট হলে "
 "হারিয়ে যেতে পারে। স্থায়ীভাবে রাখতে একটি ডেটাবেস (DATABASE_URL) যুক্ত করুন।"
 
-#: .\loans\templates\loans\base.html:31
+#: .\loans\templates\loans\base.html:32
 #: .\loans\templates\registration\login.html:26
 msgid "Want Loanrisk for your institution?"
 msgstr "আপনার প্রতিষ্ঠানের জন্য Loanrisk চান?"
 
-#: .\loans\templates\loans\base.html:31
+#: .\loans\templates\loans\base.html:32
 msgid ""
 "License it or own it outright, with your name and logo, set up to your "
 "request."
@@ -2626,6 +2622,47 @@ msgstr "মাস"
 msgid "Default risk %"
 msgstr "খেলাপি ঝুঁকি %"
 
+#: .\templates\admin\base.html:30
+#, fuzzy
+#| msgid "Skip to content"
+msgid "Skip to main content"
+msgstr "মূল অংশে যান"
+
+#: .\templates\admin\base.html:45
+msgid "Welcome,"
+msgstr ""
+
+#: .\templates\admin\base.html:50
+msgid "View site"
+msgstr ""
+
+#: .\templates\admin\base.html:55
+msgid "Documentation"
+msgstr ""
+
+#: .\templates\admin\base.html:59
+#, fuzzy
+#| msgid "Password"
+msgid "Change password"
+msgstr "পাসওয়ার্ড"
+
+#: .\templates\admin\base.html:63
+msgid "Log out"
+msgstr ""
+
+#: .\templates\admin\base.html:75
+#, fuzzy
+#| msgid "Breadcrumb"
+msgid "Breadcrumbs"
+msgstr "পথ"
+
+#: .\templates\admin\base.html:78
+#, fuzzy
+#| msgctxt "where the applicant lives"
+#| msgid "Home"
+msgid "Home"
+msgstr "বাসস্থান"
+
 #: .\templates\admin\base_site.html:15
 msgid "admin"
 msgstr "অ্যাডমিন"
@@ -2817,6 +2854,15 @@ msgstr "গ্রুপ"
 #: .\templates\admin\nav_sidebar.html:17
 msgid "Open the site"
 msgstr "সাইট খুলুন"
+
+#~ msgid "Theme"
+#~ msgstr "থিম"
+
+#~ msgid "Light"
+#~ msgstr "লাইট"
+
+#~ msgid "Dark"
+#~ msgstr "ডার্ক"
 
 #~ msgid ""
 #~ "Pay by bKash. Checks are added to your account and do not run out with time."

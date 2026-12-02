@@ -198,6 +198,27 @@ class PreferenceTests(TestCase):
                              fetch_redirect_response=False)
         self.assertRedirects(self.client.get('/theme/purple/?next=/'), '/', fetch_redirect_response=False)
 
+    def test_switch_moves_once_after_a_switch(self):
+        self.assertNotIn('is-moved', self.client.get('/').content.decode())
+        self.client.get('/theme/dark/?next=/')
+        html = self.client.get('/')
+        self.assertContains(html, 'class="ts is-moved"')        # the knob stretches across once
+        self.assertEqual(html.cookies['switched'].value, '')   # and the flag is cleared
+        self.client.cookies.pop('switched', None)
+        self.assertNotContains(self.client.get('/'), 'is-moved')
+        self.client.get('/language/bn/?next=/')
+        self.assertContains(self.client.get('/bn/'), 'class="ls ls-bn is-moved"')
+
+    def test_admin_uses_the_site_theme_and_switches(self):
+        html = self.client.get('/admin/login/').content.decode()
+        self.assertNotIn('admin/js/theme.js', html)            # no separate admin theme memory
+        self.assertNotIn('data-theme=', html)
+        self.assertIn('loans/switches.css', html)
+        self.assertIn('class="ts-rail ts-to-dark"', html)
+        self.assertIn('class="ls ls-en"', html)
+        self.client.get('/theme/dark/?next=/admin/login/')
+        self.assertIn('<html lang="en" dir="ltr" data-theme="dark">', self.client.get('/admin/login/').content.decode())
+
 
 class ViewTests(TestCase):
     def setUp(self):

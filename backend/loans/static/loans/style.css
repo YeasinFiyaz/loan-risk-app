@@ -155,15 +155,8 @@ small { font-size: var(--t-sm); }
 .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; }
 .linkish:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
-/* Language and theme switches */
-.switches { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
-.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; font-size: var(--t-xs); line-height: 1; }
-.seg a { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; transition: color .15s, background-color .15s, box-shadow .15s; }
-.seg a:hover { color: var(--ink); }
-.seg a[aria-current] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--line); font-weight: 600; }
-.seg svg { width: 13px; height: 13px; flex: none; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) .seg .t-dark { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-weight: 600; } }
-@media not (prefers-color-scheme: dark) { :root:not([data-theme]) .seg .t-light { background: var(--paper); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 0 0 1px var(--line); font-weight: 600; } }
+/* Language and theme switches (look: switches.css) */
+.switches { display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
 
 /* ---------- Data marks ---------- */
 .tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: var(--t-xs); font-weight: 600; white-space: nowrap; line-height: 1.5; }
