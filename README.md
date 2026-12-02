@@ -29,7 +29,7 @@ Live: https://loanrisk.vercel.app (passes through to the Render server)
 |---|---|
 | `backend/` | Django project (`core/` settings, `loans/` app: views, forms, scoring, templates, CSS, tests) |
 | `ml_model/` | `train_model.py` and the trained model (`saved_model/model.json`, `meta.json`) |
-| `frontend/` | Only `vercel.json`, so loanrisk.vercel.app forwards to Render |
+| `vercel.json` | Makes loanrisk.vercel.app forward every request to the Render server (no build) |
 | `.github/workflows/keep-alive.yml` | Pings `/health/` every 5 minutes so the free Render server never sleeps |
 
 ## The model
