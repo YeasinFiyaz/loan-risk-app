@@ -1,85 +1,243 @@
-from rest_framework.views import APIView
-from rest_framework.response import Response
-from rest_framework import status
-from rest_framework.permissions import AllowAny
-from .models import LoanApplication
-from .serializers import LoanApplicationSerializer, LoanApplicationListSerializer
-from .predictor import predict_risk
+import csv
+from decimal import Decimal
+
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import views as auth_views
+from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db.models import Avg, Count, Q
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
+
+from . import scoring
+from .forms import WHATIF_FIELDS, AssessmentForm, DecisionForm
+from .models import Assessment
+from .templatetags.money import taka
+from .throttle import allowed
 
 
-class SubmitApplicationView(APIView):
-    permission_classes = [AllowAny]
-
-    def post(self, request):
-        serializer = LoanApplicationSerializer(data=request.data)
-        if serializer.is_valid():
-            application = serializer.save()
-            try:
-                result = predict_risk(request.data)
-                application.risk_score    = result['risk_score']
-                application.risk_category = result['risk_category']
-                application.save()
-
-                return Response({
-                    'id':             application.id,
-                    'full_name':      application.full_name,
-                    'risk_score':     application.risk_score,
-                    'risk_category':  application.risk_category,
-                    'is_default':     result['is_default'],
-                    'threshold_used': result['threshold_used'],
-                    'message':        'Application submitted and evaluated successfully.',
-                }, status=status.HTTP_201_CREATED)
-
-            except Exception as e:
-                application.delete()
-                return Response({
-                    'error': f'Prediction failed: {str(e)}'
-                }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
-
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+def _too_many(request):
+    return render(request, 'loans/too_many.html', status=429)
 
 
-class ApplicationListView(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request):
-        apps       = LoanApplication.objects.all()
-        serializer = LoanApplicationListSerializer(apps, many=True)
-        return Response(serializer.data)
-
-
-class ApplicationDetailView(APIView):
-    permission_classes = [AllowAny]
-
-    def get(self, request, pk):
-        try:
-            app        = LoanApplication.objects.get(pk=pk)
-            serializer = LoanApplicationSerializer(app)
-            return Response(serializer.data)
-        except LoanApplication.DoesNotExist:
-            return Response(
-                {'error': 'Application not found'},
-                status=status.HTTP_404_NOT_FOUND
-            )
+def _result_context(inputs, result):
+    """Everything the result page shows besides the headline score."""
+    return {
+        'result': result,
+        'inputs': inputs,
+        'purpose_label': scoring.PURPOSE_LABELS[inputs['purpose']],
+        'home_label': scoring.HOME_LABELS[inputs['home_status']],
+        'scenarios': scoring.scenarios(inputs),
+        'max_low': scoring.max_amount_for_band(inputs, 'LOW'),
+        'max_medium': scoring.max_amount_for_band(inputs, 'MEDIUM'),
+        'max_burden': scoring.max_amount_for_burden(inputs),
+        'burden_ok': result.total_burden <= settings.DEBT_BURDEN_LIMIT,
+        'meta': scoring.model_meta(),
+    }
 
 
-class DashboardStatsView(APIView):
-    permission_classes = [AllowAny]
+def _plain(v):
+    """300000.00 -> 300000, 12.50 -> 12.5 (for showing numbers in form boxes)."""
+    if isinstance(v, Decimal):
+        return int(v) if v == v.to_integral_value() else v.normalize()
+    return v
 
-    def get(self, request):
-        apps = LoanApplication.objects.all()
 
-        total     = apps.count()
-        low       = apps.filter(risk_category='LOW').count()
-        medium    = apps.filter(risk_category='MEDIUM').count()
-        high      = apps.filter(risk_category='HIGH').count()
-        very_high = apps.filter(risk_category='VERY_HIGH').count()
+def _whatif_forms(inputs, name='', reference=''):
+    """Editable what-if form plus a hidden copy of the original answers."""
+    initial = {**{k: _plain(v) for k, v in inputs.items()}, 'applicant_name': name, 'reference': reference}
+    return AssessmentForm(initial=initial, require_name=False), AssessmentForm(initial=initial, prefix='base', require_name=False)
 
-        return Response({
-            'total_applications': total,
-            'low_risk':           low,
-            'medium_risk':        medium,
-            'high_risk':          high,
-            'very_high_risk':     very_high,
-            'default_rate':       round((high + very_high) / total * 100, 2) if total > 0 else 0,
-        })
+
+@require_GET
+def home(request):
+    return render(request, 'loans/home.html', {'meta': scoring.model_meta()})
+
+
+@require_http_methods(['GET', 'POST'])
+def check(request):
+    """The risk check form. Signed-in officers get the result saved;
+    everyone else sees it once and nothing is stored."""
+    signed_in = request.user.is_authenticated
+    if request.method == 'GET':
+        return render(request, 'loans/check.html', {'form': AssessmentForm(require_name=signed_in)})
+
+    if not allowed(request, 'check_user' if signed_in else 'check_anon'):
+        return _too_many(request)
+
+    form = AssessmentForm(request.POST, require_name=signed_in)
+    if not form.is_valid():
+        return render(request, 'loans/check.html', {'form': form}, status=400)
+
+    inputs = form.inputs()
+    result = scoring.assess(inputs)
+
+    if signed_in:
+        a = form.save(commit=False)
+        a.created_by = request.user
+        a.emi = round(result.emi, 2)
+        a.probability = result.probability
+        a.percentile = result.percentile
+        a.band = result.band
+        a.factors = result.factors
+        a.warnings = result.warnings
+        a.model_version = scoring.model_meta()['version']
+        a.save()
+        messages.success(request, 'Assessment saved.')
+        return redirect('assessment', pk=a.pk)
+
+    whatif_form, base_form = _whatif_forms(inputs, form.cleaned_data.get('applicant_name', ''))
+    return render(request, 'loans/result.html', {
+        **_result_context(inputs, result),
+        'name': form.cleaned_data.get('applicant_name') or 'Applicant',
+        'saved': None, 'whatif_form': whatif_form, 'base_form': base_form, 'whatif_fields': WHATIF_FIELDS,
+    })
+
+
+@require_POST
+def whatif(request):
+    """Re-score with changed numbers and compare with the original. Never saved."""
+    if not allowed(request, 'check_user' if request.user.is_authenticated else 'check_anon'):
+        return _too_many(request)
+    base = AssessmentForm(request.POST, prefix='base', require_name=False)
+    new = AssessmentForm(request.POST, require_name=False)
+    if not base.is_valid():
+        messages.error(request, 'The original answers were missing. Please start a new check.')
+        return redirect('check')
+    base_inputs = base.inputs()
+    if not new.is_valid():
+        base_result = scoring.assess(base_inputs)
+        return render(request, 'loans/result.html', {
+            **_result_context(base_inputs, base_result),
+            'name': base.cleaned_data.get('applicant_name') or 'Applicant',
+            'whatif_form': new, 'base_form': AssessmentForm(initial=base.cleaned_data, prefix='base', require_name=False),
+            'whatif_fields': WHATIF_FIELDS, 'whatif_errors': True,
+        }, status=400)
+
+    new_inputs = new.inputs()
+    result = scoring.assess(new_inputs)
+    base_result = scoring.assess(base_inputs)
+    name = base.cleaned_data.get('applicant_name') or 'Applicant'
+    whatif_form, base_form = _whatif_forms(new_inputs, name, base.cleaned_data.get('reference', ''))
+    base_form = AssessmentForm(initial={**{k: _plain(v) for k, v in base_inputs.items()}, 'applicant_name': name,
+                                        'reference': base.cleaned_data.get('reference', '')},
+                               prefix='base', require_name=False)
+    show = lambda f, v: taka(v) if f in ('loan_amount', 'monthly_income', 'existing_emi') else _plain(v)
+    changes = [(new[f].label, show(f, base_inputs[f]), show(f, new_inputs[f]))
+               for f in WHATIF_FIELDS if base_inputs[f] != new_inputs[f]]
+    save_form = AssessmentForm(initial={**new_inputs, 'applicant_name': name,
+                                        'reference': base.cleaned_data.get('reference', '')})
+    return render(request, 'loans/result.html', {
+        **_result_context(new_inputs, result),
+        'name': name, 'whatif_form': whatif_form, 'base_form': base_form, 'whatif_fields': WHATIF_FIELDS,
+        'compare': base_result, 'changes': changes, 'save_form': save_form,
+        'source_id': request.POST.get('source_id', '') if request.POST.get('source_id', '').isdigit() else '',
+    })
+
+
+def _visible(request):
+    qs = Assessment.objects.select_related('created_by')
+    return qs if request.user.is_staff else qs.filter(created_by=request.user)
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def assessment(request, pk):
+    a = get_object_or_404(_visible(request), pk=pk)
+    if request.method == 'POST':
+        form = DecisionForm(request.POST, instance=a)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.decided_at = None if obj.decision == 'PENDING' else timezone.now()
+            obj.save()
+            messages.success(request, 'Decision recorded.')
+            return redirect('assessment', pk=a.pk)
+    else:
+        form = DecisionForm(instance=a)
+
+    inputs = a.inputs()
+    result = scoring.assess(inputs)
+    # Show the score as it was saved, even if the model has changed since.
+    result.probability, result.band, result.percentile = a.probability, a.band, a.percentile
+    result.raising, result.lowering = a.factors.get('raising', []), a.factors.get('lowering', [])
+    result.warnings = a.warnings
+    whatif_form, base_form = _whatif_forms(inputs, a.applicant_name, a.reference)
+    return render(request, 'loans/result.html', {
+        **_result_context(inputs, result),
+        'name': a.applicant_name, 'saved': a, 'decision_form': form,
+        'whatif_form': whatif_form, 'base_form': base_form, 'whatif_fields': WHATIF_FIELDS,
+        'model_changed': a.model_version != scoring.model_meta()['version'],
+    })
+
+
+@login_required
+@require_GET
+def dashboard(request):
+    qs = _visible(request)
+    stats = qs.aggregate(
+        total=Count('id'), avg=Avg('probability'),
+        low=Count('id', filter=Q(band='LOW')), medium=Count('id', filter=Q(band='MEDIUM')),
+        high=Count('id', filter=Q(band='HIGH')), very_high=Count('id', filter=Q(band='VERY_HIGH')),
+        pending=Count('id', filter=Q(decision='PENDING')),
+    )
+    for key in ['low', 'medium', 'high', 'very_high']:
+        stats[key + '_pct'] = round(100 * stats[key] / stats['total']) if stats['total'] else 0
+
+    band, decision, q = request.GET.get('band', ''), request.GET.get('decision', ''), request.GET.get('q', '').strip()
+    if band in dict(Assessment.BAND_CHOICES):
+        qs = qs.filter(band=band)
+    if decision in dict(Assessment.DECISION_CHOICES):
+        qs = qs.filter(decision=decision)
+    if q:
+        qs = qs.filter(Q(applicant_name__icontains=q) | Q(reference__icontains=q))
+
+    if request.GET.get('format') == 'csv':
+        return _csv(qs)
+
+    page = Paginator(qs, 25).get_page(request.GET.get('page'))
+    params = request.GET.copy()
+    params.pop('page', None)
+    return render(request, 'loans/dashboard.html', {
+        'stats': stats, 'page': page, 'band': band, 'decision': decision, 'q': q,
+        'bands': Assessment.BAND_CHOICES, 'decisions': Assessment.DECISION_CHOICES,
+        'querystring': params.urlencode(),
+    })
+
+
+def _csv(qs):
+    resp = HttpResponse(content_type='text/csv; charset=utf-8')
+    resp['Content-Disposition'] = f'attachment; filename="loanrisk-{timezone.localdate()}.csv"'
+    resp.write('﻿')  # lets Excel read Bangla names correctly
+    w = csv.writer(resp)
+    w.writerow(['Date', 'Applicant', 'Reference', 'Loan amount', 'Rate %', 'Months', 'Purpose', 'Monthly income',
+                'EMI', 'Default risk %', 'Band', 'Decision', 'Officer'])
+    for a in qs:
+        w.writerow([timezone.localtime(a.created_at).strftime('%Y-%m-%d %H:%M'), a.applicant_name, a.reference,
+                    a.loan_amount, a.interest_rate, a.tenure_months, a.get_purpose_display(), a.monthly_income,
+                    a.emi, a.percent, a.get_band_display(), a.get_decision_display(),
+                    a.created_by.get_username() if a.created_by else ''])
+    return resp
+
+
+@require_GET
+def about(request):
+    return render(request, 'loans/about.html', {'meta': scoring.model_meta(),
+                                                'band_labels': scoring.BAND_LABELS})
+
+
+@require_GET
+def health(request):
+    return JsonResponse({'ok': True, 'model': scoring.model_meta()['version']})
+
+
+class LoginView(auth_views.LoginView):
+    template_name = 'registration/login.html'
+    redirect_authenticated_user = True
+
+    def post(self, request, *args, **kwargs):
+        if not allowed(request, 'login'):
+            return _too_many(request)
+        return super().post(request, *args, **kwargs)

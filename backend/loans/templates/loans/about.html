@@ -1,0 +1,54 @@
+{% extends 'loans/base.html' %}{% load money humanize %}
+{% block title %}How it works{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>How the score is made</h1>
+<p class="lead muted">A plain explanation of the model behind Loanrisk, what it is good at, and where it is weak.</p>
+
+<div class="card">
+  <h2>The data</h2>
+  <p>The model learned from {{ meta.rows.train|add:meta.rows.validation|add:meta.rows.test|intcomma }} finished personal loans (LendingClub, 2007–2018), each marked as repaid or not repaid. On average {{ meta.base_default_rate|times100|floatformat:0 }}% of those borrowers did not repay.</p>
+  <p>That data comes from the United States. Bangladeshi borrowers are different, so the model only uses answers that mean the same thing in both countries:</p>
+  <ul>
+    <li><strong>Ratios, not Taka or dollar amounts.</strong> Instalment as a share of income, loan size compared with income, and existing debt as a share of income.</li>
+    <li><strong>Credit behaviour.</strong> Late payments, court cases, write-offs, recent applications, number of loans and length of credit history, the same items a CIB report shows.</li>
+    <li><strong>Background.</strong> Years in the job or business, housing, and the purpose of the loan.</li>
+  </ul>
+  <p>Two adjustments for Bangladesh: the number of loans and cards a person has is left out, because a short credit file is normal here and would wrongly push almost everyone to high risk; and any homeowner counts as a homeowner, whether or not they have a home loan.</p>
+  <p>It does <em>not</em> use loan grade, credit score, gender, religion, district or any other personal trait.</p>
+</div>
+
+<div class="card">
+  <h2>How accurate it is</h2>
+  <p>The model was tested on {{ meta.rows.test|intcomma }} loans it had never seen. It ranks borrowers correctly {{ meta.test_auc|times100|floatformat:0 }}% of the time (ROC-AUC {{ meta.test_auc|floatformat:2 }}): pick one borrower who repaid and one who did not, and the second gets the higher score that often. That is useful for sorting applicants but far from certain, which is why the result is advice for the officer, not a decision.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Band</th><th class="num">Score range</th><th class="num">Share of borrowers</th><th class="num">Actually did not repay</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill low">Low risk</span></td><td class="num">below {{ meta.band_cutoffs.LOW|times100|floatformat:1 }}%</td><td class="num">{{ meta.bands.LOW.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.LOW.observed_default_rate|times100|floatformat:1 }}%</td></tr>
+        <tr><td><span class="pill medium">Medium risk</span></td><td class="num">{{ meta.band_cutoffs.LOW|times100|floatformat:1 }}–{{ meta.band_cutoffs.MEDIUM|times100|floatformat:1 }}%</td><td class="num">{{ meta.bands.MEDIUM.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.MEDIUM.observed_default_rate|times100|floatformat:1 }}%</td></tr>
+        <tr><td><span class="pill high">High risk</span></td><td class="num">{{ meta.band_cutoffs.MEDIUM|times100|floatformat:1 }}–{{ meta.band_cutoffs.HIGH|times100|floatformat:1 }}%</td><td class="num">{{ meta.bands.HIGH.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.HIGH.observed_default_rate|times100|floatformat:1 }}%</td></tr>
+        <tr><td><span class="pill very-high">Very high risk</span></td><td class="num">{{ meta.band_cutoffs.HIGH|times100|floatformat:1 }}% and above</td><td class="num">{{ meta.bands.VERY_HIGH.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.VERY_HIGH.observed_default_rate|times100|floatformat:1 }}%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>It behaves logically</h2>
+  <p>The model is built so that, with everything else the same, a smaller loan, less existing debt, fewer late payments, fewer court cases or write-offs, fewer recent applications or a longer credit history can never make the risk go up. The "safer options" and "try different numbers" tools rely on this.</p>
+  <p>The reasons listed under "Why this score" come straight from the model's own calculation for that applicant (SHAP values), not from a fixed checklist.</p>
+</div>
+
+<div class="card">
+  <h2>Limits you should know</h2>
+  <ul>
+    <li>The US borrowers mostly took loans smaller than half a year's income, repaid over 3 or 5 years. Bigger loans, very short periods or very high instalments are outside that experience; the result page warns you when this happens.</li>
+    <li>Default rates in Bangladesh differ by lender and product. Treat the percentage as a comparison between applicants, and watch how your own borrowers repay over time.</li>
+    <li>The {{ debt_burden_limit|floatformat:0 }}% debt-burden limit is a common lending rule of thumb that your administrator can change. Follow your own institution's and Bangladesh Bank's rules.</li>
+    <li>Always confirm income and CIB information from documents.</li>
+  </ul>
+  <p class="muted"><small>Model version {{ meta.version }}.</small></p>
+</div>
+</div>
+{% endblock %}

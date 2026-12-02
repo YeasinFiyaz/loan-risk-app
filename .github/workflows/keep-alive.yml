@@ -1,6 +1,6 @@
 # Keeps the Render free-tier backend awake.
 # Render spins a free service down after 15 minutes without traffic,
-# so this pings a read-only endpoint every 5 minutes.
+# so this pings the /health/ page every 5 minutes.
 # It does not touch the app code; delete this file to stop it.
 name: Keep backend awake
 
@@ -20,8 +20,8 @@ jobs:
       - name: Ping backend
         run: |
           curl -fsS --retry 3 --retry-delay 10 --max-time 120 \
-            "https://loan-risk-backend-dvwz.onrender.com/api/loans/dashboard/stats/" -o /dev/null \
+            "https://loan-risk-backend-dvwz.onrender.com/health/" -o /dev/null \
             -w "HTTP %{http_code} in %{time_total}s\n"
-          curl -fsS --max-time 60 "https://loanrisk.vercel.app/" -o /dev/null \
+          curl -fsS --max-time 60 "https://loanrisk.vercel.app/health/" -o /dev/null \
             -w "Frontend HTTP %{http_code}\n"
 

@@ -1,0 +1,69 @@
+{% extends 'loans/base.html' %}{% load money %}
+{% block title %}Assessments{% endblock %}
+{% block content %}
+<div class="actions" style="justify-content:space-between;margin-bottom:12px">
+  <h1 style="margin:0">{% if user.is_staff %}All assessments{% else %}My assessments{% endif %}</h1>
+  <a class="btn" href="{% url 'check' %}">Check a loan</a>
+</div>
+
+<div class="grid-4" style="margin-bottom:12px">
+  <div class="stat"><div class="label">Assessments</div><div class="value">{{ stats.total }}</div></div>
+  <div class="stat"><div class="label">Average default risk</div><div class="value">{% if stats.avg is not None %}{{ stats.avg|times100|floatformat:1 }}%{% else %}—{% endif %}</div></div>
+  <div class="stat"><div class="label">High or very high</div><div class="value">{{ stats.high|add:stats.very_high }}</div></div>
+  <div class="stat"><div class="label">Waiting for a decision</div><div class="value">{{ stats.pending }}</div></div>
+</div>
+{% if stats.total %}
+<div class="card">
+  <div class="distribution" role="img" aria-label="Low {{ stats.low }}, medium {{ stats.medium }}, high {{ stats.high }}, very high {{ stats.very_high }}">
+    <span class="low" style="width:{{ stats.low_pct }}%"></span><span class="medium" style="width:{{ stats.medium_pct }}%"></span><span class="high" style="width:{{ stats.high_pct }}%"></span><span class="very-high" style="width:{{ stats.very_high_pct }}%"></span>
+  </div>
+  <div class="actions" style="gap:16px;font-size:.92rem">
+    <span><span class="pill low">Low</span> {{ stats.low }}</span>
+    <span><span class="pill medium">Medium</span> {{ stats.medium }}</span>
+    <span><span class="pill high">High</span> {{ stats.high }}</span>
+    <span><span class="pill very-high">Very high</span> {{ stats.very_high }}</span>
+  </div>
+</div>
+{% endif %}
+
+<form method="get" class="card searchbar" role="search">
+  <div class="field"><label for="q">Search name or file no.</label><input id="q" name="q" value="{{ q }}"></div>
+  <div class="field"><label for="band">Risk band</label>
+    <select id="band" name="band"><option value="">All bands</option>
+      {% for k, l in bands %}<option value="{{ k }}" {% if band == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="decision">Decision</label>
+    <select id="decision" name="decision"><option value="">All decisions</option>
+      {% for k, l in decisions %}<option value="{{ k }}" {% if decision == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div class="actions"><button class="btn" type="submit">Apply</button>
+    {% if q or band or decision %}<a href="{% url 'dashboard' %}">Clear</a>{% endif %}</div>
+</form>
+
+{% if page.object_list %}
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Applicant</th><th class="num">Amount</th><th>Purpose</th><th class="num">Default risk</th><th>Decision</th>{% if user.is_staff %}<th>Officer</th>{% endif %}</tr></thead>
+    <tbody>
+    {% for a in page %}
+      <tr>
+        <td>{{ a.created_at|date:"j M Y" }}</td>
+        <td><a href="{% url 'assessment' a.pk %}">{{ a.applicant_name }}</a>{% if a.reference %}<br><small class="muted">{{ a.reference }}</small>{% endif %}</td>
+        <td class="num">{{ a.loan_amount|taka }}</td>
+        <td>{{ a.get_purpose_display }}</td>
+        <td class="num">{{ a.percent }}% <span class="pill {{ a.band|band_class }}">{{ a.get_band_display }}</span></td>
+        <td>{{ a.get_decision_display }}</td>
+        {% if user.is_staff %}<td>{{ a.created_by.get_username|default:"—" }}</td>{% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="pagination">
+  {% if page.has_previous %}<a href="?{{ querystring }}{% if querystring %}&{% endif %}page={{ page.previous_page_number }}">&larr; Newer</a>{% endif %}
+  <span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?{{ querystring }}{% if querystring %}&{% endif %}page={{ page.next_page_number }}">Older &rarr;</a>{% endif %}
+</div>
+<p style="text-align:center"><a href="?{{ querystring }}{% if querystring %}&{% endif %}format=csv">Download these as a spreadsheet (CSV)</a></p>
+{% else %}
+<div class="card"><p>{% if q or band or decision %}No assessments match these filters.{% else %}No assessments yet. <a href="{% url 'check' %}">Check your first loan</a>.{% endif %}</p></div>
+{% endif %}
+{% endblock %}

@@ -1,14 +1,17 @@
 from django.contrib import admin
-from .models import LoanApplication
+
+from .models import Assessment
+
+admin.site.site_header = 'Loanrisk administration'
+admin.site.site_title = 'Loanrisk admin'
 
 
-@admin.register(LoanApplication)
-class LoanApplicationAdmin(admin.ModelAdmin):
-    list_display  = [
-        'id', 'full_name', 'loan_amnt', 'annual_inc',
-        'risk_category', 'risk_score', 'submitted_at'
-    ]
-    list_filter   = ['risk_category', 'home_ownership', 'purpose', 'grade']
-    search_fields = ['full_name']
-    readonly_fields = ['risk_score', 'risk_category', 'submitted_at']
-    ordering      = ['-submitted_at']
+@admin.register(Assessment)
+class AssessmentAdmin(admin.ModelAdmin):
+    list_display = ['created_at', 'applicant_name', 'reference', 'loan_amount', 'band', 'probability',
+                    'decision', 'created_by']
+    list_filter = ['band', 'decision', 'purpose', 'created_by']
+    search_fields = ['applicant_name', 'reference']
+    readonly_fields = ['created_at', 'emi', 'probability', 'percentile', 'band', 'factors', 'warnings',
+                       'model_version']
+    date_hierarchy = 'created_at'

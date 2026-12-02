@@ -1,0 +1,42 @@
+{% extends 'loans/base.html' %}
+{% block title %}Check a loan{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Check a loan</h1>
+  {% if user.is_authenticated %}
+    <p class="muted">The result is saved to your assessments.</p>
+  {% else %}
+    <p class="muted">Nothing you enter here is saved. <a href="{% url 'login' %}">Sign in</a> as an officer to keep a record of each assessment.</p>
+  {% endif %}
+
+  {% if form.errors %}
+    <div class="notice error" role="alert">
+      <strong>Please correct the highlighted answers.</strong>
+      {% if form.non_field_errors %}<ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  {% endif %}
+
+  <form method="post" action="{% url 'check' %}" novalidate>
+    {% csrf_token %}
+    <fieldset>
+      <legend>Applicant</legend>
+      <div class="fields">
+        {% with field=form.applicant_name %}{% include 'loans/_field.html' %}{% endwith %}
+        {% with field=form.reference %}{% include 'loans/_field.html' %}{% endwith %}
+      </div>
+    </fieldset>
+    {% for title, fields in form.sections %}
+      <fieldset>
+        <legend>{{ title }}</legend>
+        <div class="fields">
+          {% for field in fields %}{% include 'loans/_field.html' %}{% endfor %}
+        </div>
+      </fieldset>
+    {% endfor %}
+    <div class="actions">
+      <button class="btn" type="submit">Check risk</button>
+      <span class="muted"><small>Monthly instalment, debt-to-income and other ratios are worked out for you.</small></span>
+    </div>
+  </form>
+</div>
+{% endblock %}

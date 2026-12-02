@@ -1,0 +1,15 @@
+{% extends 'loans/base.html' %}
+{% block title %}Officer sign in{% endblock %}
+{% block content %}
+<div class="narrow" style="max-width:420px">
+  <h1>Officer sign in</h1>
+  <p class="muted">Accounts are created by your administrator.</p>
+  {% if form.errors %}<div class="notice error" role="alert">Wrong username or password.</div>{% endif %}
+  <form method="post" class="card">
+    {% csrf_token %}
+    {% for field in form %}{% include 'loans/_field.html' %}{% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn" type="submit" style="width:100%">Sign in</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'loans/base.html' %}{% load money humanize %}
+{% block title %}Loan risk check{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Know the risk before you lend</h1>
+  <p class="lead">Loanrisk estimates how likely a borrower is to default, explains why, and shows which loan amount or period would make the loan safer. Built for credit officers at banks, NBFIs and microfinance institutions in Bangladesh.</p>
+  <div class="actions">
+    <a class="btn" href="{% url 'check' %}">Check a loan</a>
+    {% if not user.is_authenticated %}<a class="btn secondary" href="{% url 'login' %}">Officer sign in</a>{% endif %}
+  </div>
+</section>
+
+<div class="grid-2" style="margin-top:32px">
+  <div class="card">
+    <h2>What you get for each applicant</h2>
+    <ol class="steps">
+      <li><strong>Default risk in plain numbers.</strong> A percentage, a risk band, and how the applicant compares with past borrowers.</li>
+      <li><strong>The reasons.</strong> Which answers push the risk up and which bring it down.</li>
+      <li><strong>Safer options.</strong> The risk with a smaller amount, a longer period or less existing debt, and the largest amount that stays low risk.</li>
+      <li><strong>A record.</strong> Signed-in officers keep every assessment, record the final decision and export to Excel.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h2>What the bands mean</h2>
+    <p class="muted">How past borrowers in each band actually repaid. Out of {{ meta.rows.test|intcomma }} loans the model had never seen:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Band</th><th class="num">Share of borrowers</th><th class="num">Did not repay</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill low">Low risk</span></td><td class="num">{{ meta.bands.LOW.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.LOW.observed_default_rate|times100|floatformat:0 }}%</td></tr>
+          <tr><td><span class="pill medium">Medium risk</span></td><td class="num">{{ meta.bands.MEDIUM.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.MEDIUM.observed_default_rate|times100|floatformat:0 }}%</td></tr>
+          <tr><td><span class="pill high">High risk</span></td><td class="num">{{ meta.bands.HIGH.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.HIGH.observed_default_rate|times100|floatformat:0 }}%</td></tr>
+          <tr><td><span class="pill very-high">Very high risk</span></td><td class="num">{{ meta.bands.VERY_HIGH.share|times100|floatformat:0 }}%</td><td class="num">{{ meta.bands.VERY_HIGH.observed_default_rate|times100|floatformat:0 }}%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:12px"><small>Learned from {{ meta.rows.train|add:meta.rows.validation|add:meta.rows.test|intcomma }} finished personal loans. <a href="{% url 'about' %}">Read the limits</a> before relying on it.</small></p>
+  </div>
+</div>
+{% endblock %}

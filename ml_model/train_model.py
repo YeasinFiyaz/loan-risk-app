@@ -1,192 +1,172 @@
-# ml_model/train_model.py
+"""
+Train the Loanrisk default-risk model.
 
-import pandas as pd
-import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
-from sklearn.metrics import classification_report, roc_auc_score, recall_score, precision_score, f1_score
-from xgboost import XGBClassifier
-from xgboost.callback import TrainingCallback
-from tqdm import tqdm
-import joblib
+Data: LendingClub accepted loans 2007-2018Q4 (public; mirrored on Hugging Face as
+codesignal/lending-club-loan-accepted). Only finished loans are used:
+"Fully Paid" = 0, "Charged Off" = 1.
+
+Design choices (so the model can be used for Bangladeshi borrowers):
+  * No "loan grade" and no FICO score - a Bangladeshi applicant has neither.
+  * No absolute money amounts (USD). Money only enters as ratios
+    (payment-to-income, loan-to-income, debt-to-income), which do not depend
+    on currency or price level.
+  * Monotone constraints so the model behaves logically: e.g. a smaller loan,
+    fewer late payments or a longer credit history can never raise the risk.
+  * No counts of credit accounts (open, total, mortgage). In the US data a thin
+    credit file is a warning sign; in Bangladesh it is normal, so these would
+    unfairly push every Bangladeshi applicant towards "high risk".
+  * No class re-weighting, so the output is a real default probability.
+
+Usage:
+    python train_model.py --data E:/Projects/Loanrisk_dataset/accepted_2007_to_2018Q4.csv
+Writes saved_model/model.json and saved_model/meta.json.
+"""
+import argparse
+import json
 import os
+from datetime import date
 
-# -- Progress Bar Callback ----------------------------------------------------
-class TQDMProgressBar(TrainingCallback):
-    def __init__(self, total):
-        self.pbar = tqdm(total=total, desc="Training trees", unit="tree",
-                         bar_format="{l_bar}{bar:40}{r_bar}")
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import train_test_split
+from xgboost import XGBClassifier
 
-    def after_iteration(self, model, epoch, evals_log):
-        loss = list(evals_log.values())[0]['logloss'][-1]
-        self.pbar.set_postfix(logloss=f"{loss:.4f}")
-        self.pbar.update(1)
-        return False
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(HERE, 'saved_model')
 
-    def after_training(self, model):
-        self.pbar.close()
-        return model
+HOME_CATEGORIES = ['MORTGAGE', 'OTHER', 'OWN', 'RENT']
+PURPOSE_CATEGORIES = sorted([
+    'car', 'credit_card', 'debt_consolidation', 'educational', 'home_improvement',
+    'house', 'major_purchase', 'medical', 'moving', 'other', 'renewable_energy',
+    'small_business', 'vacation', 'wedding',
+])
 
-# -- 1. Load Dataset ----------------------------------------------------------
-print("Loading dataset... (this may take a minute, file is 1.6GB)")
-df = pd.read_csv(r'D:\loan-risk-app\dataset\accepted_2007_to_2018Q4.csv',
-                 low_memory=False)
-print(f"Loaded {len(df):,} rows and {len(df.columns)} columns")
+# feature name -> monotone direction (+1 raises risk, -1 lowers risk, 0 free)
+FEATURES = {
+    'term_months':            +1,
+    'emp_length':              0,
+    'home_ownership':          0,
+    'purpose':                 0,
+    'dti':                    +1,
+    'payment_to_income':      +1,
+    'loan_to_income':         +1,
+    'delinq_2yrs':            +1,
+    'pub_rec':                +1,
+    'pub_rec_bankruptcies':   +1,
+    'inq_last_6mths':         +1,
+    'credit_history_years':   -1,
+}
+FEATURE_NAMES = list(FEATURES)
 
-# -- 2. Define Target Variable ------------------------------------------------
-df = df[df['loan_status'].isin(['Fully Paid', 'Charged Off'])].copy()
-df['TARGET'] = (df['loan_status'] == 'Charged Off').astype(int)
-print(f"After filtering: {len(df):,} rows")
-print(f"Default rate: {df['TARGET'].mean():.2%}")
+# Risk bands by percentile of the historical borrower population.
+BAND_PERCENTILES = {'LOW': 40, 'MEDIUM': 70, 'HIGH': 90}   # VERY_HIGH = above 90th
 
-# -- 3. Pick Features ---------------------------------------------------------
-FEATURES = [
-    'loan_amnt',
-    'annual_inc',
-    'installment',
-    'emp_length',
-    'home_ownership',
-    'purpose',
-    'grade',
-    'dti',
-    'delinq_2yrs',
-    'open_acc',
-    'pub_rec',
-    'revol_bal',
-    'revol_util',
-    'total_acc',
-    'mort_acc',
-    'pub_rec_bankruptcies',
-]
 
-df = df[FEATURES + ['TARGET']].copy()
+def load(path):
+    cols = ['loan_status', 'loan_amnt', 'term', 'installment', 'emp_length',
+            'home_ownership', 'annual_inc', 'purpose', 'dti', 'delinq_2yrs',
+            'earliest_cr_line', 'issue_d', 'inq_last_6mths',
+            'pub_rec', 'pub_rec_bankruptcies']
+    print('Reading CSV (about 2 minutes)...')
+    df = pd.read_csv(path, usecols=cols, low_memory=False)
+    df = df[df['loan_status'].isin(['Fully Paid', 'Charged Off'])].copy()
+    df['TARGET'] = (df['loan_status'] == 'Charged Off').astype(int)
+    print(f'{len(df):,} finished loans, default rate {df.TARGET.mean():.2%}')
+    return df
 
-# -- 4. Handle Missing Values -------------------------------------------------
-print("Handling missing values...")
 
-df['emp_length'] = df['emp_length'].str.replace(' years', '').str.replace(
-    ' year', '').str.replace('< 1', '0').str.replace('10+', '10')
-df['emp_length'] = pd.to_numeric(df['emp_length'], errors='coerce')
-df['revol_util'] = pd.to_numeric(df['revol_util'], errors='coerce')
+def build_features(df):
+    out = pd.DataFrame(index=df.index)
+    out['term_months'] = df['term'].str.extract(r'(\d+)')[0].astype(float)
+    emp = (df['emp_length'].astype(str)
+           .str.replace('< 1 year', '0', regex=False)
+           .str.replace('10+ years', '10', regex=False)
+           .str.extract(r'(\d+)')[0].astype(float))
+    out['emp_length'] = emp
+    home = df['home_ownership'].where(df['home_ownership'].isin(['MORTGAGE', 'OWN', 'RENT']), 'OTHER')
+    out['home_ownership'] = home.map({c: i for i, c in enumerate(HOME_CATEGORIES)})
+    out['purpose'] = df['purpose'].map({c: i for i, c in enumerate(PURPOSE_CATEGORIES)})
+    monthly_inc = df['annual_inc'] / 12
+    out['dti'] = df['dti']
+    out['payment_to_income'] = 100 * df['installment'] / monthly_inc
+    out['loan_to_income'] = df['loan_amnt'] / df['annual_inc']
+    for c in ['delinq_2yrs', 'pub_rec', 'pub_rec_bankruptcies', 'inq_last_6mths']:
+        out[c] = df[c]
+    first = pd.to_datetime(df['earliest_cr_line'], format='%b-%Y', errors='coerce')
+    issued = pd.to_datetime(df['issue_d'], format='%b-%Y', errors='coerce')
+    out['credit_history_years'] = (issued - first).dt.days / 365.25
 
-num_cols = df.select_dtypes(include=[np.number]).columns
-df[num_cols] = df[num_cols].fillna(df[num_cols].median())
+    # drop impossible rows (zero/negative income, negative dti)
+    ok = (df['annual_inc'] > 0) & (out['dti'].isna() | (out['dti'] >= 0))
+    out, target = out[ok], df.loc[ok, 'TARGET']
+    medians = out.median(numeric_only=True)
+    out = out.fillna(medians)
+    return out[FEATURE_NAMES].astype(float), target, medians
 
-cat_cols = df.select_dtypes(include=['object']).columns
-for col in cat_cols:
-    df[col] = df[col].fillna(df[col].mode()[0])
 
-# -- 5. Feature Engineering ---------------------------------------------------
-print("Engineering new features...")
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--data', required=True)
+    args = ap.parse_args()
 
-df['income_to_loan_ratio']  = df['annual_inc'] / (df['loan_amnt'] + 1)
-df['monthly_debt_burden']   = df['installment'] / ((df['annual_inc'] / 12) + 1)
-df['credit_risk_score']     = df['dti'] * (df['revol_util'] / 100 + 1)
-df['has_delinquency']       = (df['delinq_2yrs'] > 0).astype(int)
-df['has_bankruptcy']        = (df['pub_rec_bankruptcies'] > 0).astype(int)
-df['has_pub_rec']           = (df['pub_rec'] > 0).astype(int)
-df['loan_to_income']        = df['loan_amnt'] / (df['annual_inc'] + 1)
-df['acc_utilization']       = df['open_acc'] / (df['total_acc'] + 1)
+    df = load(args.data)
+    X, y, medians = build_features(df)
+    del df
 
-print(f"Total features after engineering: {len(df.columns) - 1}")
+    X_trval, X_test, y_trval, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+    X_train, X_val, y_train, y_val = train_test_split(X_trval, y_trval, test_size=0.1, random_state=42, stratify=y_trval)
+    print(f'train {len(X_train):,}  validation {len(X_val):,}  test {len(X_test):,}')
 
-# -- 6. Encode Categorical Columns --------------------------------------------
-print("Encoding categorical columns...")
-label_encoders = {}
-for col in cat_cols:
-    le = LabelEncoder()
-    df[col] = le.fit_transform(df[col].astype(str))
-    label_encoders[col] = le
+    model = XGBClassifier(
+        n_estimators=3000, learning_rate=0.05, max_depth=6, min_child_weight=50,
+        subsample=0.8, colsample_bytree=0.8, reg_lambda=2.0, tree_method='hist',
+        monotone_constraints=tuple(FEATURES.values()), eval_metric='logloss',
+        early_stopping_rounds=50, random_state=42, n_jobs=-1,
+    )
+    model.fit(X_train, y_train, eval_set=[(X_val, y_val)], verbose=200)
+    print(f'best iteration {model.best_iteration}')
 
-# -- 7. Split Data ------------------------------------------------------------
-X = df.drop('TARGET', axis=1)
-y = df['TARGET']
+    p_test = model.predict_proba(X_test)[:, 1]
+    auc = roc_auc_score(y_test, p_test)
+    print(f'Test ROC-AUC: {auc:.4f}')
 
-print(f"Training on {len(X):,} samples")
-print(f"Features: {list(X.columns)}")
+    pct_grid = np.percentile(p_test, np.arange(0, 101))
+    cutoffs = {b: float(np.percentile(p_test, q)) for b, q in BAND_PERCENTILES.items()}
+    edges = [0.0, cutoffs['LOW'], cutoffs['MEDIUM'], cutoffs['HIGH'], 1.0001]
+    bands = {}
+    for name, lo, hi in zip(['LOW', 'MEDIUM', 'HIGH', 'VERY_HIGH'], edges[:-1], edges[1:]):
+        m = (p_test >= lo) & (p_test < hi)
+        bands[name] = {'share': float(m.mean()), 'observed_default_rate': float(y_test[m].mean())}
+        print(f'{name:<10} share {m.mean():6.1%}  defaulted {y_test[m].mean():6.1%}')
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42, stratify=y
-)
+    # value ranges seen in training, used to warn about unusual inputs
+    ranges = {f: [float(X_train[f].quantile(0.01)), float(X_train[f].quantile(0.99))] for f in FEATURE_NAMES}
 
-# -- 8. Handle Class Imbalance ------------------------------------------------
-scale_pos_weight = (y_train == 0).sum() / (y_train == 1).sum()
-print(f"scale_pos_weight = {scale_pos_weight:.2f}")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    model.get_booster().save_model(os.path.join(OUT_DIR, 'model.json'))
+    meta = {
+        'version': f'lc-ratio-{date.today().isoformat()}',
+        'trained_on': 'LendingClub accepted loans 2007-2018Q4, finished loans only',
+        'rows': {'train': len(X_train), 'validation': len(X_val), 'test': len(X_test)},
+        'base_default_rate': float(y.mean()),
+        'test_auc': float(auc),
+        'best_iteration': int(model.best_iteration),
+        'features': FEATURE_NAMES,
+        'monotone': FEATURES,
+        'home_categories': HOME_CATEGORIES,
+        'purpose_categories': PURPOSE_CATEGORIES,
+        'medians': {f: float(medians[f]) for f in FEATURE_NAMES},
+        'ranges_p1_p99': ranges,
+        'band_percentiles': BAND_PERCENTILES,
+        'band_cutoffs': cutoffs,
+        'bands': bands,
+        'percentile_grid': [float(v) for v in pct_grid],
+    }
+    with open(os.path.join(OUT_DIR, 'meta.json'), 'w') as f:
+        json.dump(meta, f, indent=1)
+    print('Saved saved_model/model.json and saved_model/meta.json')
 
-# -- 9. Train XGBoost Model ---------------------------------------------------
-print("Training XGBoost model... (may take 10-15 minutes)")
-model = XGBClassifier(
-    n_estimators=1000,
-    max_depth=8,
-    learning_rate=0.03,
-    subsample=0.8,
-    colsample_bytree=0.8,
-    min_child_weight=5,
-    gamma=0.1,
-    reg_alpha=0.1,
-    reg_lambda=1.5,
-    scale_pos_weight=scale_pos_weight,
-    eval_metric='logloss',
-    early_stopping_rounds=30,
-    random_state=42,
-    n_jobs=-1,
-    callbacks=[TQDMProgressBar(total=1000)]
-)
 
-model.fit(
-    X_train, y_train,
-    eval_set=[(X_test, y_test)],
-    verbose=False
-)
-
-print(f"Best iteration: {model.best_iteration}")
-
-# -- 10. Threshold Tuning for Best Recall -------------------------------------
-print("\nTuning decision threshold for best recall...")
-
-y_prob = model.predict_proba(X_test)[:, 1]
-
-thresholds = np.arange(0.20, 0.55, 0.05)
-print(f"\n{'Threshold':<12} {'Recall':<10} {'Precision':<12} {'F1':<10} {'ROC-AUC':<10}")
-print("-" * 55)
-
-best_threshold = 0.5
-best_recall = 0
-
-for thresh in thresholds:
-    y_pred_thresh = (y_prob >= thresh).astype(int)
-    recall    = recall_score(y_test, y_pred_thresh)
-    precision = precision_score(y_test, y_pred_thresh)
-    f1        = f1_score(y_test, y_pred_thresh)
-    roc       = roc_auc_score(y_test, y_prob)
-    print(f"{thresh:<12.2f} {recall:<10.4f} {precision:<12.4f} {f1:<10.4f} {roc:<10.4f}")
-
-    if recall > best_recall and precision >= 0.25:
-        best_recall = recall
-        best_threshold = thresh
-
-print(f"\nBest threshold selected: {best_threshold:.2f}")
-print(f"Best recall achieved:    {best_recall:.4f}")
-
-# -- 11. Final Evaluation -----------------------------------------------------
-print("\nFinal Model Evaluation:")
-y_pred_final = (y_prob >= best_threshold).astype(int)
-print(classification_report(y_test, y_pred_final))
-print(f"ROC-AUC Score: {roc_auc_score(y_test, y_prob):.4f}")
-
-# -- 12. Save Everything ------------------------------------------------------
-os.makedirs('saved_model', exist_ok=True)
-
-# Remove tqdm callback before saving to avoid pickle error
-model.set_params(callbacks=None)
-
-joblib.dump(model,           'saved_model/xgb_model.pkl')
-joblib.dump(label_encoders,  'saved_model/label_encoders.pkl')
-joblib.dump(list(X.columns), 'saved_model/feature_names.pkl')
-joblib.dump(best_threshold,  'saved_model/best_threshold.pkl')
-
-print("\nModel saved to ml_model/saved_model/")
-print("   - xgb_model.pkl")
-print("   - label_encoders.pkl")
-print("   - feature_names.pkl")
-print("   - best_threshold.pkl")
+if __name__ == '__main__':
+    main()

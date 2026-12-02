@@ -1,0 +1,55 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Loanrisk{% endblock %} · Loanrisk</title>
+  <meta name="description" content="Loan default risk check for Bangladeshi banks, NBFIs and microfinance lenders.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{% static 'loans/style.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230b5d3b'/><text x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>L</text></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true">L</span>Loanrisk</a>
+    <nav class="nav" aria-label="Main">
+      {% with n=request.resolver_match.url_name %}
+      <a href="{% url 'check' %}" {% if n == 'check' %}aria-current="page"{% endif %}>Check a loan</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" {% if n == 'dashboard' or n == 'assessment' %}aria-current="page"{% endif %}>Assessments</a>
+      {% endif %}
+      <a href="{% url 'about' %}" {% if n == 'about' %}aria-current="page"{% endif %}>How it works</a>
+      {% if user.is_authenticated %}
+        {% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}
+          <button class="linkish" type="submit">Sign out ({{ user.get_username }})</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}" {% if n == 'login' %}aria-current="page"{% endif %}>Officer sign in</a>
+      {% endif %}
+      {% endwith %}
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    {% if storage_is_temporary and user.is_staff %}
+      <div class="notice warn"><strong>Storage is temporary.</strong> No DATABASE_URL is set, so saved assessments will be lost when the server restarts.</div>
+    {% endif %}
+    {% for m in messages %}
+      <div class="notice {% if m.tags == 'error' %}error{% else %}success{% endif %}" role="status">{{ m }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    Loanrisk gives a statistical estimate to support a credit officer's judgement. It is not a lending decision.
+    <a href="{% url 'about' %}">How the score is made</a>.
+  </div>
+</footer>
+</body>
+</html>

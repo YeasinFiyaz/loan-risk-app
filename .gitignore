@@ -27,3 +27,10 @@ dataset/
 # OS
 .DS_Store
 Thumbs.db
+# Local virtualenv, collected static files, training log
+.venv/
+backend/staticfiles/
+ml_model/train_log.txt
+
+# Browser test screenshots
+.playwright-mcp/
