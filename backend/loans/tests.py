@@ -300,6 +300,7 @@ class ViewTests(TestCase):
 
     def test_health(self):
         self.assertEqual(self.client.get(reverse('health')).json()['ok'], True)
+        self.assertEqual(self.client.head(reverse('health')).status_code, 200)
 
 
 @override_settings(DEBUG=False)

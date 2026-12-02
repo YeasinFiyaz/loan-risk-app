@@ -11,7 +11,7 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET, require_http_methods, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST, require_safe
 
 from billing import allowance
 from billing.views import paywall_context
@@ -280,7 +280,7 @@ def about(request):
     })
 
 
-@require_GET
+@require_safe  # GET or HEAD: uptime monitors check with HEAD
 def health(request):
     return JsonResponse({'ok': True, 'model': scoring.model_meta()['version']})
 
