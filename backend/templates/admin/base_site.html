@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} · {% endif %}{{ title }} · Loanrisk admin{% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%206%2064%2054'%20fill='none'%20stroke-width='10'%3E%3Cpath%20stroke='%230b7a4b'%20d='M6.00%2044.55A26%2026%200%200%201%2012.68%2027.60'/%3E%3Cpath%20stroke='%23e3a21a'%20d='M13.94%2026.30A26%2026%200%200%201%2030.64%2019.04'/%3E%3Cpath%20stroke='%23e8692c'%20d='M32.45%2019.00A26%2026%200%200%201%2049.40%2025.68'/%3E%3Cpath%20stroke='%23d9233c'%20d='M50.70%2026.94A26%2026%200%200%201%2058.00%2044.55'/%3E%3Cpath%20stroke='%23888'%20d='M32%2045L40.77%2027.02'%20stroke-width='5'%20stroke-linecap='round'/%3E%3Ccircle%20fill='%23888'%20cx='32'%20cy='45'%20r='6.5'/%3E%3C/svg%3E">
+{% endblock %}
+
+{% block extrahead %}{{ block.super }}<link rel="stylesheet" href="{% static 'loans/admin.css' %}">{% endblock %}
+
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}" class="lr-brand">{% include 'loans/_gauge.svg.html' %}<b>loanrisk</b><span>admin</span></a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

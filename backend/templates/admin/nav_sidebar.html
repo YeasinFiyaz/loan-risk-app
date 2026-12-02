@@ -1,0 +1,18 @@
+{% load i18n %}{% url 'admin:index' as home %}
+<aside class="lr-side"><nav class="lr-side-in" aria-label="Admin sections">
+  <a href="{{ home }}" class="lr-side-link{% if request.path == home %} is-on{% endif %}"{% if request.path == home %} aria-current="page"{% endif %}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v8H3zM11 3h6v4h-6zM11 9h6v8h-6zM3 13h6v4H3z"/></svg>Overview</a>
+  {% for app in available_apps %}
+  <p class="lr-side-group">{% if app.app_label == 'auth' %}People and access{% elif app.app_label == 'billing' %}Payments and checks{% elif app.app_label == 'loans' %}Loan checks{% else %}{{ app.name }}{% endif %}</p>
+    {% for model in app.models %}{% if model.admin_url %}
+    <a href="{{ model.admin_url }}" class="lr-side-link{% if model.admin_url in request.path|urlencode %} is-on{% endif %}"{% if model.admin_url in request.path|urlencode %} aria-current="page"{% endif %}>
+      {% if model.object_name == 'Purchase' %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16v10H2zM2 8h16"/></svg>Payments{% if lr_pending %}<span class="lr-count" title="{{ lr_pending }} waiting for confirmation">{{ lr_pending }}</span>{% endif %}
+      {% elif model.object_name == 'Allowance' %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>Check balances
+      {% elif model.object_name == 'Assessment' %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15a7 7 0 0 1 14 0M10 15l3-5"/></svg>Assessments
+      {% elif model.object_name == 'User' %}<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 17a6.5 6.5 0 0 1 13 0"/></svg>Officers
+      {% elif model.object_name == 'Group' %}<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7" cy="8" r="2.6"/><circle cx="14" cy="8" r="2.6"/><path d="M2 16a5 5 0 0 1 10 0M9 16a5 5 0 0 1 10 0"/></svg>Groups
+      {% else %}{{ model.name }}{% endif %}</a>
+    {% endif %}{% endfor %}
+  {% endfor %}
+  <a href="/" class="lr-side-link lr-side-out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg>Open the site</a>
+</nav></aside>

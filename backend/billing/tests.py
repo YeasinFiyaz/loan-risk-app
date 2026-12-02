@@ -204,3 +204,48 @@ class ExpiryTests(TestCase):
             self.assertNotIn('name="card', html)             # card numbers are never typed on Loanrisk
             self.assertNotIn('<script', html.lower())
         self.assertIn('theme-bkash', self.client.get(url, {'pay': 'paypal'}).content.decode())
+
+
+class AdminDashboardTests(TestCase):
+    def setUp(self):
+        self.boss = User.objects.create_user('boss', password='x-pass-123', is_staff=True, is_superuser=True)
+        self.buyer = User.objects.create_user('buyer', password='x-pass-123')
+        self.p = Purchase.objects.create(user=self.buyer, pack='desk', checks=30, price_usd=5, amount_bdt=610,
+                                         days=90, sender_number='01711111111', trx_id='TRX1001')
+        self.client.force_login(self.boss)
+
+    def url(self, verdict, pk=None):
+        return reverse('admin:decide_payment', args=[pk or self.p.pk, verdict])
+
+    def test_dashboard_shows_the_waiting_payment(self):
+        resp = self.client.get('/admin/')
+        self.assertContains(resp, 'Payment queue')
+        self.assertContains(resp, 'TRX1001')
+        self.assertContains(resp, 'class="lr-count"')
+        self.assertContains(self.client.get('/admin/billing/purchase/'), 'formaction="%s"' % self.url('approve'))
+
+    def test_one_click_approve_adds_checks_once(self):
+        resp = self.client.post(self.url('approve'), HTTP_REFERER='http://testserver/admin/billing/purchase/?status__exact=pending')
+        self.assertRedirects(resp, '/admin/billing/purchase/?status__exact=pending', fetch_redirect_response=False)
+        self.p.refresh_from_db()
+        self.assertEqual(self.p.status, Purchase.APPROVED)
+        self.assertEqual(Allowance.objects.get(user=self.buyer).credits, 30)
+        self.client.post(self.url('approve'))
+        self.assertEqual(Allowance.objects.get(user=self.buyer).credits, 30)
+
+    def test_one_click_reject(self):
+        self.assertRedirects(self.client.post(self.url('reject')), '/admin/', fetch_redirect_response=False)
+        self.p.refresh_from_db()
+        self.assertEqual(self.p.status, Purchase.REJECTED)
+        self.assertFalse(Allowance.objects.filter(user=self.buyer, credits__gt=0).exists())
+
+    def test_get_and_outsiders_cannot_decide(self):
+        self.assertEqual(self.client.get(self.url('approve')).status_code, 405)
+        self.client.force_login(self.buyer)
+        self.client.post(self.url('approve'))
+        self.p.refresh_from_db()
+        self.assertEqual(self.p.status, Purchase.PENDING)
+
+    def test_redirect_never_leaves_the_site(self):
+        resp = self.client.post(self.url('reject'), HTTP_REFERER='https://evil.example/admin/x')
+        self.assertTrue(resp['Location'].startswith('/admin/'))
