@@ -1,0 +1,28 @@
+{% extends 'loans/base.html' %}{% load i18n money %}
+{% block title %}{% translate 'Check packs' %}{% endblock %}
+{% block content %}
+<div class="plans-head">
+  <h1>{% translate 'Checks for every file on your desk.' %}</h1>
+  <p class="finding">{% blocktranslate with n=free_checks|num %}Everyone gets {{ n }} free checks. After that, pick a pack. Each check is one applicant scored, with the reasons, the repayment and safer amounts.{% endblocktranslate %}</p>
+  {% if not checks.unlimited %}<p class="plans-left">{% blocktranslate with shown=checks.left|num count n=checks.left %}You have {{ shown }} check left.{% plural %}You have {{ shown }} checks left.{% endblocktranslate %}</p>{% endif %}
+</div>
+{% if pending %}<div class="notice warn">{% blocktranslate with n=pending.checks|num %}Your payment for {{ n }} checks is waiting for confirmation. The checks are added as soon as it is confirmed.{% endblocktranslate %}</div>{% endif %}
+{% include 'billing/_packs.html' %}
+
+<section class="pay-steps" aria-labelledby="pay-title">
+  <h2 id="pay-title">{% translate 'How paying works' %}</h2>
+  <ol>
+    <li><b>{% translate 'Choose a pack' %}</b><span>{% translate 'Sign in or create a free account, so the checks are kept for you on any device.' %}</span></li>
+    <li><b>{% translate 'Pay by bKash' %}</b><span>{% translate 'Send the amount shown and type in the Transaction ID from the bKash message.' %}</span></li>
+    <li><b>{% translate 'Keep checking' %}</b><span>{% translate 'The checks are added once the payment is confirmed and stay valid for 30, 90 or 180 days, by pack.' %}</span></li>
+  </ol>
+</section>
+
+<section class="plans-own">
+  <div>
+    <h2>{% translate 'For a whole institution' %}</h2>
+    <p>{% translate 'Banks, NBFIs and microfinance institutions can license Loanrisk or own it outright, with no limit on checks, their own name and logo, and their own servers.' %}</p>
+  </div>
+  <a class="btn" href="{{ owner_mailto }}">{% translate 'Talk about owning it' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+</section>
+{% endblock %}

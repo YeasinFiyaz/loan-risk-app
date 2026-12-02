@@ -1,0 +1,16 @@
+{% load i18n money %}<div class="paywall" role="dialog" aria-modal="true" aria-labelledby="pw-title" aria-describedby="pw-lede">
+  <div class="paywall-card">
+    <a class="pw-close" href="{% url 'check' %}" aria-label="{% translate 'Close' %}">&times;</a>
+    <header class="pw-head">
+      <div class="pw-used" aria-hidden="true">{% for i in free_range %}<span></span>{% endfor %}</div>
+      <h2 id="pw-title">{% if bought_before %}{% translate 'You have used all your checks.' %}{% else %}{% blocktranslate with n=free_checks|num %}You have used your {{ n }} free checks.{% endblocktranslate %}{% endif %}</h2>
+      <p id="pw-lede">{% translate 'Keep checking with a pack. Your answers are still on the page behind this window.' %}</p>
+    </header>
+    {% if pending %}<div class="notice warn pw-pending">{% blocktranslate with n=pending.checks|num %}Your payment for {{ n }} checks is waiting for confirmation. The checks are added as soon as it is confirmed.{% endblocktranslate %}</div>{% endif %}
+    {% include 'billing/_packs.html' %}
+    <footer class="pw-foot">
+      <p>{% translate 'Pay by bKash or card. Checks stay valid for 30, 90 or 180 days, by pack; buying again carries any left over to the new date.' %}</p>
+      <p><a href="{{ owner_mailto }}">{% translate 'Need it for a whole institution? Own Loanrisk' %} <span class="arrow" aria-hidden="true">&rarr;</span></a> <span aria-hidden="true">·</span> <a href="{% url 'check' %}">{% translate 'Not now' %}</a></p>
+    </footer>
+  </div>
+</div>

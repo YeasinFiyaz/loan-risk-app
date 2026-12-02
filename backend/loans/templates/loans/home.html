@@ -1,174 +1,194 @@
 {% extends 'loans/base.html' %}{% load i18n static money %}
 {% block title %}{% translate 'Loan default risk check for Bangladesh' %}{% endblock %}
 {% block body %}
+{% include 'loans/_topbar.html' %}
 {% with w=walk.result %}
-<header class="hero">
-  <div class="hero-talk">
-    <div class="brandrow">{% include 'loans/_mark.html' %}</div>
-    <p class="lede">{% translate 'A default-risk check for banks, NBFIs and microfinance lenders in Bangladesh. Type in the applicant’s answers and see the chance of default, the reasons, and a safer amount.' %}</p>
-    <a class="btn" href="{% url 'check' %}">{% translate 'Check a loan' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    <p class="lede-note">{% translate 'Free to use. No sign-in needed, and nothing is stored unless an officer signs in.' %}</p>
-  </div>
-  <div class="hero-main">
-    <div class="hero-top">
-    <nav class="page-nav" aria-label="{% translate 'Main' %}">
-      <a href="{% url 'check' %}">{% translate 'Check a loan' %}</a>
-      <a href="{% url 'about' %}">{% translate 'How it works' %}</a>
-      {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">{% translate 'Assessments' %}</a>{% else %}<a href="{% url 'login' %}">{% translate 'Officer sign in' %}</a>{% endif %}
-    </nav>
-    {% include 'loans/_switches.html' %}
-    </div>
-    <h1 id="main"><span class="line"><span>{% translate 'Know before' %}</span></span><span class="line"><span>{% translate 'you lend.' %}</span></span></h1>
-    <div class="hero-shot">
-      <p class="hero-figure"><strong>{{ total_loans|num }}</strong><span>{% translate 'finished loans the model learned from, each marked repaid or not repaid.' %}</span></p>
-      <div class="shot" data-ui aria-label="{% translate 'Example result' %}">
-        <div class="shot-card">
-          <div>
-            <h3>{{ walk.name }}</h3>
-            <p class="meta">{% blocktranslate with amount=walk.inputs.loan_amount|taka months=walk.inputs.tenure_months|num %}{{ amount }} over {{ months }} months{% endblocktranslate %} · {{ walk.purpose_label }}</p>
-            <div class="fig {{ w.band|band_class }}">{{ w.percent|num:1 }}%</div>
-            <span class="solid {{ w.band|band_class }}">{{ w.band_label }}</span>
-          </div>
-          <ul class="shot-list">
-            <li><span class="k">{% translate 'Monthly instalment (EMI)' %}</span><b>{{ w.emi|taka }}</b></li>
-            <li><span class="k">{% translate 'All instalments after this loan' %}</span><b>{% blocktranslate with p=w.total_burden|num %}{{ p }}% of income{% endblocktranslate %}</b></li>
-            <li><span class="k">{% translate 'Largest amount at low risk' %}</span><b>{% if walk.max_low %}{{ walk.max_low|taka }}{% else %}—{% endif %}</b></li>
-          </ul>
-        </div>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1><span class="line"><span>{% translate 'Know before' %}</span></span> <span class="line"><span>{% translate 'you lend.' %}</span></span></h1>
+      <p class="lede">{% translate 'A default-risk check for banks, NBFIs and microfinance lenders in Bangladesh. Type in the applicant’s answers and see the chance of default, the reasons, and a safer amount.' %}</p>
+      <div class="actions">
+        <a class="btn" href="{% url 'check' %}">{% translate 'Check a loan' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn quiet" href="{% url 'about' %}">{% translate 'How it works' %}</a>
       </div>
+      <p class="note">{% url 'plans' as plans_url %}{% blocktranslate %}Your first three checks are free, with no sign-in. After that, <a href="{{ plans_url }}">packs start at $2</a>.{% endblocktranslate %}</p>
+      <dl class="hero-stats">
+        <div><dt>{% translate 'past loans the model learned from' %}</dt><dd>{{ total_loans|num }}</dd></div>
+        <div><dt>{% translate 'loans held back for testing' %}</dt><dd>{{ meta.rows.test|num }}</dd></div>
+        <div><dt>{% translate 'languages, on every page' %}</dt><dd>{{ 2|num }}</dd></div>
+      </dl>
     </div>
-  </div>
-</header>
 
-<main>
-<section class="board" aria-labelledby="board-title">
-  <div class="board-head reveal">
-    <h2 id="board-title">{% translate 'A morning’s files' %}</h2>
-    <p>{% translate 'Seven example applicants, scored by the real model. The people are made up; every figure is what Loanrisk returns for them.' %}</p>
-  </div>
-  <div class="board-frame">
-    <ol class="board-list">
-      {% for row in board %}{% with r=row.result %}
-      {% if forloop.counter0 == open_row %}
-      <li class="board-row open">
-        <div class="who"><h3>{{ row.name }}</h3><small>{{ row.place }} · {{ row.purpose_label }}</small></div>
-        <div class="purpose"></div>
-        <div class="num">{{ row.inputs.loan_amount|taka }}</div>
-        <div class="num">{% blocktranslate with m=row.inputs.tenure_months|num %}{{ m }} mo{% endblocktranslate %}</div>
-        <div class="num">{{ r.percent|num:1 }}%</div>
-        <div class="status"><span class="solid {{ r.band|band_class }}">{{ r.band_label }}</span></div>
-        <div class="detail">
-          <p><strong>{% translate 'Pushing risk up' %}:</strong> {% for f in r.raising %}{{ f.text }}{% if not forloop.last %}; {% endif %}{% endfor %}.</p>
-          <p><strong>{% translate 'Bringing risk down' %}:</strong> {% for f in r.lowering %}{{ f.text }}{% if not forloop.last %}; {% endif %}{% empty %}—{% endfor %}.</p>
-          {% if walk.max_low %}<p><strong>{% translate 'Safer' %}:</strong> {% blocktranslate with amount=walk.max_low|taka %}a loan of up to {{ amount }} on the same terms stays at low risk.{% endblocktranslate %}</p>{% endif %}
+    <figure class="hero-card" data-ui aria-label="{% translate 'Example result' %}">
+      <figcaption>{% translate 'Example applicant · live result' %}</figcaption>
+      <div class="card-head">
+        <div>
+          <h2>{{ walk.name }}</h2>
+          <p>{% blocktranslate with amount=walk.inputs.loan_amount|taka months=walk.inputs.tenure_months|num %}{{ amount }} over {{ months }} months{% endblocktranslate %} · {{ walk.purpose_label }}</p>
         </div>
-      </li>
-      {% else %}
-      <li class="board-row{% if forloop.last %} cut{% endif %}">
-        <div class="who">{{ row.name }}<small>{{ row.place }}</small></div>
-        <div class="purpose">{{ row.purpose_label }}</div>
-        <div class="num">{{ row.inputs.loan_amount|taka }}</div>
-        <div class="num">{% blocktranslate with m=row.inputs.tenure_months|num %}{{ m }} mo{% endblocktranslate %}</div>
-        <div class="num">{{ r.percent|num:1 }}%</div>
-        <div class="status"><span class="solid {{ r.band|band_class }}">{{ r.band_label }}</span></div>
-      </li>
-      {% endif %}
-      {% endwith %}{% endfor %}
-    </ol>
-  </div>
-  <div class="board-foot"><p>{% url 'check' as check_url %}{% blocktranslate %}Every row above is a live result, computed when this page loaded. <a href="{{ check_url }}">Check one of your own files</a> the same way.{% endblocktranslate %}</p></div>
-</section>
-
-<section class="walk" aria-labelledby="walk-title">
-  <div class="walk-head reveal">
-    <h2 id="walk-title">{% translate 'Three steps, one page.' %}</h2>
-    <p>{% blocktranslate with name=walk.name %}How a check works, shown with {{ name }}’s file.{% endblocktranslate %}</p>
-  </div>
-
-  <div class="exchange reveal">
-    <p class="say">{% translate 'You type what the applicant and the CIB report tell you.' %}</p>
-    <div class="call">
-      <span class="f"><span>{% translate 'Loan amount (৳)' %}</span><b>{{ walk.inputs.loan_amount|num }}</b></span>
-      <span class="f"><span>{% translate 'Interest rate (% per year)' %}</span><b>{{ walk.inputs.interest_rate|num }}</b></span>
-      <span class="f"><span>{% translate 'Repayment period (months)' %}</span><b>{{ walk.inputs.tenure_months|num }}</b></span>
-      <span class="f"><span>{% translate 'Monthly income (৳)' %}</span><b>{{ walk.inputs.monthly_income|num }}</b></span>
-      <span class="f"><span>{% translate 'Current instalments per month (৳)' %}</span><b>{{ walk.inputs.existing_emi|num }}</b></span>
-      <span class="f"><span>{% translate 'Loan applications, last 6 months' %}</span><b>{{ walk.inputs.recent_applications_6m|num }}</b></span>
-    </div>
-    <div class="response">
-      <div class="row">
-        <div><span>{% translate 'Monthly instalment (EMI)' %}</span><b class="big">{{ w.emi|taka }}</b></div>
-        <div><span>{% translate 'All instalments after this loan' %}</span><b class="big">{{ w.total_burden|num }}%</b></div>
+        <span class="tag {{ w.band|band_class }}">{{ w.band_label }}</span>
       </div>
-    </div>
-  </div>
-
-  <div class="exchange reveal">
-    <p class="say">{% translate 'It estimates the chance of default, and says why.' %}</p>
-    <div class="response">
-      <div class="row" style="align-items:center">
-        <b class="big fig {{ w.band|band_class }}">{{ w.percent|num:1 }}%</b>
-        <span class="solid {{ w.band|band_class }}">{{ w.band_label }}</span>
+      <div class="card-figure">
+        <span class="fig {{ w.band|band_class }}">{{ w.percent|num:1 }}%</span>
+        <span>{% translate 'Estimated chance of default' %}</span>
       </div>
       <div class="ladder" aria-hidden="true">
         <div class="ladder-bar"><span></span><span></span><span></span><span></span></div>
         <div class="ladder-mark"><i style="left: {{ w.percentile }}%"></i></div>
       </div>
-      <p style="margin:0 0 12px">{% blocktranslate with p=w.percentile|num %}Riskier than {{ p }}% of 1.3 million past borrowers{% endblocktranslate %}.</p>
-      <ul class="factors up">{% for f in w.raising %}<li><span>{{ f.text }}</span><span class="str">{{ f.strength_label }}</span></li>{% endfor %}</ul>
+      <dl class="kv">
+        <dt>{% translate 'Monthly instalment (EMI)' %}</dt><dd>{{ w.emi|taka }}</dd>
+        <dt>{% translate 'All instalments after this loan' %}</dt><dd>{% blocktranslate with p=w.total_burden|num %}{{ p }}% of income{% endblocktranslate %}</dd>
+        <dt>{% translate 'Largest amount at low risk' %}</dt><dd>{% if walk.max_low %}{{ walk.max_low|taka }}{% else %}—{% endif %}</dd>
+      </dl>
+      <p class="factor-head">{% translate 'Pushing risk up' %}</p>
+      <ul class="factors up">{% for f in w.raising|slice:":2" %}<li><span>{{ f.text }}</span><span class="str">{{ f.strength_label }}</span></li>{% endfor %}</ul>
+    </figure>
+  </div>
+</section>
+
+<section class="section board" aria-labelledby="board-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2 id="board-title">{% translate 'A morning’s files' %}</h2>
+      <p>{% translate 'Seven example applicants, scored by the real model. The people are made up; every figure is what Loanrisk returns for them.' %}</p>
+    </header>
+    <ol class="board-list">
+      {% for row in board %}{% with r=row.result %}
+      <li class="board-row{% if forloop.counter0 == open_row %} open{% endif %}">
+        <div class="who"><strong>{{ row.name }}</strong><small>{{ row.place }}</small></div>
+        <div class="purpose">{{ row.purpose_label }}</div>
+        <div class="num">{{ row.inputs.loan_amount|taka }}</div>
+        <div class="num muted">{% blocktranslate with m=row.inputs.tenure_months|num %}{{ m }} mo{% endblocktranslate %}</div>
+        <div class="num pct">{{ r.percent|num:1 }}%</div>
+        <div class="status"><span class="tag {{ r.band|band_class }}">{{ r.band_label }}</span></div>
+        {% if forloop.counter0 == open_row %}
+        <div class="detail">
+          <p><strong>{% translate 'Pushing risk up' %}:</strong> {% for f in r.raising %}{{ f.text }}{% if not forloop.last %}; {% endif %}{% endfor %}.</p>
+          <p><strong>{% translate 'Bringing risk down' %}:</strong> {% for f in r.lowering %}{{ f.text }}{% if not forloop.last %}; {% endif %}{% empty %}—{% endfor %}.</p>
+          {% if walk.max_low %}<p><strong>{% translate 'Safer' %}:</strong> {% blocktranslate with amount=walk.max_low|taka %}a loan of up to {{ amount }} on the same terms stays at low risk.{% endblocktranslate %}</p>{% endif %}
+        </div>
+        {% endif %}
+      </li>
+      {% endwith %}{% endfor %}
+    </ol>
+    <p class="board-foot">{% url 'check' as check_url %}{% blocktranslate %}Every row above is a live result, computed when this page loaded. <a href="{{ check_url }}">Check one of your own files</a> the same way.{% endblocktranslate %}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="walk-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <h2 id="walk-title">{% translate 'Three steps, one page.' %}</h2>
+      <p>{% blocktranslate with name=walk.name %}How a check works, shown with {{ name }}’s file.{% endblocktranslate %}</p>
+    </header>
+
+    <div class="step reveal">
+      <div class="step-text"><span class="step-no">{{ 1|num }}</span>
+        <h3>{% translate 'You type what the applicant and the CIB report tell you.' %}</h3>
+        <p>{% translate 'Thirteen plain questions in three groups: the loan, income and work, and the CIB report.' %}</p></div>
+      <div class="step-ui" data-ui>
+        <div class="call">
+          <span class="f"><span>{% translate 'Loan amount (৳)' %}</span><b>{{ walk.inputs.loan_amount|num }}</b></span>
+          <span class="f"><span>{% translate 'Interest rate (% per year)' %}</span><b>{{ walk.inputs.interest_rate|num }}</b></span>
+          <span class="f"><span>{% translate 'Repayment period (months)' %}</span><b>{{ walk.inputs.tenure_months|num }}</b></span>
+          <span class="f"><span>{% translate 'Monthly income (৳)' %}</span><b>{{ walk.inputs.monthly_income|num }}</b></span>
+        </div>
+        <div class="response-row">
+          <div><span>{% translate 'Monthly instalment (EMI)' %}</span><b>{{ w.emi|taka }}</b></div>
+          <div><span>{% translate 'All instalments after this loan' %}</span><b>{{ w.total_burden|num }}%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step reveal">
+      <div class="step-text"><span class="step-no">{{ 2|num }}</span>
+        <h3>{% translate 'It estimates the chance of default, and says why.' %}</h3>
+        <p>{% translate 'The reasons come from the model’s own calculation for this applicant, not a fixed checklist.' %}</p></div>
+      <div class="step-ui" data-ui>
+        <div class="card-figure"><span class="fig {{ w.band|band_class }}">{{ w.percent|num:1 }}%</span><span class="tag {{ w.band|band_class }}">{{ w.band_label }}</span></div>
+        <p class="ladder-note">{% blocktranslate with p=w.percentile|num %}Riskier than {{ p }}% of 1.3 million past borrowers{% endblocktranslate %}</p>
+        <ul class="factors up">{% for f in w.raising %}<li><span>{{ f.text }}</span><span class="str">{{ f.strength_label }}</span></li>{% endfor %}</ul>
+        {% if w.lowering %}<ul class="factors down">{% for f in w.lowering %}<li><span>{{ f.text }}</span><span class="str">{{ f.strength_label }}</span></li>{% endfor %}</ul>{% endif %}
+      </div>
+    </div>
+
+    <div class="step reveal">
+      <div class="step-text"><span class="step-no">{{ 3|num }}</span>
+        <h3>{% translate 'And it shows what would make the loan safer.' %}</h3>
+        <p>{% translate 'Smaller amounts, longer periods and less existing debt are re-scored on the spot.' %}</p></div>
+      <div class="step-ui" data-ui>
+        <table class="data">
+          <thead><tr><th>{% translate 'Option' %}</th><th class="num">{% translate 'EMI' %}</th><th class="num">{% translate 'Risk' %}</th></tr></thead>
+          <tbody>
+            <tr class="now"><td>{% translate 'As requested' %}</td><td class="num">{{ w.emi|taka }}</td><td class="num">{{ w.percent|num:1 }}% <span class="tag {{ w.band|band_class }}">{{ w.band_label }}</span></td></tr>
+            {% for s in walk.scenarios %}<tr><td>{{ s.label }}{% if s.amount_changed %}<small>{{ s.loan_amount|taka }}</small>{% endif %}</td><td class="num">{{ s.emi|taka }}</td><td class="num">{{ s.probability|num:1 }}% <span class="tag {{ s.band|band_class }}">{{ s.band_label }}</span></td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="exchange final reveal">
-    <p class="say" style="max-width:600px">{% translate 'And it shows what would make the loan safer.' %}</p>
-    <div class="response">
-      <table class="data">
-        <thead><tr><th>{% translate 'Option' %}</th><th class="num">{% translate 'EMI' %}</th><th class="num">{% translate 'Risk' %}</th></tr></thead>
+<section class="section proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="proof-top">
+      <header class="section-head">
+        <h2 id="proof-title">{% blocktranslate with n=meta.rows.test|num %}Tested on {{ n }} loans it never saw.{% endblocktranslate %}</h2>
+        <p>{% blocktranslate with auc=meta.test_auc|times100|num %}The bands sort borrowers the right way: each one defaulted more often than the one before. Pick one borrower who repaid and one who did not, and the model gives the second the higher score {{ auc }} times out of 100. That makes it a useful second opinion, not a verdict.{% endblocktranslate %}</p>
+      </header>
+      <figure><img src="{% static 'loans/img/shopkeeper-in-bd.jpg' %}" alt="{% translate 'A shopkeeper behind his counter in Bangladesh' %}" width="1600" height="960" loading="lazy"><figcaption>{% translate 'A shopkeeper in Bangladesh.' %}</figcaption></figure>
+    </div>
+    <div class="table-wrap">
+      <table class="data tested">
+        <thead><tr><th>{% translate 'Band' %}</th><th>{% translate 'Estimated chance' %}</th><th class="num">{% translate 'Share of borrowers' %}</th><th class="num">{% translate 'Actually did not repay' %}</th></tr></thead>
         <tbody>
-          <tr class="now"><td>{% translate 'As requested' %}</td><td class="num">{{ w.emi|taka }}</td><td class="num">{{ w.percent|num:1 }}% <span class="tag {{ w.band|band_class }}">{{ w.band_label }}</span></td></tr>
-          {% for s in walk.scenarios %}<tr><td>{{ s.label }}{% if s.amount_changed %} · {{ s.loan_amount|taka }}{% endif %}</td><td class="num">{{ s.emi|taka }}</td><td class="num">{{ s.probability|num:1 }}% <span class="tag {{ s.band|band_class }}">{{ s.band_label }}</span></td></tr>{% endfor %}
+          {% for b in band_rows %}<tr>
+            <td><span class="tag {{ b.band|band_class }}">{{ b.label }}</span></td>
+            <td>{% if b.hi %}{% blocktranslate with lo=b.lo|num:1 hi=b.hi|num:1 %}{{ lo }}% to {{ hi }}%{% endblocktranslate %}{% else %}{% blocktranslate with lo=b.lo|num:1 %}{{ lo }}% and above{% endblocktranslate %}{% endif %}</td>
+            <td class="num">{{ b.share|num }}%</td>
+            <td class="num"><b class="big">{{ b.observed|num:1 }}%</b></td>
+          </tr>{% endfor %}
         </tbody>
       </table>
     </div>
   </div>
 </section>
 
-<section class="proof" aria-labelledby="proof-title">
-  <div class="proof-top">
-    <h2 id="proof-title">{% blocktranslate with n=meta.rows.test|num %}<span class="step">Tested on</span> <span class="step">{{ n }} loans</span> <span class="step">it never saw.</span>{% endblocktranslate %}</h2>
-    <figure><img src="{% static 'loans/img/shopkeeper-in-bd.jpg' %}" alt="{% translate 'A shopkeeper behind his counter in Bangladesh' %}" width="1920" height="1152" loading="lazy"><figcaption>{% translate 'A shopkeeper in Bangladesh.' %}</figcaption></figure>
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <header class="section-head"><h2 id="faq-title">{% translate 'Questions officers ask' %}</h2></header>
+    <dl class="faq-list">
+      <div><dt>{% translate 'Is this a credit score?' %}</dt><dd>{% translate 'No. It estimates the chance that this loan, on these terms, ends in default. The same person can get a different result for a smaller amount or a longer period, which is why the page also shows safer options.' %}</dd></div>
+      <div><dt>{% translate 'Why trust a model trained on loans from abroad?' %}</dt><dd>{% translate 'No public Bangladeshi loan records of this size exist, so the model learned from 1.3 million finished US personal loans. It only uses answers that mean the same in any country: instalment against income, loan size against income, and the credit history a CIB report shows. When an answer is outside what it learned from, the result says so.' %}</dd></div>
+      <div><dt>{% translate 'Does it replace the CIB report?' %}</dt><dd>{% translate 'No. The CIB report is one of its inputs: late payments, court cases, write-offs and recent applications come from it. Confirm income and CIB details from documents, and follow your institution’s and Bangladesh Bank’s rules.' %}</dd></div>
+      <div><dt>{% translate 'What does it cost?' %}</dt><dd>{% translate 'Your first three checks are free. After that, checks come in packs paid by bKash or card: 10 checks for $2 valid 30 days, 30 for $5 valid 90 days, or 100 for $20 valid 180 days. Buying again carries any checks left to the new date. An institution can also license Loanrisk or own it outright, with no limit.' %}</dd></div>
+      <div><dt>{% translate 'Is the applicant’s information stored?' %}</dt><dd>{% translate 'Not unless an officer is signed in. Signed-in officers keep their own assessments and decisions; each officer sees only their own, and an administrator sees all of them.' %}</dd></div>
+      <div><dt>{% translate 'Can I use it in Bangla?' %}</dt><dd>{% translate 'Yes. Every page, result and reason is available in Bangla and English. Use the language link at the top of any page; you can type numbers with Bangla or English digits.' %}</dd></div>
+    </dl>
   </div>
-  <table class="tested">
-    <thead><tr><th>{% translate 'Band' %}</th><th class="range">{% translate 'Estimated chance' %}</th><th class="num">{% translate 'Share of borrowers' %}</th><th class="num">{% translate 'Actually did not repay' %}</th></tr></thead>
-    <tbody>
-      {% for b in band_rows %}<tr>
-        <td><span class="solid {{ b.band|band_class }}">{{ b.label }}</span></td>
-        <td class="range">{% if b.hi %}{% blocktranslate with lo=b.lo|num:1 hi=b.hi|num:1 %}{{ lo }}% to {{ hi }}%{% endblocktranslate %}{% else %}{% blocktranslate with lo=b.lo|num:1 %}{{ lo }}% and above{% endblocktranslate %}{% endif %}</td>
-        <td class="num">{{ b.share|num }}%</td>
-        <td class="num"><b class="big">{{ b.observed|num:1 }}%</b></td>
-      </tr>{% endfor %}
-    </tbody>
-  </table>
-  <p class="proof-note">{% blocktranslate with auc=meta.test_auc|times100|num %}The bands sort borrowers the right way: each one defaulted more often than the one before. Pick one borrower who repaid and one who did not, and the model gives the second the higher score {{ auc }} times out of 100. That makes it a useful second opinion, not a verdict.{% endblocktranslate %}</p>
 </section>
 
-<section aria-labelledby="faq-title">
-  <div class="faq-title"><h2 id="faq-title">{% translate 'Questions officers ask' %}</h2></div>
-  <div class="faq-band"><h3>{% translate 'Is this a credit score?' %}</h3><div><p>{% translate 'No. It estimates the chance that this loan, on these terms, ends in default. The same person can get a different result for a smaller amount or a longer period, which is why the page also shows safer options.' %}</p></div></div>
-  <div class="faq-band"><h3>{% translate 'Why trust a model trained on loans from abroad?' %}</h3><div><p>{% translate 'No public Bangladeshi loan records of this size exist, so the model learned from 1.3 million finished US personal loans. It only uses answers that mean the same in any country: instalment against income, loan size against income, and the credit history a CIB report shows. When an answer is outside what it learned from, the result says so.' %}</p></div></div>
-  <div class="faq-band"><h3>{% translate 'Does it replace the CIB report?' %}</h3><div><p>{% translate 'No. The CIB report is one of its inputs: late payments, court cases, write-offs and recent applications come from it. Confirm income and CIB details from documents, and follow your institution’s and Bangladesh Bank’s rules.' %}</p></div></div>
-  <div class="faq-band"><h3>{% translate 'Is the applicant’s information stored?' %}</h3><div><p>{% translate 'Not unless an officer is signed in. Signed-in officers keep their own assessments and decisions; each officer sees only their own, and an administrator sees all of them.' %}</p></div></div>
-  <div class="faq-band"><h3>{% translate 'Can I use it in Bangla?' %}</h3><div><p>{% translate 'Yes. Every page, result and reason is available in Bangla and English. Use the language link at the top of any page; you can type numbers with Bangla or English digits.' %}</p></div></div>
-</section>
-
-<div class="strip" aria-hidden="true">
-  <figure><img src="{% static 'loans/img/vegetable-seller-in-a-market-of-khulna.jpg' %}" alt="" width="1920" height="1280" loading="lazy"></figure>
-  <figure><img src="{% static 'loans/img/cycle-rickshaws-high-court-street-dhaka-2015.jpg' %}" alt="" width="1920" height="1277" loading="lazy"></figure>
-  <figure><img src="{% static 'loans/img/a-man-sitting-in-his-own-shop.jpg' %}" alt="" width="1920" height="2551" loading="lazy"></figure>
-</div>
-<section class="closing" aria-labelledby="close-title">
-  <h2 id="close-title">{% url 'check' as check_url %}{% blocktranslate %}Have a file on your desk? <a href="{{ check_url }}">Check it now</a>. It takes about two minutes.{% endblocktranslate %}</h2>
-  <p>{% translate 'No sign-in and nothing stored. Officers who sign in keep every assessment, its reasons and the decision.' %}</p>
+<section class="section closing" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="strip" aria-hidden="true">
+      <figure><img src="{% static 'loans/img/vegetable-seller-in-a-market-of-khulna.jpg' %}" alt="" width="1600" height="1067" loading="lazy"></figure>
+      <figure><img src="{% static 'loans/img/cycle-rickshaws-high-court-street-dhaka-2015.jpg' %}" alt="" width="1600" height="1064" loading="lazy"></figure>
+      <figure><img src="{% static 'loans/img/a-man-sitting-in-his-own-shop.jpg' %}" alt="" width="1600" height="2126" loading="lazy"></figure>
+    </div>
+    <div class="cta">
+      <div>
+        <h2 id="close-title">{% translate 'Have a file on your desk?' %}</h2>
+        <p>{% translate 'Check it now. It takes about two minutes, and your first three checks are free.' %}</p>
+      </div>
+      <div class="actions">
+        <a class="btn light" href="{% url 'check' %}">{% translate 'Check a loan' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="{% url 'login' %}">{% translate 'Officer sign in' %}</a>
+      </div>
+    </div>
+  </div>
 </section>
 </main>
 {% include 'loans/_site_foot.html' %}

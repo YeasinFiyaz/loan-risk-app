@@ -1,0 +1,94 @@
+{% extends 'loans/base.html' %}{% load i18n money %}
+{% block title %}{% blocktranslate with n=pack.checks|num %}Buy {{ n }} checks{% endblocktranslate %}{% endblock %}
+{% block content %}
+<nav class="crumbs" aria-label="{% translate 'Breadcrumb' %}"><a href="{% url 'plans' %}">&larr; {% translate 'All packs' %}</a></nav>
+<div class="title-row"><div>
+  <h1>{% blocktranslate with name=pack.name n=pack.checks|num %}{{ name }}: {{ n }} checks{% endblocktranslate %}</h1>
+  <p class="finding">{{ pack.for }}</p>
+</div></div>
+
+<div class="checkout theme-{{ pay }}">
+  <aside class="receipt" aria-label="{% translate 'Your order' %}">
+    <div class="receipt-top">
+      <span class="receipt-logo">{% include 'loans/_gauge.svg.html' %}<b>loanrisk</b></span>
+      {% if card %}{% include 'billing/_brand.html' with brand=pay %}{% endif %}
+    </div>
+    <p class="receipt-label">{% translate 'Your order' %}</p>
+    <dl class="receipt-rows">
+      <dt>{% translate 'Pack' %}</dt><dd>{{ pack.name }}</dd>
+      <dt>{% translate 'Checks' %}</dt><dd>{{ pack.checks|num }}</dd>
+      <dt>{% translate 'Valid for' %}</dt><dd>{% blocktranslate with n=pack.days|num count d=pack.days %}{{ n }} day{% plural %}{{ n }} days{% endblocktranslate %}</dd>
+      <dt>{% translate 'Valid until' %}</dt><dd>{{ valid_until|date:"j M Y"|digits }}</dd>
+      <dt>{% translate 'Pay by' %}</dt><dd>{% if pay == 'visa' %}Visa{% elif pay == 'mastercard' %}Mastercard{% else %}bKash{% endif %}</dd>
+    </dl>
+    <p class="receipt-label">{% translate 'Total today' %}</p>
+    <p class="receipt-total">{% if card %}${{ pack.usd|num }}.00{% else %}{{ pack.bdt|taka }}{% endif %}</p>
+    <p class="receipt-sub">{% if card %}{% blocktranslate with amount=pack.bdt|taka name=user.get_username %}About {{ amount }} · added to {{ name }}{% endblocktranslate %}{% else %}{% blocktranslate with usd=pack.usd|num name=user.get_username %}About ${{ usd }} · added to {{ name }}{% endblocktranslate %}{% endif %}</p>
+    <p class="receipt-note">{% translate 'The days are counted from when the payment is confirmed. Buying again moves any checks you have left to the new date.' %}</p>
+  </aside>
+
+  <div class="pay" id="pay">
+    <nav class="method" aria-label="{% translate 'Payment method' %}">
+      <a href="?pay=bkash" class="m-bkash"{% if not card %} aria-current="true"{% endif %}>bKash</a>
+      <a href="?pay={% if pay == 'mastercard' %}mastercard{% else %}visa{% endif %}"{% if card %} aria-current="true"{% endif %}>{% translate 'Card · Visa or Mastercard' %}</a>
+    </nav>
+
+    {% if not card %}
+      {% if bkash_ready %}
+      <div class="bkash-head">
+        <div class="bkash-head-row"><b>{% translate 'Pay with bKash' %}</b><span>{% if bkash_type == 'merchant' %}{% translate 'Payment · merchant' %}{% else %}{% translate 'Send Money · personal' %}{% endif %}</span></div>
+        <p class="bkash-amount">{{ pack.bdt|taka }}</p>
+        <span class="bkash-chip">{% blocktranslate with name=pack.name n=pack.checks|num d=pack.days|num %}{{ name }} · {{ n }} checks · {{ d }} days{% endblocktranslate %}</span>
+      </div>
+      <ol class="bkash-steps">
+        <li>{% if bkash_type == 'merchant' %}{% translate 'Open the bKash app and choose Payment.' %}{% else %}{% translate 'Open the bKash app and choose Send Money.' %}{% endif %}</li>
+        <li>{% blocktranslate with amount=pack.bdt|taka %}Send exactly {{ amount }} to{% endblocktranslate %} <b class="bkash-number">{{ bkash_number|digits }}</b></li>
+        <li>{% blocktranslate with name=user.get_username %}In Reference, write your username: {{ name }}{% endblocktranslate %}</li>
+        <li>{% translate 'Type the number you paid from and the Transaction ID below.' %}</li>
+      </ol>
+      <form method="post" class="buy-form" novalidate>
+        {% csrf_token %}
+        {% if form.errors %}<div class="notice error" role="alert">{% translate 'Please check the boxes with a red border.' %}</div>{% endif %}
+        <div class="fields">
+          {% with field=form.sender_number %}{% include 'loans/_field.html' %}{% endwith %}
+          {% with field=form.trx_id %}{% include 'loans/_field.html' %}{% endwith %}
+        </div>
+        <button class="btn pay-btn" type="submit">{% translate 'Confirm payment' %}</button>
+        <p class="buy-note">{% translate 'Each Transaction ID can be used once. The checks are added as soon as the payment is confirmed; you can see the status on your account page.' %}</p>
+      </form>
+      {% else %}
+      <div class="notice warn"><strong>{% translate 'Payment by bKash is being set up.' %}</strong>{% translate 'To buy checks now, write to the maker and they will be added to your account by hand.' %}</div>
+      <a class="btn" href="{{ owner_mailto }}">{% translate 'Contact the maker' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      {% endif %}
+    {% else %}
+      <p class="pay-label">{% translate 'Choose your card' %}</p>
+      <nav class="brands" aria-label="{% translate 'Card' %}">
+        <a href="?pay=visa" class="b-visa"{% if pay == 'visa' %} aria-current="true"{% endif %}>{% include 'billing/_brand.html' with brand='visa' %}<span>Visa</span></a>
+        <a href="?pay=mastercard" class="b-mc"{% if pay == 'mastercard' %} aria-current="true"{% endif %}>{% include 'billing/_brand.html' with brand='mastercard' %}<span>Mastercard</span></a>
+      </nav>
+      <div class="card-row">
+        <div class="cardface" aria-hidden="true">
+          <span class="cf-logo">{% include 'loans/_gauge.svg.html' %}<b>loanrisk</b></span>
+          <span class="cf-chip"></span>
+          <span class="cf-num">•••• &nbsp;•••• &nbsp;•••• &nbsp;••••</span>
+          <span class="cf-name">{{ user.get_username }}</span>
+          <span class="cf-brand">{% include 'billing/_brand.html' with brand=pay %}</span>
+        </div>
+        <div class="card-text">
+          <h2>{% if pay == 'visa' %}{% blocktranslate with usd=pack.usd|num %}Pay ${{ usd }}.00 with Visa{% endblocktranslate %}{% else %}{% blocktranslate with usd=pack.usd|num %}Pay ${{ usd }}.00 with Mastercard{% endblocktranslate %}{% endif %}</h2>
+          <p>{% translate 'Next, you type your card details on the secure page of our payment partner. Loanrisk never sees or stores your card number.' %}</p>
+        </div>
+      </div>
+      {% if card_ready %}
+      <button class="btn pay-btn" type="button">{% blocktranslate with usd=pack.usd|num %}Continue to secure payment · ${{ usd }}.00{% endblocktranslate %} <span class="arrow" aria-hidden="true">&rarr;</span></button>
+      {% else %}
+      <button class="btn pay-btn" type="button" disabled>{% translate 'Card payment opens soon' %}</button>
+      <p class="buy-note">{% url 'buy' pack.code as here %}{% blocktranslate %}Card payment is being connected to a payment gateway. Until then, please <a href="{{ here }}?pay=bkash">pay with bKash</a>.{% endblocktranslate %}</p>
+      {% endif %}
+      <p class="trust"><span>{% if pay == 'visa' %}Visa Secure · 3-D Secure{% else %}Mastercard ID Check · 3-D Secure{% endif %}</span><span>{% translate 'Checks added within seconds' %}</span></p>
+    {% endif %}
+
+    {% if carry %}<p class="carry">{% blocktranslate with n=carry|num date=valid_until|date:"j M Y"|digits count c=carry %}Your {{ n }} check left will also be valid until {{ date }}.{% plural %}Your {{ n }} checks left will also be valid until {{ date }}.{% endblocktranslate %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

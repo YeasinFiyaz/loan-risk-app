@@ -1,4 +1,4 @@
-{% load i18n %}<header class="topbar">
+{% load i18n money %}<header class="topbar">
   <div class="topbar-in">
     {% include 'loans/_mark.html' %}
     <nav aria-label="{% translate 'Main' %}">
@@ -11,6 +11,7 @@
       {% else %}
         {% url 'login' as login_url %}<a href="{{ login_url }}" {% if request.path == login_url %}aria-current="page"{% endif %}>{% translate 'Officer sign in' %}</a>
       {% endif %}
+      {% if not checks.unlimited %}<a class="checks-pill{% if not checks.left %} empty{% elif checks.expiring_soon %} soon{% endif %}" href="{% if user.is_authenticated %}{% url 'account' %}{% else %}{% url 'plans' %}{% endif %}">{% blocktranslate with shown=checks.left|num count n=checks.left %}{{ shown }} check left{% plural %}{{ shown }} checks left{% endblocktranslate %}</a>{% elif user.is_authenticated %}<a href="{% url 'account' %}">{% translate 'Account' %}</a>{% endif %}
     </nav>
     {% include 'loans/_switches.html' %}
   </div>

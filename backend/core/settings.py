@@ -12,6 +12,12 @@ Everything secret or environment-specific comes from environment variables
   ALLOWED_HOSTS         comma list; sensible defaults below
   CSRF_TRUSTED_ORIGINS  comma list of https origins; defaults below
   DEBT_BURDEN_LIMIT     % of monthly income all loan instalments may take (default 50)
+  FREE_CHECKS           checks before a pack is needed (default 3)
+  USD_TO_BDT            Taka per US dollar for pack prices (default 122)
+  BKASH_NUMBER          bKash number buyers pay to; empty turns buying off
+  BKASH_ACCOUNT_TYPE    personal (Send Money) or merchant (Payment)
+  CARD_GATEWAY          name of the card payment gateway once connected (e.g. sslcommerz);
+                        empty shows card checkout as 'opening soon'
 """
 import os
 import sys
@@ -56,6 +62,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.humanize',
     'loans',
+    'billing',
 ]
 
 MIDDLEWARE = [
@@ -146,10 +153,19 @@ RATE_LIMITS = {
     'check_anon':  (20, 600),
     'check_user':  (200, 600),
     'login':       (10, 600),
+    'signup':      (5, 3600),
+    'buy':         (10, 3600),
 }
 
 ML_MODEL_PATH = BASE_DIR.parent / 'ml_model' / 'saved_model'
 DEBT_BURDEN_LIMIT = float(os.environ.get('DEBT_BURDEN_LIMIT', '50'))
+
+# Checks: free ones before a pack is needed, and how buyers pay.
+FREE_CHECKS = int(os.environ.get('FREE_CHECKS', '3'))
+USD_TO_BDT = float(os.environ.get('USD_TO_BDT', '122'))
+BKASH_NUMBER = os.environ.get('BKASH_NUMBER', '')            # empty: buying shows "contact the maker"
+BKASH_ACCOUNT_TYPE = os.environ.get('BKASH_ACCOUNT_TYPE', 'personal')   # personal: Send Money; merchant: Payment
+CARD_GATEWAY = os.environ.get('CARD_GATEWAY', '')              # empty: card payment shown as opening soon
 
 LOGGING = {
     'version': 1,

@@ -11,6 +11,7 @@ urlpatterns = [
     path('theme/<str:mode>/', set_theme, name='set_theme'),
 ] + i18n_patterns(
     path('admin/', admin.site.urls),
+    path('', include('billing.urls')),
     path('', include('loans.urls')),
     prefix_default_language=False,
 )

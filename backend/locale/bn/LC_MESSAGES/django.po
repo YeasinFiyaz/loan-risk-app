@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 12:14+0600\n"
+"POT-Creation-Date: 2026-12-02 13:28+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,729 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: .\billing\forms.py:14
+msgid "Email"
+msgstr "ইমেইল"
+
+#: .\billing\forms.py:14
+msgid "Used only to reach you about your checks and payments."
+msgstr "শুধু আপনার যাচাই ও পেমেন্ট নিয়ে যোগাযোগের জন্য।"
+
+#: .\billing\forms.py:19
+msgid "Username"
+msgstr "ইউজারনেম"
+
+#: .\billing\forms.py:20
+msgid "Letters, digits and @ . + - _ only. You sign in with this."
+msgstr "শুধু অক্ষর, সংখ্যা এবং @ . + - _। এটি দিয়ে সাইন ইন করবেন।"
+
+#: .\billing\forms.py:24
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+#: .\billing\forms.py:25
+msgid "At least 8 characters, not only digits, and not a common password."
+msgstr "অন্তত ৮ অক্ষর, শুধু সংখ্যা নয়, এবং সাধারণ কোনো পাসওয়ার্ড নয়।"
+
+#: .\billing\forms.py:26
+msgid "Password again"
+msgstr "আবার পাসওয়ার্ড"
+
+#: .\billing\forms.py:36
+msgid "An account with this email already exists. Sign in instead."
+msgstr "এই ইমেইলে আগেই একটি অ্যাকাউন্ট আছে। সাইন ইন করুন।"
+
+#: .\billing\forms.py:49
+msgid "Your bKash number"
+msgstr "আপনার বিকাশ নম্বর"
+
+#: .\billing\forms.py:50
+msgid "The number you sent the money from, for example 01712345678."
+msgstr "যে নম্বর থেকে টাকা পাঠিয়েছেন, যেমন 01712345678।"
+
+#: .\billing\forms.py:53
+msgid "Transaction ID (TrxID)"
+msgstr "ট্রানজেকশন আইডি (TrxID)"
+
+#: .\billing\forms.py:54
+msgid "In the bKash message, after “TrxID”. Ten letters and digits."
+msgstr "বিকাশের মেসেজে “TrxID”-এর পরে থাকে। দশটি অক্ষর ও সংখ্যা।"
+
+#: .\billing\forms.py:61
+msgid "Enter an 11-digit Bangladeshi mobile number starting with 01."
+msgstr "01 দিয়ে শুরু ১১ অঙ্কের বাংলাদেশি মোবাইল নম্বর লিখুন।"
+
+#: .\billing\forms.py:67
+msgid "A transaction ID is 8 to 12 letters and digits, like 9BH4K2LQ7D."
+msgstr "ট্রানজেকশন আইডি ৮ থেকে ১২টি অক্ষর ও সংখ্যা, যেমন 9BH4K2LQ7D।"
+
+#: .\billing\forms.py:69
+msgid "This transaction ID has already been sent."
+msgstr "এই ট্রানজেকশন আইডি আগেই পাঠানো হয়েছে।"
+
+#: .\billing\models.py:13
+msgid "free checks used"
+msgstr "ব্যবহৃত বিনামূল্যের যাচাই"
+
+#: .\billing\models.py:14
+msgid "paid checks left"
+msgstr "কেনা যাচাই বাকি"
+
+#: .\billing\models.py:15
+#| msgid "paid checks left"
+msgid "paid checks valid until"
+msgstr "কেনা যাচাইয়ের মেয়াদ"
+
+#: .\billing\models.py:16
+msgid "Empty means they do not run out."
+msgstr "খালি রাখলে মেয়াদ শেষ হয় না।"
+
+#: .\billing\models.py:17
+msgid "no limit"
+msgstr "সীমাহীন"
+
+#: .\billing\models.py:18
+msgid "Tick for an institution that owns or licenses Loanrisk."
+msgstr ""
+"যে প্রতিষ্ঠান Loanrisk-এর মালিক বা লাইসেন্স নিয়েছে, তাদের জন্য টিক দিন।"
+
+#: .\billing\models.py:21
+msgid "check allowance"
+msgstr "যাচাইয়ের হিসাব"
+
+#: .\billing\models.py:22
+msgid "check allowances"
+msgstr "যাচাইয়ের হিসাব"
+
+#: .\billing\models.py:35
+msgid "Waiting for confirmation"
+msgstr "নিশ্চিতকরণের অপেক্ষায়"
+
+#: .\billing\models.py:35
+msgid "Checks added"
+msgstr "যাচাই যোগ হয়েছে"
+
+#: .\billing\models.py:36
+msgid "Payment not found"
+msgstr "পেমেন্ট পাওয়া যায়নি"
+
+#: .\billing\models.py:39
+msgid "pack"
+msgstr "প্যাক"
+
+#: .\billing\models.py:40 .\billing\templates\billing\_packs.html:6
+msgid "checks"
+msgstr "যাচাই"
+
+#: .\billing\models.py:41
+msgid "price (US$)"
+msgstr "দাম (US$)"
+
+#: .\billing\models.py:42
+msgid "amount (৳)"
+msgstr "পরিমাণ (৳)"
+
+#: .\billing\models.py:43
+msgid "valid for (days)"
+msgstr "মেয়াদ (দিন)"
+
+#: .\billing\models.py:44
+msgid "valid until"
+msgstr "মেয়াদ শেষ"
+
+#: .\billing\models.py:45
+msgid "method"
+msgstr "মাধ্যম"
+
+#: .\billing\models.py:46
+msgid "sent from"
+msgstr "যে নম্বর থেকে"
+
+#: .\billing\models.py:47
+msgid "transaction ID"
+msgstr "ট্রানজেকশন আইডি"
+
+#: .\billing\models.py:48
+msgid "status"
+msgstr "অবস্থা"
+
+#: .\billing\models.py:49
+msgid "sent"
+msgstr "পাঠানো"
+
+#: .\billing\models.py:50
+msgid "decided"
+msgstr "সিদ্ধান্ত"
+
+#: .\billing\models.py:56
+msgid "purchase"
+msgstr "কেনাকাটা"
+
+#: .\billing\models.py:57
+msgid "purchases"
+msgstr "কেনাকাটা"
+
+#: .\billing\packs.py:10
+msgid "Starter"
+msgstr "স্টার্টার"
+
+#: .\billing\packs.py:11
+msgid "For trying it on a few real files."
+msgstr "কয়েকটি আসল ফাইলে চালিয়ে দেখার জন্য।"
+
+#: .\billing\packs.py:12
+msgid "Desk"
+msgstr "ডেস্ক"
+
+#: .\billing\packs.py:13
+#| msgid "For one officer’s files in a busy week."
+msgid "For one officer’s files over a season."
+msgstr "একজন কর্মকর্তার এক মৌসুমের ফাইলের জন্য।"
+
+#: .\billing\packs.py:14
+msgid "Branch"
+msgstr "শাখা"
+
+#: .\billing\packs.py:15
+msgid "For a branch that checks every application."
+msgstr "যে শাখা প্রতিটি আবেদন যাচাই করে, তাদের জন্য।"
+
+#: .\billing\templates\billing\_packs.html:4
+msgid "Most checks"
+msgstr "সবচেয়ে বেশি যাচাই"
+
+#: .\billing\templates\billing\_packs.html:5
+#, python-format
+msgid "Valid %(n)s days"
+msgstr "মেয়াদ %(n)s দিন"
+
+#: .\billing\templates\billing\_packs.html:7
+#, python-format
+msgid "%(amount)s by bKash"
+msgstr "বিকাশে %(amount)s"
+
+#: .\billing\templates\billing\_packs.html:10
+msgid "Full result with reasons and safer amounts"
+msgstr "কারণ ও নিরাপদ পরিমাণসহ পুরো ফলাফল"
+
+#: .\billing\templates\billing\_packs.html:11
+msgid "Saved to your account, with decisions and CSV"
+msgstr "সিদ্ধান্ত ও CSV-সহ আপনার অ্যাকাউন্টে সংরক্ষিত"
+
+#: .\billing\templates\billing\_packs.html:12
+msgid "Every page in Bangla and English"
+msgstr "প্রতিটি পাতা বাংলা ও ইংরেজিতে"
+
+#: .\billing\templates\billing\_packs.html:14
+#, python-format
+msgid "Get %(n)s checks"
+msgstr "%(n)sটি যাচাই নিন"
+
+#: .\billing\templates\billing\_paywall.html:3
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#: .\billing\templates\billing\_paywall.html:6
+msgid "You have used all your checks."
+msgstr "আপনার সব যাচাই ব্যবহার হয়ে গেছে।"
+
+#: .\billing\templates\billing\_paywall.html:6
+#, python-format
+msgid "You have used your %(n)s free checks."
+msgstr "আপনার %(n)sটি বিনামূল্যের যাচাই ব্যবহার হয়ে গেছে।"
+
+#: .\billing\templates\billing\_paywall.html:7
+msgid ""
+"Keep checking with a pack. Your answers are still on the page behind this "
+"window."
+msgstr ""
+"একটি প্যাক নিয়ে যাচাই চালিয়ে যান। আপনার উত্তরগুলো এই জানালার পেছনের পাতায়"
+" রয়ে গেছে।"
+
+#: .\billing\templates\billing\_paywall.html:9
+#: .\billing\templates\billing\plans.html:9
+#, python-format
+msgid ""
+"Your payment for %(n)s checks is waiting for confirmation. The checks are "
+"added as soon as it is confirmed."
+msgstr ""
+"%(n)sটি যাচাইয়ের জন্য আপনার পেমেন্ট নিশ্চিতকরণের অপেক্ষায়। নিশ্চিত হলেই "
+"যাচাইগুলো যোগ হবে।"
+
+#: .\billing\templates\billing\_paywall.html:12
+msgid ""
+"Pay by bKash or card. Checks stay valid for 30, 90 or 180 days, by pack; "
+"buying again carries any left over to the new date."
+msgstr ""
+"বিকাশ বা কার্ডে পরিশোধ করুন। প্যাক অনুযায়ী যাচাইয়ের মেয়াদ ৩০, ৯০ বা ১৮০ "
+"দিন; আবার কিনলে বাকি যাচাই নতুন তারিখ পর্যন্ত চলবে।"
+
+#: .\billing\templates\billing\_paywall.html:13
+msgid "Need it for a whole institution? Own Loanrisk"
+msgstr "পুরো প্রতিষ্ঠানের জন্য দরকার? Loanrisk-এর মালিক হোন"
+
+#: .\billing\templates\billing\_paywall.html:13
+msgid "Not now"
+msgstr "এখন নয়"
+
+#: .\billing\templates\billing\account.html:2
+#: .\billing\templates\billing\account.html:5
+msgid "Your checks"
+msgstr "আপনার যাচাই"
+
+#: .\billing\templates\billing\account.html:6
+#, python-format
+msgid "Signed in as %(name)s."
+msgstr "%(name)s হিসেবে সাইন ইন করা।"
+
+#: .\billing\templates\billing\account.html:8 .\loans\templates\404.html:6
+#: .\loans\templates\loans\_site_foot.html:6
+#: .\loans\templates\loans\_topbar.html:6
+#: .\loans\templates\loans\about.html:71 .\loans\templates\loans\check.html:2
+#: .\loans\templates\loans\check.html:8
+#: .\loans\templates\loans\dashboard.html:9
+#: .\loans\templates\loans\home.html:13 .\loans\templates\loans\home.html:187
+msgid "Check a loan"
+msgstr "ঋণ যাচাই করুন"
+
+#: .\billing\templates\billing\account.html:12
+msgid "Checks left"
+msgstr "বাকি যাচাই"
+
+#: .\billing\templates\billing\account.html:14
+msgid "No limit"
+msgstr "সীমাহীন"
+
+#: .\billing\templates\billing\account.html:15
+msgid "This account can run as many checks as it needs."
+msgstr "এই অ্যাকাউন্ট যত দরকার তত যাচাই করতে পারে।"
+
+#: .\billing\templates\billing\account.html:19
+msgid "Free"
+msgstr "বিনামূল্যে"
+
+#: .\billing\templates\billing\account.html:19
+#, python-format
+msgid "%(a)s of %(b)s"
+msgstr "%(b)sটির মধ্যে %(a)sটি"
+
+#: .\billing\templates\billing\account.html:20
+msgid "Bought"
+msgstr "কেনা"
+
+#: .\billing\templates\billing\account.html:21
+#: .\billing\templates\billing\account.html:33
+#: .\billing\templates\billing\buy.html:21
+msgid "Valid until"
+msgstr "মেয়াদ শেষ"
+
+#: .\billing\templates\billing\account.html:23
+#, python-format
+msgid ""
+"Your %(n)s bought check runs out on %(date)s. Buy any pack before then and "
+"it moves to the new pack's date."
+msgid_plural ""
+"Your %(n)s bought checks run out on %(date)s. Buy any pack before then and "
+"they move to the new pack's date."
+msgstr[0] ""
+"আপনার কেনা %(n)sটি যাচাইয়ের মেয়াদ %(date)s তারিখে শেষ হবে। তার আগে যেকোনো "
+"প্যাক কিনলে সেগুলো নতুন প্যাকের তারিখ পর্যন্ত চলবে।"
+msgstr[1] ""
+"আপনার কেনা %(n)sটি যাচাইয়ের মেয়াদ %(date)s তারিখে শেষ হবে। তার আগে যেকোনো "
+"প্যাক কিনলে সেগুলো নতুন প্যাকের তারিখ পর্যন্ত চলবে।"
+
+#: .\billing\templates\billing\account.html:24
+#, python-format
+msgid "%(n)s bought check ran out unused on %(date)s."
+msgid_plural "%(n)s bought checks ran out unused on %(date)s."
+msgstr[0] ""
+"কেনা %(n)sটি যাচাই ব্যবহার না হয়েই %(date)s তারিখে মেয়াদোত্তীর্ণ হয়েছে।"
+msgstr[1] ""
+"কেনা %(n)sটি যাচাই ব্যবহার না হয়েই %(date)s তারিখে মেয়াদোত্তীর্ণ হয়েছে।"
+
+#: .\billing\templates\billing\account.html:25
+msgid "Get more checks"
+msgstr "আরও যাচাই নিন"
+
+#: .\billing\templates\billing\account.html:30
+msgid "Payments"
+msgstr "পেমেন্ট"
+
+#: .\billing\templates\billing\account.html:33
+msgid "Sent"
+msgstr "পাঠানো"
+
+#: .\billing\templates\billing\account.html:33
+#: .\billing\templates\billing\buy.html:19
+msgid "Checks"
+msgstr "যাচাই"
+
+#: .\billing\templates\billing\account.html:33
+#: .\loans\templates\loans\dashboard.html:49
+msgid "Amount"
+msgstr "পরিমাণ"
+
+#: .\billing\templates\billing\account.html:33
+msgid "TrxID"
+msgstr "TrxID"
+
+#: .\billing\templates\billing\account.html:33
+msgid "Status"
+msgstr "অবস্থা"
+
+#: .\billing\templates\billing\account.html:44
+msgid "No payments yet."
+msgstr "এখনও কোনো পেমেন্ট নেই।"
+
+#: .\billing\templates\billing\buy.html:2
+#, python-format
+msgid "Buy %(n)s checks"
+msgstr "%(n)sটি যাচাই কিনুন"
+
+#: .\billing\templates\billing\buy.html:4
+msgid "Breadcrumb"
+msgstr "পথ"
+
+#: .\billing\templates\billing\buy.html:4
+msgid "All packs"
+msgstr "সব প্যাক"
+
+#: .\billing\templates\billing\buy.html:6
+#, python-format
+msgid "%(name)s: %(n)s checks"
+msgstr "%(name)s: %(n)sটি যাচাই"
+
+#: .\billing\templates\billing\buy.html:11
+#: .\billing\templates\billing\buy.html:16
+msgid "Your order"
+msgstr "আপনার অর্ডার"
+
+#: .\billing\templates\billing\buy.html:18
+msgid "Pack"
+msgstr "প্যাক"
+
+#: .\billing\templates\billing\buy.html:20
+msgid "Valid for"
+msgstr "মেয়াদ"
+
+#: .\billing\templates\billing\buy.html:20
+#, python-format
+msgid "%(n)s day"
+msgid_plural "%(n)s days"
+msgstr[0] "%(n)s দিন"
+msgstr[1] "%(n)s দিন"
+
+#: .\billing\templates\billing\buy.html:22
+#| msgid "Pay by bKash"
+msgid "Pay by"
+msgstr "পরিশোধের মাধ্যম"
+
+#: .\billing\templates\billing\buy.html:24
+msgid "Total today"
+msgstr "আজ মোট"
+
+#: .\billing\templates\billing\buy.html:26
+#, python-format
+msgid "About %(amount)s · added to %(name)s"
+msgstr "প্রায় %(amount)s · যোগ হবে %(name)s-এ"
+
+#: .\billing\templates\billing\buy.html:26
+#, python-format
+msgid "About $%(usd)s · added to %(name)s"
+msgstr "প্রায় $%(usd)s · যোগ হবে %(name)s-এ"
+
+#: .\billing\templates\billing\buy.html:27
+msgid ""
+"The days are counted from when the payment is confirmed. Buying again moves "
+"any checks you have left to the new date."
+msgstr ""
+"পেমেন্ট নিশ্চিত হওয়ার দিন থেকে মেয়াদ গোনা হয়। আবার কিনলে বাকি যাচাই নতুন "
+"তারিখ পর্যন্ত চলবে।"
+
+#: .\billing\templates\billing\buy.html:31
+#| msgid "Payment not found"
+msgid "Payment method"
+msgstr "পরিশোধের মাধ্যম"
+
+#: .\billing\templates\billing\buy.html:33
+msgid "Card · Visa or Mastercard"
+msgstr "কার্ড · ভিসা বা মাস্টারকার্ড"
+
+#: .\billing\templates\billing\buy.html:39
+#| msgid "Pay by bKash"
+msgid "Pay with bKash"
+msgstr "বিকাশে পরিশোধ"
+
+#: .\billing\templates\billing\buy.html:39
+msgid "Payment · merchant"
+msgstr "পেমেন্ট · মার্চেন্ট"
+
+#: .\billing\templates\billing\buy.html:39
+msgid "Send Money · personal"
+msgstr "সেন্ড মানি · পার্সোনাল"
+
+#: .\billing\templates\billing\buy.html:41
+#, python-format
+#| msgid "%(name)s: %(n)s checks"
+msgid "%(name)s · %(n)s checks · %(d)s days"
+msgstr "%(name)s · %(n)sটি যাচাই · %(d)s দিন"
+
+#: .\billing\templates\billing\buy.html:44
+msgid "Open the bKash app and choose Payment."
+msgstr "বিকাশ অ্যাপ খুলে পেমেন্ট বেছে নিন।"
+
+#: .\billing\templates\billing\buy.html:44
+msgid "Open the bKash app and choose Send Money."
+msgstr "বিকাশ অ্যাপ খুলে সেন্ড মানি বেছে নিন।"
+
+#: .\billing\templates\billing\buy.html:45
+#, python-format
+msgid "Send exactly %(amount)s to"
+msgstr "ঠিক %(amount)s পাঠান এই নম্বরে:"
+
+#: .\billing\templates\billing\buy.html:46
+#, python-format
+msgid "In Reference, write your username: %(name)s"
+msgstr "রেফারেন্সে আপনার ইউজারনেম লিখুন: %(name)s"
+
+#: .\billing\templates\billing\buy.html:47
+msgid "Type the number you paid from and the Transaction ID below."
+msgstr "যে নম্বর থেকে পাঠিয়েছেন সেটি এবং ট্রানজেকশন আইডি নিচে লিখুন।"
+
+#: .\billing\templates\billing\buy.html:51
+msgid "Please check the boxes with a red border."
+msgstr "লাল দাগের ঘরগুলো দেখে নিন।"
+
+#: .\billing\templates\billing\buy.html:56
+msgid "Confirm payment"
+msgstr "পেমেন্ট নিশ্চিত করুন"
+
+#: .\billing\templates\billing\buy.html:57
+msgid ""
+"Each Transaction ID can be used once. The checks are added as soon as the "
+"payment is confirmed; you can see the status on your account page."
+msgstr ""
+"প্রতিটি ট্রানজেকশন আইডি একবারই ব্যবহার করা যায়। পেমেন্ট নিশ্চিত হলেই যাচাই "
+"যোগ হয়; অবস্থা আপনার অ্যাকাউন্ট পাতায় দেখা যাবে।"
+
+#: .\billing\templates\billing\buy.html:60
+msgid "Payment by bKash is being set up."
+msgstr "বিকাশে পেমেন্টের ব্যবস্থা চালু হচ্ছে।"
+
+#: .\billing\templates\billing\buy.html:60
+msgid ""
+"To buy checks now, write to the maker and they will be added to your account"
+" by hand."
+msgstr ""
+"এখনই যাচাই কিনতে নির্মাতাকে লিখুন; যাচাইগুলো হাতে আপনার অ্যাকাউন্টে যোগ করে "
+"দেওয়া হবে।"
+
+#: .\billing\templates\billing\buy.html:61
+#: .\loans\templates\loans\base.html:32
+#: .\loans\templates\registration\login.html:26
+msgid "Contact the maker"
+msgstr "নির্মাতার সঙ্গে যোগাযোগ"
+
+#: .\billing\templates\billing\buy.html:64
+#| msgid "Choose a pack"
+msgid "Choose your card"
+msgstr "আপনার কার্ড বেছে নিন"
+
+#: .\billing\templates\billing\buy.html:65
+msgid "Card"
+msgstr "কার্ড"
+
+#: .\billing\templates\billing\buy.html:78
+#, python-format
+msgid "Pay $%(usd)s.00 with Visa"
+msgstr "ভিসায় $%(usd)s.00 পরিশোধ করুন"
+
+#: .\billing\templates\billing\buy.html:78
+#, python-format
+msgid "Pay $%(usd)s.00 with Mastercard"
+msgstr "মাস্টারকার্ডে $%(usd)s.00 পরিশোধ করুন"
+
+#: .\billing\templates\billing\buy.html:79
+msgid ""
+"Next, you type your card details on the secure page of our payment partner. "
+"Loanrisk never sees or stores your card number."
+msgstr ""
+"এরপর আমাদের পেমেন্ট পার্টনারের সুরক্ষিত পাতায় কার্ডের তথ্য লিখবেন। Loanrisk"
+" কখনো আপনার কার্ড নম্বর দেখে না বা রাখে না।"
+
+#: .\billing\templates\billing\buy.html:83
+#, python-format
+msgid "Continue to secure payment · $%(usd)s.00"
+msgstr "সুরক্ষিত পেমেন্টে যান · $%(usd)s.00"
+
+#: .\billing\templates\billing\buy.html:85
+msgid "Card payment opens soon"
+msgstr "কার্ডে পেমেন্ট শিগগিরই চালু হবে"
+
+#: .\billing\templates\billing\buy.html:86
+#, python-format
+msgid ""
+"Card payment is being connected to a payment gateway. Until then, please <a "
+"href=\"%(here)s?pay=bkash\">pay with bKash</a>."
+msgstr ""
+"কার্ড পেমেন্ট একটি পেমেন্ট গেটওয়েতে যুক্ত করা হচ্ছে। ততদিন <a "
+"href=\"%(here)s?pay=bkash\">বিকাশে পরিশোধ করুন</a>।"
+
+#: .\billing\templates\billing\buy.html:88
+#| msgid "Checks added"
+msgid "Checks added within seconds"
+msgstr "কয়েক সেকেন্ডে যাচাই যোগ হয়"
+
+#: .\billing\templates\billing\buy.html:91
+#, python-format
+msgid "Your %(n)s check left will also be valid until %(date)s."
+msgid_plural "Your %(n)s checks left will also be valid until %(date)s."
+msgstr[0] "আপনার বাকি %(n)sটি যাচাইও %(date)s পর্যন্ত চলবে।"
+msgstr[1] "আপনার বাকি %(n)sটি যাচাইও %(date)s পর্যন্ত চলবে।"
+
+#: .\billing\templates\billing\plans.html:2
+msgid "Check packs"
+msgstr "যাচাই প্যাক"
+
+#: .\billing\templates\billing\plans.html:5
+msgid "Checks for every file on your desk."
+msgstr "আপনার টেবিলের প্রতিটি ফাইলের জন্য যাচাই।"
+
+#: .\billing\templates\billing\plans.html:6
+#, python-format
+msgid ""
+"Everyone gets %(n)s free checks. After that, pick a pack. Each check is one "
+"applicant scored, with the reasons, the repayment and safer amounts."
+msgstr ""
+"সবাই %(n)sটি বিনামূল্যের যাচাই পান। তারপর একটি প্যাক বেছে নিন। প্রতিটি যাচাই"
+" মানে একজন আবেদনকারীর মূল্যায়ন, কারণ, কিস্তি ও নিরাপদ পরিমাণসহ।"
+
+#: .\billing\templates\billing\plans.html:7
+#, python-format
+msgid "You have %(shown)s check left."
+msgid_plural "You have %(shown)s checks left."
+msgstr[0] "আপনার %(shown)sটি যাচাই বাকি আছে।"
+msgstr[1] "আপনার %(shown)sটি যাচাই বাকি আছে।"
+
+#: .\billing\templates\billing\plans.html:13
+msgid "How paying works"
+msgstr "যেভাবে পরিশোধ করবেন"
+
+#: .\billing\templates\billing\plans.html:15
+msgid "Choose a pack"
+msgstr "প্যাক বেছে নিন"
+
+#: .\billing\templates\billing\plans.html:15
+msgid ""
+"Sign in or create a free account, so the checks are kept for you on any "
+"device."
+msgstr ""
+"সাইন ইন করুন বা বিনামূল্যে অ্যাকাউন্ট খুলুন, যাতে যেকোনো ডিভাইসে যাচাইগুলো "
+"আপনার থাকে।"
+
+#: .\billing\templates\billing\plans.html:16
+msgid "Pay by bKash"
+msgstr "বিকাশে পরিশোধ"
+
+#: .\billing\templates\billing\plans.html:16
+msgid ""
+"Send the amount shown and type in the Transaction ID from the bKash message."
+msgstr "দেখানো পরিমাণ পাঠান এবং বিকাশ মেসেজের ট্রানজেকশন আইডি লিখুন।"
+
+#: .\billing\templates\billing\plans.html:17
+msgid "Keep checking"
+msgstr "যাচাই চালিয়ে যান"
+
+#: .\billing\templates\billing\plans.html:17
+#| msgid ""
+#| "The checks are added to your account once the payment is confirmed. They do "
+#| "not run out with time."
+msgid ""
+"The checks are added once the payment is confirmed and stay valid for 30, 90"
+" or 180 days, by pack."
+msgstr ""
+"পেমেন্ট নিশ্চিত হলে যাচাই যোগ হয়, আর প্যাক অনুযায়ী ৩০, ৯০ বা ১৮০ দিন চলে।"
+
+#: .\billing\templates\billing\plans.html:23
+msgid "For a whole institution"
+msgstr "পুরো প্রতিষ্ঠানের জন্য"
+
+#: .\billing\templates\billing\plans.html:24
+msgid ""
+"Banks, NBFIs and microfinance institutions can license Loanrisk or own it "
+"outright, with no limit on checks, their own name and logo, and their own "
+"servers."
+msgstr ""
+"ব্যাংক, এনবিএফআই ও ক্ষুদ্রঋণ প্রতিষ্ঠান Loanrisk লাইসেন্স নিতে বা পুরোপুরি "
+"মালিক হতে পারে: সীমাহীন যাচাই, নিজের নাম ও লোগো, নিজের সার্ভার।"
+
+#: .\billing\templates\billing\plans.html:26
+#: .\loans\templates\loans\_own.html:6
+msgid "Talk about owning it"
+msgstr "মালিকানা নিয়ে কথা বলুন"
+
+#: .\billing\templates\billing\signup.html:2
+#: .\billing\templates\billing\signup.html:15
+msgid "Create an account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+#: .\billing\templates\billing\signup.html:7
+msgid "Your checks, kept for you."
+msgstr "আপনার যাচাই, আপনার জন্য রাখা।"
+
+#: .\billing\templates\billing\signup.html:8
+msgid ""
+"An account keeps your free checks and any you buy, saves each assessment "
+"with its decision, and works on any device."
+msgstr ""
+"অ্যাকাউন্টে আপনার বিনামূল্যের ও কেনা যাচাই থাকে, প্রতিটি মূল্যায়ন "
+"সিদ্ধান্তসহ সংরক্ষিত হয়, আর যেকোনো ডিভাইসে চলে।"
+
+#: .\billing\templates\billing\signup.html:12
+msgid "Have an account? Sign in"
+msgstr "অ্যাকাউন্ট আছে? সাইন ইন করুন"
+
+#: .\billing\templates\billing\signup.html:16
+msgid "Free. It takes a minute."
+msgstr "বিনামূল্যে। এক মিনিট লাগে।"
+
+#: .\billing\templates\billing\signup.html:20
+msgid "Create account"
+msgstr "অ্যাকাউন্ট খুলুন"
+
+#: .\billing\views.py:72
+#, python-format
+msgid ""
+"Payment details received. Your %(n)s checks are added as soon as the payment"
+" is confirmed."
+msgstr ""
+"পেমেন্টের তথ্য পাওয়া গেছে। পেমেন্ট নিশ্চিত হলেই আপনার %(n)sটি যাচাই যোগ "
+"হবে।"
+
+#: .\billing\views.py:104
+msgid "Your account is ready."
+msgstr "আপনার অ্যাকাউন্ট তৈরি।"
+
+#: .\loans\context.py:19
+msgid "Owning Loanrisk for our institution"
+msgstr "আমাদের প্রতিষ্ঠানের জন্য Loanrisk-এর মালিকানা"
+
+#: .\loans\context.py:20
+msgid "Institution name:"
+msgstr "প্রতিষ্ঠানের নাম:"
+
+#: .\loans\context.py:20
+msgid "Type (bank, NBFI or microfinance):"
+msgstr "ধরন (ব্যাংক, এনবিএফআই বা ক্ষুদ্রঋণ):"
+
+#: .\loans\context.py:20
+msgid "Number of branches:"
+msgstr "শাখার সংখ্যা:"
+
+#: .\loans\context.py:20
+msgid "What we would like:"
+msgstr "আমরা যা চাই:"
 
 #: .\loans\forms.py:11
 msgid "Amount requested, in Taka."
@@ -71,7 +794,7 @@ msgstr "আবেদনকারীর নাম"
 msgid "File or account no. (optional)"
 msgstr "ফাইল বা হিসাব নম্বর (ঐচ্ছিক)"
 
-#: .\loans\forms.py:27 .\loans\templates\loans\home.html:91
+#: .\loans\forms.py:27 .\loans\templates\loans\home.html:94
 msgid "Loan amount (৳)"
 msgstr "ঋণের পরিমাণ (৳)"
 
@@ -79,7 +802,7 @@ msgstr "ঋণের পরিমাণ (৳)"
 msgid "Interest rate (% per year)"
 msgstr "সুদের হার (% বার্ষিক)"
 
-#: .\loans\forms.py:29 .\loans\templates\loans\home.html:93
+#: .\loans\forms.py:29 .\loans\templates\loans\home.html:96
 msgid "Repayment period (months)"
 msgstr "পরিশোধের মেয়াদ (মাস)"
 
@@ -87,11 +810,11 @@ msgstr "পরিশোধের মেয়াদ (মাস)"
 msgid "Purpose of the loan"
 msgstr "ঋণের উদ্দেশ্য"
 
-#: .\loans\forms.py:31 .\loans\templates\loans\home.html:94
+#: .\loans\forms.py:31 .\loans\templates\loans\home.html:97
 msgid "Monthly income (৳)"
 msgstr "মাসিক আয় (৳)"
 
-#: .\loans\forms.py:32 .\loans\templates\loans\home.html:95
+#: .\loans\forms.py:32
 msgid "Current instalments per month (৳)"
 msgstr "বর্তমান মাসিক কিস্তি (৳)"
 
@@ -111,8 +834,7 @@ msgstr "ঋণ ইতিহাস কত বছরের"
 msgid "Late payments, last 2 years"
 msgstr "দেরিতে কিস্তি, গত ২ বছরে"
 
-#: .\loans\forms.py:37 .\loans\templates\loans\home.html:96
-#: .\loans\templates\loans\result.html:135
+#: .\loans\forms.py:37 .\loans\templates\loans\result.html:135
 msgid "Loan applications, last 6 months"
 msgstr "ঋণের আবেদন, গত ৬ মাসে"
 
@@ -170,7 +892,7 @@ msgstr ""
 
 #: .\loans\forms.py:125 .\loans\templates\loans\dashboard.html:39
 #: .\loans\templates\loans\dashboard.html:49
-#: .\loans\templates\loans\result.html:118 .\loans\views.py:252
+#: .\loans\templates\loans\result.html:118 .\loans\views.py:264
 msgid "Decision"
 msgstr "সিদ্ধান্ত"
 
@@ -513,7 +1235,7 @@ msgid "%(lo)s to %(hi)s years"
 msgstr "%(lo)s থেকে %(hi)s বছর"
 
 #: .\loans\scoring.py:328 .\loans\templates\loans\about.html:44
-#: .\loans\templates\loans\home.html:146
+#: .\loans\templates\loans\home.html:150
 #, python-format
 msgid "%(lo)s%% to %(hi)s%%"
 msgstr "%(lo)s%% থেকে %(hi)s%%"
@@ -544,80 +1266,142 @@ msgstr "এই পাতাটি নেই"
 msgid "The link may be old, or the assessment may belong to another officer."
 msgstr "লিংকটি পুরোনো হতে পারে, অথবা মূল্যায়নটি অন্য কোনো কর্মকর্তার।"
 
-#: .\loans\templates\404.html:6 .\loans\templates\loans\_site_foot.html:5
-#: .\loans\templates\loans\_topbar.html:6
-#: .\loans\templates\loans\about.html:71 .\loans\templates\loans\check.html:2
-#: .\loans\templates\loans\check.html:6
-#: .\loans\templates\loans\dashboard.html:9
-#: .\loans\templates\loans\home.html:9 .\loans\templates\loans\home.html:15
-msgid "Check a loan"
-msgstr "ঋণ যাচাই করুন"
+#: .\loans\templates\loans\_maker.html:1
+msgid "Designed and built by"
+msgstr "ডিজাইন ও তৈরি করেছেন"
 
 #: .\loans\templates\loans\_mark.html:1
 msgid "Loanrisk home"
 msgstr "লোনরিস্ক হোম"
 
-#: .\loans\templates\loans\_site_foot.html:6
+#: .\loans\templates\loans\_own.html:3
+msgid "Make Loanrisk your institution’s own."
+msgstr "Loanrisk-কে করুন আপনার প্রতিষ্ঠানের নিজস্ব।"
+
+#: .\loans\templates\loans\_own.html:4
+msgid ""
+"Loanrisk is available to banks, NBFIs and microfinance institutions, to "
+"license or to buy outright. It is set up to your request: your name on it, "
+"your servers under it, your credit policy inside it."
+msgstr ""
+"ব্যাংক, এনবিএফআই ও ক্ষুদ্রঋণ প্রতিষ্ঠান Loanrisk লাইসেন্স নিয়ে ব্যবহার করতে"
+" বা পুরোপুরি কিনে নিতে পারে। আপনার চাহিদামতো সাজানো হয়: ওপরে আপনার নাম, "
+"নিচে আপনার সার্ভার, ভেতরে আপনার ঋণ নীতি।"
+
+#: .\loans\templates\loans\_own.html:9
+msgid ""
+"Write with your institution’s name and what you need. Every enquiry is "
+"answered personally by the maker."
+msgstr ""
+"আপনার প্রতিষ্ঠানের নাম ও প্রয়োজন লিখে পাঠান। প্রতিটি অনুরোধের উত্তর "
+"নির্মাতা নিজেই দেন।"
+
+#: .\loans\templates\loans\_own.html:12
+msgid "Your brand"
+msgstr "আপনার ব্র্যান্ড"
+
+#: .\loans\templates\loans\_own.html:12
+msgid ""
+"Your institution’s name, logo and colours on every page and every printout."
+msgstr "প্রতিটি পাতা ও প্রতিটি প্রিন্টে আপনার প্রতিষ্ঠানের নাম, লোগো ও রং।"
+
+#: .\loans\templates\loans\_own.html:13
+msgid "Your servers"
+msgstr "আপনার সার্ভার"
+
+#: .\loans\templates\loans\_own.html:13
+msgid ""
+"Installed where your data rules require, with officer accounts for each "
+"branch."
+msgstr ""
+"আপনার তথ্য-নীতি যেখানে চায় সেখানেই স্থাপন, প্রতিটি শাখার কর্মকর্তাদের জন্য "
+"অ্যাকাউন্টসহ।"
+
+#: .\loans\templates\loans\_own.html:14
+msgid "Your policy"
+msgstr "আপনার নীতি"
+
+#: .\loans\templates\loans\_own.html:14
+msgid ""
+"Risk bands, the instalment limit and the questions asked, set to your credit"
+" policy."
+msgstr ""
+"ঝুঁকির স্তর, কিস্তির সীমা ও প্রশ্নগুলো আপনার ঋণ নীতি অনুযায়ী ঠিক করা।"
+
+#: .\loans\templates\loans\_own.html:15
+msgid "Handover and support"
+msgstr "হস্তান্তর ও সহায়তা"
+
+#: .\loans\templates\loans\_own.html:15
+msgid "Set-up, staff walkthrough in Bangla or English, and help after launch."
+msgstr ""
+"স্থাপন, বাংলা বা ইংরেজিতে কর্মীদের হাতে-কলমে দেখানো, এবং চালুর পরেও সহায়তা।"
+
+#: .\loans\templates\loans\_site_foot.html:7
 #: .\loans\templates\loans\_topbar.html:8 .\loans\templates\loans\about.html:2
-#: .\loans\templates\loans\base.html:30 .\loans\templates\loans\home.html:16
+#: .\loans\templates\loans\base.html:35 .\loans\templates\loans\home.html:14
 msgid "How it works"
 msgstr "কীভাবে কাজ করে"
 
-#: .\loans\templates\loans\_site_foot.html:7
+#: .\loans\templates\loans\_site_foot.html:8
 #: .\loans\templates\loans\_topbar.html:12
-#: .\loans\templates\loans\home.html:17
+#: .\loans\templates\loans\home.html:188
 #: .\loans\templates\registration\login.html:2
 #: .\loans\templates\registration\login.html:15
 msgid "Officer sign in"
 msgstr "কর্মকর্তা সাইন ইন"
 
-#: .\loans\templates\loans\_site_foot.html:11
+#: .\loans\templates\loans\_site_foot.html:12
 msgid "For officers"
 msgstr "কর্মকর্তাদের জন্য"
 
-#: .\loans\templates\loans\_site_foot.html:12
+#: .\loans\templates\loans\_site_foot.html:13
 #: .\loans\templates\loans\result.html:8
 msgid "New check"
 msgstr "নতুন যাচাই"
 
-#: .\loans\templates\loans\_site_foot.html:13
+#: .\loans\templates\loans\_site_foot.html:14
 #: .\loans\templates\loans\_topbar.html:7
 #: .\loans\templates\loans\dashboard.html:2
 #: .\loans\templates\loans\dashboard.html:13
-#: .\loans\templates\loans\home.html:17
 msgid "Assessments"
 msgstr "মূল্যায়নসমূহ"
 
-#: .\loans\templates\loans\_site_foot.html:14
+#: .\loans\templates\loans\_site_foot.html:15
 #: .\loans\templates\registration\login.html:22
 msgid "Sign in"
 msgstr "সাইন ইন"
 
-#: .\loans\templates\loans\_site_foot.html:15
+#: .\loans\templates\loans\_site_foot.html:16
 msgid "The model"
 msgstr "মডেল"
 
-#: .\loans\templates\loans\_site_foot.html:16
+#: .\loans\templates\loans\_site_foot.html:17
 #: .\loans\templates\loans\about.html:12
 msgid "The data"
 msgstr "তথ্য"
 
-#: .\loans\templates\loans\_site_foot.html:17
+#: .\loans\templates\loans\_site_foot.html:18
 #: .\loans\templates\loans\about.html:28
 msgid "Accuracy"
 msgstr "নির্ভুলতা"
 
-#: .\loans\templates\loans\_site_foot.html:18
+#: .\loans\templates\loans\_site_foot.html:19
 #: .\loans\templates\loans\about.html:62
 msgid "Limits"
 msgstr "সীমাবদ্ধতা"
 
-#: .\loans\templates\loans\_site_foot.html:19
+#: .\loans\templates\loans\_site_foot.html:20
 msgid "Photographs"
 msgstr "আলোকচিত্র"
 
-#: .\loans\templates\loans\_site_foot.html:28
-#: .\loans\templates\loans\base.html:29
+#: .\loans\templates\loans\_site_foot.html:29
+#, python-format
+msgid "Model %(v)s"
+msgstr "মডেল %(v)s"
+
+#: .\loans\templates\loans\_site_foot.html:29
+#: .\loans\templates\loans\base.html:35
 msgid ""
 "Loanrisk gives an estimate to support a lending decision. It does not "
 "replace the officer’s judgment, the CIB report or your institution’s credit "
@@ -625,11 +1409,6 @@ msgid ""
 msgstr ""
 "লোনরিস্ক ঋণ-সিদ্ধান্তে সহায়তার জন্য একটি আনুমানিক হিসাব দেয়। এটি "
 "কর্মকর্তার বিবেচনা, সিআইবি রিপোর্ট বা আপনার প্রতিষ্ঠানের ঋণনীতির বিকল্প নয়।"
-
-#: .\loans\templates\loans\_site_foot.html:29
-#, python-format
-msgid "Model %(v)s"
-msgstr "মডেল %(v)s"
 
 #: .\loans\templates\loans\_switches.html:2
 msgid "Language"
@@ -640,7 +1419,6 @@ msgid "Theme"
 msgstr "থিম"
 
 #: .\loans\templates\loans\_switches.html:6
-#| msgid "slight"
 msgid "Light"
 msgstr "লাইট"
 
@@ -648,7 +1426,7 @@ msgstr "লাইট"
 msgid "Dark"
 msgstr "ডার্ক"
 
-#: .\loans\templates\loans\_topbar.html:4 .\loans\templates\loans\home.html:14
+#: .\loans\templates\loans\_topbar.html:4
 msgid "Main"
 msgstr "প্রধান"
 
@@ -656,6 +1434,17 @@ msgstr "প্রধান"
 #, python-format
 msgid "Sign out (%(name)s)"
 msgstr "সাইন আউট (%(name)s)"
+
+#: .\loans\templates\loans\_topbar.html:14
+#, python-format
+msgid "%(shown)s check left"
+msgid_plural "%(shown)s checks left"
+msgstr[0] "%(shown)sটি যাচাই বাকি"
+msgstr[1] "%(shown)sটি যাচাই বাকি"
+
+#: .\loans\templates\loans\_topbar.html:14
+msgid "Account"
+msgstr "অ্যাকাউন্ট"
 
 #: .\loans\templates\loans\about.html:7
 msgid "How the score is made"
@@ -763,24 +1552,24 @@ msgstr "চারটি স্তর, পরীক্ষার ঋণে"
 msgid "Each band defaulted more often than the one before"
 msgstr "প্রতিটি স্তরে খেলাপি আগেরটির চেয়ে বেশি"
 
-#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
-#: .\loans\views.py:252
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:146
+#: .\loans\views.py:264
 msgid "Band"
 msgstr "স্তর"
 
-#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:146
 msgid "Estimated chance"
 msgstr "আনুমানিক সম্ভাবনা"
 
-#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:146
 msgid "Share of borrowers"
 msgstr "ঋণগ্রহীতাদের অংশ"
 
-#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:142
+#: .\loans\templates\loans\about.html:41 .\loans\templates\loans\home.html:146
 msgid "Actually did not repay"
 msgstr "আসলে পরিশোধ করেননি"
 
-#: .\loans\templates\loans\about.html:44 .\loans\templates\loans\home.html:146
+#: .\loans\templates\loans\about.html:44 .\loans\templates\loans\home.html:150
 #, python-format
 msgid "%(lo)s%% and above"
 msgstr "%(lo)s%% ও তার বেশি"
@@ -852,7 +1641,7 @@ msgstr ""
 msgid "Always confirm income and CIB information from documents."
 msgstr "আয় ও সিআইবি তথ্য সবসময় কাগজপত্র দেখে নিশ্চিত করুন।"
 
-#: .\loans\templates\loans\base.html:7
+#: .\loans\templates\loans\base.html:8
 msgid ""
 "Loan default risk check for Bangladeshi banks, NBFIs and microfinance "
 "lenders. Plain answers, an estimated chance of default and the reasons "
@@ -861,11 +1650,11 @@ msgstr ""
 "বাংলাদেশের ব্যাংক, আর্থিক প্রতিষ্ঠান ও ক্ষুদ্রঋণ প্রতিষ্ঠানের জন্য ঋণ খেলাপি"
 " ঝুঁকি যাচাই। সহজ প্রশ্ন, খেলাপি হওয়ার আনুমানিক সম্ভাবনা এবং তার কারণ।"
 
-#: .\loans\templates\loans\base.html:18
+#: .\loans\templates\loans\base.html:19
 msgid "Skip to content"
 msgstr "মূল অংশে যান"
 
-#: .\loans\templates\loans\base.html:23
+#: .\loans\templates\loans\base.html:24
 msgid ""
 "Saved assessments are stored temporarily on this server and may be lost when"
 " it restarts. Connect a database (DATABASE_URL) to keep them."
@@ -873,7 +1662,19 @@ msgstr ""
 "সংরক্ষিত মূল্যায়নগুলো এই সার্ভারে অস্থায়ীভাবে রাখা আছে এবং রিস্টার্ট হলে "
 "হারিয়ে যেতে পারে। স্থায়ীভাবে রাখতে একটি ডেটাবেস (DATABASE_URL) যুক্ত করুন।"
 
-#: .\loans\templates\loans\check.html:7
+#: .\loans\templates\loans\base.html:31
+#: .\loans\templates\registration\login.html:26
+msgid "Want Loanrisk for your institution?"
+msgstr "আপনার প্রতিষ্ঠানের জন্য Loanrisk চান?"
+
+#: .\loans\templates\loans\base.html:31
+msgid ""
+"License it or own it outright, with your name and logo, set up to your "
+"request."
+msgstr ""
+"লাইসেন্স নিন বা পুরো মালিক হোন, আপনার নাম ও লোগোসহ, আপনার চাহিদামতো সাজানো।"
+
+#: .\loans\templates\loans\check.html:9
 msgid ""
 "Fill in what the applicant and the CIB report tell you. The result shows the"
 " chance of default, the reasons, and safer amounts."
@@ -881,39 +1682,60 @@ msgstr ""
 "আবেদনকারী ও সিআইবি রিপোর্ট যা বলে তা পূরণ করুন। ফলাফলে খেলাপি হওয়ার "
 "সম্ভাবনা, তার কারণ এবং নিরাপদ পরিমাণ দেখাবে।"
 
-#: .\loans\templates\loans\check.html:12
+#: .\loans\templates\loans\check.html:13
+msgid "You have used your free checks."
+msgstr "আপনার বিনামূল্যের যাচাই শেষ।"
+
+#: .\loans\templates\loans\check.html:13
+#, python-format
+msgid "<a href=\"%(plans_url)s\">Choose a pack</a> to keep checking."
+msgstr "যাচাই চালিয়ে যেতে <a href=\"%(plans_url)s\">একটি প্যাক বেছে নিন</a>।"
+
+#: .\loans\templates\loans\check.html:17
 msgid "Some answers need fixing"
 msgstr "কিছু উত্তর ঠিক করতে হবে"
 
-#: .\loans\templates\loans\check.html:14
+#: .\loans\templates\loans\check.html:19
 msgid "The boxes with a red border show what to change."
 msgstr "লাল দাগের ঘরগুলোতে কী বদলাতে হবে তা দেখানো আছে।"
 
-#: .\loans\templates\loans\check.html:20
-#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:123
-#: .\loans\views.py:139 .\loans\views.py:251
+#: .\loans\templates\loans\check.html:25
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:134
+#: .\loans\views.py:151 .\loans\views.py:263
 msgid "Applicant"
 msgstr "আবেদনকারী"
 
-#: .\loans\templates\loans\check.html:21
+#: .\loans\templates\loans\check.html:26
 msgid "Saved with the assessment so you can find it later."
 msgstr "মূল্যায়নের সাথে সংরক্ষিত হবে, যাতে পরে খুঁজে পান।"
 
-#: .\loans\templates\loans\check.html:21
+#: .\loans\templates\loans\check.html:26
 msgid "Not saved. Sign in to keep a record."
 msgstr "সংরক্ষিত হবে না। রেকর্ড রাখতে সাইন ইন করুন।"
 
-#: .\loans\templates\loans\check.html:31
+#: .\loans\templates\loans\check.html:36
 msgid "See the risk"
 msgstr "ঝুঁকি দেখুন"
 
-#: .\loans\templates\loans\check.html:32
+#: .\loans\templates\loans\check.html:37
 msgid "The result is saved to your assessments."
 msgstr "ফলাফলটি আপনার মূল্যায়নসমূহে সংরক্ষিত হবে।"
 
-#: .\loans\templates\loans\check.html:32
+#: .\loans\templates\loans\check.html:37
 msgid "Nothing is stored. You can type Bangla or English digits."
 msgstr "কিছুই সংরক্ষিত হয় না। বাংলা বা ইংরেজি অঙ্কে লিখতে পারেন।"
+
+#: .\loans\templates\loans\check.html:37
+#, python-format
+msgid "%(shown)s check left."
+msgid_plural "%(shown)s checks left."
+msgstr[0] "%(shown)sটি যাচাই বাকি।"
+msgstr[1] "%(shown)sটি যাচাই বাকি।"
+
+#: .\loans\templates\loans\check.html:37
+#, python-format
+msgid "Bought checks valid until %(date)s."
+msgstr "কেনা যাচাইয়ের মেয়াদ %(date)s পর্যন্ত।"
 
 #: .\loans\templates\loans\dashboard.html:6
 #: .\loans\templates\loans\result.html:6
@@ -1004,15 +1826,11 @@ msgstr "দেখান"
 msgid "Clear"
 msgstr "মুছুন"
 
-#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:251
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:263
 msgid "Date"
 msgstr "তারিখ"
 
-#: .\loans\templates\loans\dashboard.html:49
-msgid "Amount"
-msgstr "পরিমাণ"
-
-#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:252
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:264
 msgid "Purpose"
 msgstr "উদ্দেশ্য"
 
@@ -1020,7 +1838,7 @@ msgstr "উদ্দেশ্য"
 msgid "Chance of default"
 msgstr "খেলাপির সম্ভাবনা"
 
-#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:253
+#: .\loans\templates\loans\dashboard.html:49 .\loans\views.py:265
 msgid "Officer"
 msgstr "কর্মকর্তা"
 
@@ -1069,7 +1887,15 @@ msgstr "প্রথম ঋণটি যাচাই করুন"
 msgid "Loan default risk check for Bangladesh"
 msgstr "বাংলাদেশের জন্য ঋণ খেলাপি ঝুঁকি যাচাই"
 
-#: .\loans\templates\loans\home.html:8
+#: .\loans\templates\loans\home.html:10
+msgid "Know before"
+msgstr "আগে ঝুঁকি,"
+
+#: .\loans\templates\loans\home.html:10
+msgid "you lend."
+msgstr "পরে ঋণ।"
+
+#: .\loans\templates\loans\home.html:11
 msgid ""
 "A default-risk check for banks, NBFIs and microfinance lenders in "
 "Bangladesh. Type in the applicant’s answers and see the chance of default, "
@@ -1079,62 +1905,74 @@ msgstr ""
 "ঝুঁকি যাচাই। আবেদনকারীর উত্তরগুলো লিখুন, দেখুন খেলাপি হওয়ার সম্ভাবনা, তার "
 "কারণ এবং নিরাপদ পরিমাণ।"
 
-#: .\loans\templates\loans\home.html:10
+#: .\loans\templates\loans\home.html:16
+#, python-format
 msgid ""
-"Free to use. No sign-in needed, and nothing is stored unless an officer "
-"signs in."
+"Your first three checks are free, with no sign-in. After that, <a "
+"href=\"%(plans_url)s\">packs start at $2</a>."
 msgstr ""
-"বিনামূল্যে ব্যবহার করুন। সাইন ইন লাগে না, আর কর্মকর্তা সাইন ইন না করলে কিছুই"
-" সংরক্ষিত হয় না।"
+"প্রথম তিনটি যাচাই বিনামূল্যে, সাইন ইন ছাড়াই। তারপর <a "
+"href=\"%(plans_url)s\">প্যাক শুরু $২ থেকে</a>।"
 
-#: .\loans\templates\loans\home.html:21
-msgid "Know before"
-msgstr "আগে ঝুঁকি,"
+#: .\loans\templates\loans\home.html:18
+msgid "past loans the model learned from"
+msgstr "পূর্ববর্তী ঋণ থেকে মডেলটি শিখেছে"
 
-#: .\loans\templates\loans\home.html:21
-msgid "you lend."
-msgstr "পরে ঋণ।"
+#: .\loans\templates\loans\home.html:19
+msgid "loans held back for testing"
+msgstr "ঋণ পরীক্ষার জন্য আলাদা রাখা হয়েছে"
 
-#: .\loans\templates\loans\home.html:23
-msgid ""
-"finished loans the model learned from, each marked repaid or not repaid."
-msgstr ""
-"সমাপ্ত ঋণ থেকে মডেলটি শিখেছে, প্রতিটি পরিশোধিত বা অপরিশোধিত হিসেবে চিহ্নিত।"
+#: .\loans\templates\loans\home.html:20
+msgid "languages, on every page"
+msgstr "ভাষা, প্রতিটি পাতায়"
 
 #: .\loans\templates\loans\home.html:24
 msgid "Example result"
 msgstr "নমুনা ফলাফল"
 
-#: .\loans\templates\loans\home.html:28
+#: .\loans\templates\loans\home.html:25
+msgid "Example applicant · live result"
+msgstr "নমুনা আবেদনকারী · সরাসরি ফলাফল"
+
+#: .\loans\templates\loans\home.html:29
 #, python-format
 msgid "%(amount)s over %(months)s months"
 msgstr "%(months)s মাসে %(amount)s"
 
-#: .\loans\templates\loans\home.html:33 .\loans\templates\loans\home.html:100
+#: .\loans\templates\loans\home.html:35 .\loans\templates\loans\result.html:47
+msgid "Estimated chance of default"
+msgstr "খেলাপি হওয়ার আনুমানিক সম্ভাবনা"
+
+#: .\loans\templates\loans\home.html:42 .\loans\templates\loans\home.html:100
 #: .\loans\templates\loans\result.html:62
 msgid "Monthly instalment (EMI)"
 msgstr "মাসিক কিস্তি (ইএমআই)"
 
-#: .\loans\templates\loans\home.html:34 .\loans\templates\loans\home.html:101
+#: .\loans\templates\loans\home.html:43 .\loans\templates\loans\home.html:101
 #: .\loans\templates\loans\result.html:63
 msgid "All instalments after this loan"
 msgstr "এই ঋণসহ মোট কিস্তি"
 
-#: .\loans\templates\loans\home.html:34 .\loans\templates\loans\result.html:62
+#: .\loans\templates\loans\home.html:43 .\loans\templates\loans\result.html:62
 #: .\loans\templates\loans\result.html:65
 #, python-format
 msgid "%(p)s%% of income"
 msgstr "আয়ের %(p)s%%"
 
-#: .\loans\templates\loans\home.html:35 .\loans\templates\loans\result.html:95
+#: .\loans\templates\loans\home.html:44 .\loans\templates\loans\result.html:95
 msgid "Largest amount at low risk"
 msgstr "কম ঝুঁকিতে সর্বোচ্চ পরিমাণ"
 
-#: .\loans\templates\loans\home.html:46
+#: .\loans\templates\loans\home.html:46 .\loans\templates\loans\home.html:69
+#: .\loans\templates\loans\result.html:72
+msgid "Pushing risk up"
+msgstr "ঝুঁকি বাড়াচ্ছে"
+
+#: .\loans\templates\loans\home.html:55
 msgid "A morning’s files"
 msgstr "এক সকালের ফাইল"
 
-#: .\loans\templates\loans\home.html:47
+#: .\loans\templates\loans\home.html:56
 msgid ""
 "Seven example applicants, scored by the real model. The people are made up; "
 "every figure is what Loanrisk returns for them."
@@ -1142,29 +1980,25 @@ msgstr ""
 "সাতজন নমুনা আবেদনকারী, আসল মডেলে যাচাই করা। মানুষগুলো কাল্পনিক; প্রতিটি "
 "সংখ্যা লোনরিস্ক তাদের জন্য যা দেয় তাই।"
 
-#: .\loans\templates\loans\home.html:57 .\loans\templates\loans\home.html:71
+#: .\loans\templates\loans\home.html:64
 #, python-format
 msgid "%(m)s mo"
 msgstr "%(m)s মাস"
 
-#: .\loans\templates\loans\home.html:61 .\loans\templates\loans\result.html:72
-msgid "Pushing risk up"
-msgstr "ঝুঁকি বাড়াচ্ছে"
-
-#: .\loans\templates\loans\home.html:62 .\loans\templates\loans\result.html:74
+#: .\loans\templates\loans\home.html:70 .\loans\templates\loans\result.html:74
 msgid "Bringing risk down"
 msgstr "ঝুঁকি কমাচ্ছে"
 
-#: .\loans\templates\loans\home.html:63
+#: .\loans\templates\loans\home.html:71
 msgid "Safer"
 msgstr "নিরাপদ পথ"
 
-#: .\loans\templates\loans\home.html:63
+#: .\loans\templates\loans\home.html:71
 #, python-format
 msgid "a loan of up to %(amount)s on the same terms stays at low risk."
 msgstr "একই শর্তে %(amount)s পর্যন্ত ঋণ কম ঝুঁকিতে থাকে।"
 
-#: .\loans\templates\loans\home.html:79
+#: .\loans\templates\loans\home.html:77
 #, python-format
 msgid ""
 "Every row above is a live result, computed when this page loaded. <a "
@@ -1182,67 +2016,77 @@ msgstr "তিন ধাপ, এক পাতা।"
 msgid "How a check works, shown with %(name)s’s file."
 msgstr "%(name)s-এর ফাইল দিয়ে দেখানো, যাচাই কীভাবে কাজ করে।"
 
-#: .\loans\templates\loans\home.html:89
+#: .\loans\templates\loans\home.html:90
 msgid "You type what the applicant and the CIB report tell you."
 msgstr "আবেদনকারী ও সিআইবি রিপোর্ট যা বলে, আপনি তা লেখেন।"
 
-#: .\loans\templates\loans\home.html:92
+#: .\loans\templates\loans\home.html:91
+msgid ""
+"Thirteen plain questions in three groups: the loan, income and work, and the"
+" CIB report."
+msgstr "তিন ভাগে তেরোটি সহজ প্রশ্ন: ঋণ, আয় ও পেশা, এবং সিআইবি রিপোর্ট।"
+
+#: .\loans\templates\loans\home.html:95
 #, python-format
 msgid "Interest rate (%% per year)"
 msgstr "সুদের হার (%% বার্ষিক)"
 
-#: .\loans\templates\loans\home.html:107
+#: .\loans\templates\loans\home.html:108
 msgid "It estimates the chance of default, and says why."
 msgstr "এটি খেলাপি হওয়ার সম্ভাবনা হিসাব করে, এবং কারণ বলে।"
 
-#: .\loans\templates\loans\home.html:117
+#: .\loans\templates\loans\home.html:109
+msgid ""
+"The reasons come from the model’s own calculation for this applicant, not a "
+"fixed checklist."
+msgstr ""
+"কারণগুলো এই আবেদনকারীর জন্য মডেলের নিজের হিসাব থেকে আসে, কোনো বাঁধা তালিকা "
+"থেকে নয়।"
+
+#: .\loans\templates\loans\home.html:112
 #: .\loans\templates\loans\result.html:50
 #, python-format
 msgid "Riskier than %(p)s%% of 1.3 million past borrowers"
 msgstr "১৩ লাখ পূর্ববর্তী ঋণগ্রহীতার %(p)s%%-এর চেয়ে বেশি ঝুঁকিপূর্ণ"
 
-#: .\loans\templates\loans\home.html:123
+#: .\loans\templates\loans\home.html:120
 msgid "And it shows what would make the loan safer."
 msgstr "আর দেখায়, কী করলে ঋণটি নিরাপদ হবে।"
 
-#: .\loans\templates\loans\home.html:126
+#: .\loans\templates\loans\home.html:121
+msgid ""
+"Smaller amounts, longer periods and less existing debt are re-scored on the "
+"spot."
+msgstr ""
+"কম পরিমাণ, দীর্ঘ মেয়াদ ও কম বর্তমান দেনা সঙ্গে সঙ্গে নতুন করে হিসাব করা "
+"হয়।"
+
+#: .\loans\templates\loans\home.html:124
 #: .\loans\templates\loans\result.html:83
 msgid "Option"
 msgstr "বিকল্প"
 
-#: .\loans\templates\loans\home.html:126
-#: .\loans\templates\loans\result.html:83 .\loans\views.py:252
+#: .\loans\templates\loans\home.html:124
+#: .\loans\templates\loans\result.html:83 .\loans\views.py:264
 msgid "EMI"
 msgstr "ইএমআই"
 
-#: .\loans\templates\loans\home.html:126
+#: .\loans\templates\loans\home.html:124
 #: .\loans\templates\loans\result.html:83
 msgid "Risk"
 msgstr "ঝুঁকি"
 
-#: .\loans\templates\loans\home.html:128
+#: .\loans\templates\loans\home.html:126
 #: .\loans\templates\loans\result.html:85
 msgid "As requested"
 msgstr "যেমন চাওয়া হয়েছে"
 
-#: .\loans\templates\loans\home.html:138
+#: .\loans\templates\loans\home.html:139
 #, python-format
-msgid ""
-"<span class=\"step\">Tested on</span> <span class=\"step\">%(n)s "
-"loans</span> <span class=\"step\">it never saw.</span>"
-msgstr ""
-"<span class=\"step\">আগে না-দেখা</span> <span class=\"step\">%(n)sটি "
-"ঋণে</span> <span class=\"step\">পরীক্ষিত।</span>"
+msgid "Tested on %(n)s loans it never saw."
+msgstr "আগে না-দেখা %(n)sটি ঋণে পরীক্ষিত।"
 
-#: .\loans\templates\loans\home.html:139
-msgid "A shopkeeper behind his counter in Bangladesh"
-msgstr "বাংলাদেশে দোকানের কাউন্টারে এক দোকানি"
-
-#: .\loans\templates\loans\home.html:139
-msgid "A shopkeeper in Bangladesh."
-msgstr "বাংলাদেশের এক দোকানি।"
-
-#: .\loans\templates\loans\home.html:152
+#: .\loans\templates\loans\home.html:140
 #, python-format
 msgid ""
 "The bands sort borrowers the right way: each one defaulted more often than "
@@ -1255,15 +2099,23 @@ msgstr ""
 "%(auc)s বার মডেল দ্বিতীয়জনকে বেশি স্কোর দেয়। তাই এটি কাজের দ্বিতীয় মত, "
 "চূড়ান্ত রায় নয়।"
 
-#: .\loans\templates\loans\home.html:156
+#: .\loans\templates\loans\home.html:142
+msgid "A shopkeeper behind his counter in Bangladesh"
+msgstr "বাংলাদেশে দোকানের কাউন্টারে এক দোকানি"
+
+#: .\loans\templates\loans\home.html:142
+msgid "A shopkeeper in Bangladesh."
+msgstr "বাংলাদেশের এক দোকানি।"
+
+#: .\loans\templates\loans\home.html:162
 msgid "Questions officers ask"
 msgstr "কর্মকর্তারা যা জানতে চান"
 
-#: .\loans\templates\loans\home.html:157
+#: .\loans\templates\loans\home.html:164
 msgid "Is this a credit score?"
 msgstr "এটা কি ক্রেডিট স্কোর?"
 
-#: .\loans\templates\loans\home.html:157
+#: .\loans\templates\loans\home.html:164
 msgid ""
 "No. It estimates the chance that this loan, on these terms, ends in default."
 " The same person can get a different result for a smaller amount or a longer"
@@ -1273,11 +2125,11 @@ msgstr ""
 "পরিমাণ বা দীর্ঘ মেয়াদে ভিন্ন ফল পেতে পারেন, তাই পাতায় নিরাপদ বিকল্পও "
 "দেখানো হয়।"
 
-#: .\loans\templates\loans\home.html:158
+#: .\loans\templates\loans\home.html:165
 msgid "Why trust a model trained on loans from abroad?"
 msgstr "বিদেশি ঋণে শেখা মডেলে কেন আস্থা রাখবেন?"
 
-#: .\loans\templates\loans\home.html:158
+#: .\loans\templates\loans\home.html:165
 msgid ""
 "No public Bangladeshi loan records of this size exist, so the model learned "
 "from 1.3 million finished US personal loans. It only uses answers that mean "
@@ -1291,11 +2143,11 @@ msgstr ""
 "সিআইবি রিপোর্টে থাকা ঋণ ইতিহাস। কোনো উত্তর তার শেখা সীমার বাইরে গেলে ফলাফলে "
 "তা জানানো হয়।"
 
-#: .\loans\templates\loans\home.html:159
+#: .\loans\templates\loans\home.html:166
 msgid "Does it replace the CIB report?"
 msgstr "এটা কি সিআইবি রিপোর্টের বিকল্প?"
 
-#: .\loans\templates\loans\home.html:159
+#: .\loans\templates\loans\home.html:166
 msgid ""
 "No. The CIB report is one of its inputs: late payments, court cases, write-"
 "offs and recent applications come from it. Confirm income and CIB details "
@@ -1305,11 +2157,33 @@ msgstr ""
 " আবেদন সেখান থেকেই আসে। আয় ও সিআইবি তথ্য কাগজপত্র দেখে নিশ্চিত করুন, এবং "
 "আপনার প্রতিষ্ঠান ও বাংলাদেশ ব্যাংকের নিয়ম মেনে চলুন।"
 
-#: .\loans\templates\loans\home.html:160
+#: .\loans\templates\loans\home.html:167
+msgid "What does it cost?"
+msgstr "খরচ কত?"
+
+#: .\loans\templates\loans\home.html:167
+#| msgid ""
+#| "Your first three checks are free. After that, checks come in packs paid by "
+#| "bKash: 10 checks for $2, 20 for $5, or 100 for $20. Bought checks stay in "
+#| "your account until you use them. An institution can also license Loanrisk or"
+#| " own it outright, with no limit."
+msgid ""
+"Your first three checks are free. After that, checks come in packs paid by "
+"bKash or card: 10 checks for $2 valid 30 days, 30 for $5 valid 90 days, or "
+"100 for $20 valid 180 days. Buying again carries any checks left to the new "
+"date. An institution can also license Loanrisk or own it outright, with no "
+"limit."
+msgstr ""
+"প্রথম তিনটি যাচাই বিনামূল্যে। এরপর বিকাশ বা কার্ডে প্যাক কিনুন: $২-এ ১০টি "
+"যাচাই, মেয়াদ ৩০ দিন; $৫-এ ৩০টি, মেয়াদ ৯০ দিন; বা $২০-এ ১০০টি, মেয়াদ ১৮০ "
+"দিন। আবার কিনলে বাকি যাচাই নতুন তারিখ পর্যন্ত চলবে। কোনো প্রতিষ্ঠান চাইলে "
+"সীমাহীন ব্যবহারের জন্য Loanrisk-এর লাইসেন্স নিতে বা পুরোপুরি মালিক হতে পারে।"
+
+#: .\loans\templates\loans\home.html:168
 msgid "Is the applicant’s information stored?"
 msgstr "আবেদনকারীর তথ্য কি সংরক্ষিত হয়?"
 
-#: .\loans\templates\loans\home.html:160
+#: .\loans\templates\loans\home.html:168
 msgid ""
 "Not unless an officer is signed in. Signed-in officers keep their own "
 "assessments and decisions; each officer sees only their own, and an "
@@ -1318,11 +2192,11 @@ msgstr ""
 "কর্মকর্তা সাইন ইন না করলে নয়। সাইন ইন করা কর্মকর্তারা নিজেদের মূল্যায়ন ও "
 "সিদ্ধান্ত রাখেন; প্রত্যেকে শুধু নিজেরগুলো দেখেন, আর প্রশাসক সবগুলো দেখেন।"
 
-#: .\loans\templates\loans\home.html:161
+#: .\loans\templates\loans\home.html:169
 msgid "Can I use it in Bangla?"
 msgstr "বাংলায় কি ব্যবহার করা যায়?"
 
-#: .\loans\templates\loans\home.html:161
+#: .\loans\templates\loans\home.html:169
 msgid ""
 "Yes. Every page, result and reason is available in Bangla and English. Use "
 "the language link at the top of any page; you can type numbers with Bangla "
@@ -1331,22 +2205,16 @@ msgstr ""
 "হ্যাঁ। প্রতিটি পাতা, ফলাফল ও কারণ বাংলা ও ইংরেজিতে আছে। যেকোনো পাতার ওপরের "
 "ভাষার লিংক ব্যবহার করুন; সংখ্যা বাংলা বা ইংরেজি অঙ্কে লিখতে পারেন।"
 
-#: .\loans\templates\loans\home.html:170
-#, python-format
-msgid ""
-"Have a file on your desk? <a href=\"%(check_url)s\">Check it now</a>. It "
-"takes about two minutes."
-msgstr ""
-"টেবিলে কোনো ফাইল পড়ে আছে? <a href=\"%(check_url)s\">এখনই যাচাই করুন</a>। "
-"মাত্র দুই মিনিট লাগে।"
+#: .\loans\templates\loans\home.html:183
+msgid "Have a file on your desk?"
+msgstr "টেবিলে কোনো ফাইল পড়ে আছে?"
 
-#: .\loans\templates\loans\home.html:171
+#: .\loans\templates\loans\home.html:184
 msgid ""
-"No sign-in and nothing stored. Officers who sign in keep every assessment, "
-"its reasons and the decision."
+"Check it now. It takes about two minutes, and your first three checks are "
+"free."
 msgstr ""
-"সাইন ইন লাগে না, কিছু সংরক্ষিতও হয় না। সাইন ইন করা কর্মকর্তারা প্রতিটি "
-"মূল্যায়ন, তার কারণ ও সিদ্ধান্ত রেখে দিতে পারেন।"
+"এখনই যাচাই করুন। প্রায় দুই মিনিট লাগে, আর প্রথম তিনটি যাচাই বিনামূল্যে।"
 
 #: .\loans\templates\loans\result.html:2
 #, python-format
@@ -1406,10 +2274,6 @@ msgstr ""
 #: .\loans\templates\loans\result.html:41
 msgid "Read with care"
 msgstr "সতর্কতার সাথে পড়ুন"
-
-#: .\loans\templates\loans\result.html:47
-msgid "Estimated chance of default"
-msgstr "খেলাপি হওয়ার আনুমানিক সম্ভাবনা"
 
 #: .\loans\templates\loans\result.html:60
 msgid "Repayment"
@@ -1514,7 +2378,7 @@ msgstr "সিদ্ধান্ত লিখুন"
 msgid "Answers given"
 msgstr "দেওয়া উত্তর"
 
-#: .\loans\templates\loans\result.html:130 .\loans\views.py:252
+#: .\loans\templates\loans\result.html:130 .\loans\views.py:264
 msgid "Monthly income"
 msgstr "মাসিক আয়"
 
@@ -1572,8 +2436,8 @@ msgid "Check a loan without signing in"
 msgstr "সাইন ইন ছাড়াই ঋণ যাচাই করুন"
 
 #: .\loans\templates\registration\login.html:16
-msgid "Use the username your administrator gave you."
-msgstr "প্রশাসক আপনাকে যে সদস্যনাম দিয়েছেন তা ব্যবহার করুন।"
+msgid "Use your username, or the one your administrator gave you."
+msgstr "আপনার ইউজারনেম, অথবা প্রশাসকের দেওয়া ইউজারনেম ব্যবহার করুন।"
 
 #: .\loans\templates\registration\login.html:17
 msgid "The username or password is not correct. Both are case-sensitive."
@@ -1585,41 +2449,67 @@ msgid "Your account cannot open that page."
 msgstr "আপনার অ্যাকাউন্ট দিয়ে ওই পাতা খোলা যায় না।"
 
 #: .\loans\templates\registration\login.html:23
+#, python-format
 msgid ""
-"No account? Ask your branch administrator. Accounts are created in the admin"
-" panel; there is no public sign-up."
+"No account? <a href=\"%(signup_url)s\">Create one free</a>. It keeps your "
+"free checks and any you buy."
 msgstr ""
-"অ্যাকাউন্ট নেই? আপনার শাখার প্রশাসককে বলুন। অ্যাকাউন্ট অ্যাডমিন প্যানেলে "
-"তৈরি হয়; সবার জন্য খোলা সাইন-আপ নেই।"
+"অ্যাকাউন্ট নেই? <a href=\"%(signup_url)s\">বিনামূল্যে খুলুন</a>। এতে আপনার "
+"বিনামূল্যের ও কেনা যাচাই থাকে।"
 
-#: .\loans\views.py:117
+#: .\loans\views.py:126
 msgid "Assessment saved."
 msgstr "মূল্যায়ন সংরক্ষিত হয়েছে।"
 
-#: .\loans\views.py:136
+#: .\loans\views.py:148
 msgid "The original answers were missing. Please start a new check."
 msgstr "আগের উত্তরগুলো পাওয়া যায়নি। নতুন করে যাচাই শুরু করুন।"
 
-#: .\loans\views.py:189
+#: .\loans\views.py:201
 msgid "Decision recorded."
 msgstr "সিদ্ধান্ত লেখা হয়েছে।"
 
-#: .\loans\views.py:251
+#: .\loans\views.py:263
 msgid "Reference"
 msgstr "রেফারেন্স"
 
-#: .\loans\views.py:251
+#: .\loans\views.py:263
 msgid "Loan amount"
 msgstr "ঋণের পরিমাণ"
 
-#: .\loans\views.py:251
+#: .\loans\views.py:263
 msgid "Rate %"
 msgstr "হার %"
 
-#: .\loans\views.py:251
+#: .\loans\views.py:263
 msgid "Months"
 msgstr "মাস"
 
-#: .\loans\views.py:252
+#: .\loans\views.py:264
 msgid "Default risk %"
 msgstr "খেলাপি ঝুঁকি %"
+
+#~ msgid ""
+#~ "Pay by bKash. Checks are added to your account and do not run out with time."
+#~ msgstr ""
+#~ "বিকাশে পরিশোধ করুন। যাচাইগুলো আপনার অ্যাকাউন্টে যোগ হয় এবং সময়ের সঙ্গে শেষ"
+#~ " হয় না।"
+
+#~ msgid "You pay"
+#~ msgstr "আপনি দেবেন"
+
+#, python-format
+#~ msgid "About $%(usd)s"
+#~ msgstr "প্রায় $%(usd)s"
+
+#~ msgid "Added to"
+#~ msgstr "যোগ হবে"
+
+#~ msgid "Runs out"
+#~ msgstr "মেয়াদ"
+
+#~ msgid "Never"
+#~ msgstr "শেষ হয় না"
+
+#~ msgid "I have paid: add my checks"
+#~ msgstr "পরিশোধ করেছি: যাচাই যোগ করুন"

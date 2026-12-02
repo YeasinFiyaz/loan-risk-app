@@ -3,7 +3,7 @@
 {% block body %}
 <div class="signin">
   <aside class="signin-side">
-    <a class="mark" href="{% url 'home' %}"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="0" y="16" width="5" height="10" fill="#0b7a4b"/><rect x="7" y="11" width="5" height="15" fill="#9a5a00"/><rect x="14" y="6" width="5" height="20" fill="#c0400c"/><rect x="21" y="0" width="5" height="26" fill="#c8102e"/></svg><b>Loanrisk</b></a>
+    {% include 'loans/_mark.html' %}
     <h1>{% translate 'Every file, with its reasons.' %}</h1>
     <p>{% translate 'Signed-in officers keep each assessment, record the decision, and download the list for the credit committee. Each officer sees only their own files.' %}</p>
     <div class="ladder-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -13,15 +13,19 @@
     <form method="post" class="signin-form" novalidate>
       {% csrf_token %}
       <h2>{% translate 'Officer sign in' %}</h2>
-      <p class="sub">{% translate 'Use the username your administrator gave you.' %}</p>
+      <p class="sub">{% translate 'Use your username, or the one your administrator gave you.' %}</p>
       {% if form.errors %}<div class="notice error" role="alert">{% translate 'The username or password is not correct. Both are case-sensitive.' %}</div>{% endif %}
       {% if next and user.is_authenticated %}<div class="notice">{% translate 'Your account cannot open that page.' %}</div>{% endif %}
       {% with field=form.username %}{% include 'loans/_field.html' %}{% endwith %}
       {% with field=form.password %}{% include 'loans/_field.html' %}{% endwith %}
       <input type="hidden" name="next" value="{{ next }}">
       <button class="btn" type="submit">{% translate 'Sign in' %}</button>
-      <p class="after">{% translate 'No account? Ask your branch administrator. Accounts are created in the admin panel; there is no public sign-up.' %}</p>
+      <p class="after">{% url 'signup' as signup_base %}{% if next %}{% with signup_url=signup_base|add:'?next='|add:next %}{% blocktranslate %}No account? <a href="{{ signup_url }}">Create one free</a>. It keeps your free checks and any you buy.{% endblocktranslate %}{% endwith %}{% else %}{% with signup_url=signup_base %}{% blocktranslate %}No account? <a href="{{ signup_url }}">Create one free</a>. It keeps your free checks and any you buy.{% endblocktranslate %}{% endwith %}{% endif %}</p>
     </form>
+    <div class="signin-foot">
+      <p>{% translate 'Want Loanrisk for your institution?' %} <a href="{{ owner_mailto }}">{% translate 'Contact the maker' %}</a></p>
+      {% include 'loans/_maker.html' %}
+    </div>
   </main>
 </div>
 {% endblock %}

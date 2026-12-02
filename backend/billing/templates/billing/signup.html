@@ -1,0 +1,25 @@
+{% extends 'loans/base.html' %}{% load i18n %}
+{% block title %}{% translate 'Create an account' %}{% endblock %}
+{% block body %}
+<div class="signin">
+  <aside class="signin-side">
+    {% include 'loans/_mark.html' %}
+    <h1>{% translate 'Your checks, kept for you.' %}</h1>
+    <p>{% translate 'An account keeps your free checks and any you buy, saves each assessment with its decision, and works on any device.' %}</p>
+    <div class="ladder-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </aside>
+  <main id="main" class="signin-main">
+    <div class="top"><a href="{% url 'login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate 'Have an account? Sign in' %}</a>{% include 'loans/_switches.html' %}</div>
+    <form method="post" class="signin-form" novalidate>
+      {% csrf_token %}
+      <h2>{% translate 'Create an account' %}</h2>
+      <p class="sub">{% translate 'Free. It takes a minute.' %}</p>
+      {% if form.non_field_errors %}<div class="notice error" role="alert">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+      {% for field in form %}{% include 'loans/_field.html' %}{% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn" type="submit">{% translate 'Create account' %}</button>
+    </form>
+    <div class="signin-foot">{% include 'loans/_maker.html' %}</div>
+  </main>
+</div>
+{% endblock %}

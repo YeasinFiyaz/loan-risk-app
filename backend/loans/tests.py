@@ -276,3 +276,14 @@ class ProductionSettingsTests(TestCase):
     def test_unknown_page_is_404_page(self):
         resp = self.client.get('/no-such-page/')
         self.assertEqual(resp.status_code, 404)
+
+
+class MakerFooterTests(TestCase):
+    """Every page credits the maker, links to his portfolio and offers the ownership contact."""
+
+    def test_every_page_credits_maker_and_offers_ownership(self):
+        for path in ['/', '/about/', '/check/', '/login/', '/bn/', '/bn/check/', '/bn/login/']:
+            html = self.client.get(path, HTTP_HOST='127.0.0.1').content.decode()
+            self.assertIn('Yeasin Fiyaz', html, path)
+            self.assertIn('href="https://yeasinfiyaz.netlify.app/"', html, path)
+            self.assertIn('mailto:yeasinfiyaz@gmail.com?subject=', html, path)

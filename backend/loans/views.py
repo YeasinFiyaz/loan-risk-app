@@ -13,6 +13,9 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
+from billing import allowance
+from billing.views import paywall_context
+
 from . import scoring
 from .forms import WHATIF_FIELDS, AssessmentForm, DecisionForm
 from .models import Assessment
@@ -97,8 +100,14 @@ def check(request):
         return _too_many(request)
 
     form = AssessmentForm(request.POST, require_name=signed_in)
+    if not allowance.status(request).can_check:
+        form.is_valid()     # keep the typed answers on the page behind the window
+        form._errors = {}
+        return render(request, 'loans/check.html', {'form': form, **paywall_context(request)}, status=402)
     if not form.is_valid():
         return render(request, 'loans/check.html', {'form': form}, status=400)
+    if signed_in and not allowance.spend(request):
+        return render(request, 'loans/check.html', {'form': form, **paywall_context(request)}, status=402)
 
     inputs = form.inputs()
     result = scoring.assess(inputs)
@@ -118,11 +127,14 @@ def check(request):
         return redirect('assessment', pk=a.pk)
 
     whatif_form, base_form = _whatif_forms(inputs, form.cleaned_data.get('applicant_name', ''))
-    return render(request, 'loans/result.html', {
+    # Count the check before rendering, so the page already shows what is left.
+    request.anon_checks_spent = 1
+    response = render(request, 'loans/result.html', {
         **_result_context(inputs, result),
         'name': form.cleaned_data.get('applicant_name') or _('Applicant'),
         'saved': None, 'whatif_form': whatif_form, 'base_form': base_form, 'whatif_fields': WHATIF_FIELDS,
     })
+    return allowance.remember_anon(request, response)
 
 
 @require_POST

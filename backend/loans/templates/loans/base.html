@@ -2,6 +2,7 @@
 <html lang="{{ lang }}"{% if theme != 'auto' %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="utf-8">
+  <meta name="author" content="{{ maker.name }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} · Loanrisk</title>
   <meta name="description" content="{% block description %}{% translate 'Loan default risk check for Bangladeshi banks, NBFIs and microfinance lenders. Plain answers, an estimated chance of default and the reasons behind it.' %}{% endblock %}">
@@ -9,10 +10,10 @@
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{% static 'loans/style.css' %}">
   <link rel="alternate" hreflang="{{ other_lang }}" href="{{ other_lang_page }}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='0' y='16' width='5' height='10' fill='%230b7a4b'/%3E%3Crect x='7' y='11' width='5' height='15' fill='%239a5a00'/%3E%3Crect x='14' y='6' width='5' height='20' fill='%23c0400c'/%3E%3Crect x='21' y='0' width='5' height='26' fill='%23c8102e'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%206%2064%2054'%20fill='none'%20stroke-width='10'%3E%3Cstyle%3E.n%7Bstroke:%230d0f0e%7D.d%7Bfill:%230d0f0e%7D%40media%28prefers-color-scheme:dark%29%7B.n%7Bstroke:%23fff%7D.d%7Bfill:%23fff%7D%7D%3C/style%3E%3Cpath%20stroke='%230b7a4b'%20d='M6.00%2044.55A26%2026%200%200%201%2012.68%2027.60'/%3E%3Cpath%20stroke='%23e3a21a'%20d='M13.94%2026.30A26%2026%200%200%201%2030.64%2019.04'/%3E%3Cpath%20stroke='%23e8692c'%20d='M32.45%2019.00A26%2026%200%200%201%2049.40%2025.68'/%3E%3Cpath%20stroke='%23d9233c'%20d='M50.70%2026.94A26%2026%200%200%201%2058.00%2044.55'/%3E%3Cpath%20class='n'%20d='M32%2045L40.77%2027.02'%20stroke-width='5'%20stroke-linecap='round'/%3E%3Ccircle%20class='d'%20cx='32'%20cy='45'%20r='6.5'/%3E%3C/svg%3E">
 </head>
 <body>
 <a class="skip" href="#main">{% translate 'Skip to content' %}</a>
@@ -26,8 +27,14 @@
   {% block content %}{% endblock %}
 </main>
 <footer class="app-foot">
-  <span>{% translate 'Loanrisk gives an estimate to support a lending decision. It does not replace the officer’s judgment, the CIB report or your institution’s credit policy.' %}</span>
-  <span><a href="{% url 'about' %}">{% translate 'How it works' %}</a> · <a href="{{ other_lang_url }}" rel="nofollow" lang="{{ other_lang }}">{{ other_lang_name }}</a></span>
+  <div class="app-own">
+    <p><b>{% translate 'Want Loanrisk for your institution?' %}</b> {% translate 'License it or own it outright, with your name and logo, set up to your request.' %}</p>
+    <a class="btn small" href="{{ owner_mailto }}">{% translate 'Contact the maker' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="app-foot-row">
+    <span class="app-foot-note">{% translate 'Loanrisk gives an estimate to support a lending decision. It does not replace the officer’s judgment, the CIB report or your institution’s credit policy.' %} <a href="{% url 'about' %}">{% translate 'How it works' %}</a></span>
+    {% include 'loans/_maker.html' %}
+  </div>
 </footer>
 {% endblock %}
 </body>

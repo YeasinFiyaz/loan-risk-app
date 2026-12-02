@@ -1,0 +1,17 @@
+{% load i18n %}<section class="own" aria-labelledby="own-title">
+  <div class="own-pitch">
+    <h2 id="own-title">{% translate 'Make Loanrisk your institution’s own.' %}</h2>
+    <p>{% translate 'Loanrisk is available to banks, NBFIs and microfinance institutions, to license or to buy outright. It is set up to your request: your name on it, your servers under it, your credit policy inside it.' %}</p>
+    <div class="own-actions">
+      <a class="btn" href="{{ owner_mailto }}">{% translate 'Talk about owning it' %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="own-mail" href="{{ owner_mailto }}">{{ maker.email }}</a>
+    </div>
+    <p class="own-reply">{% translate 'Write with your institution’s name and what you need. Every enquiry is answered personally by the maker.' %}</p>
+  </div>
+  <ol class="own-list">
+    <li><b>{% translate 'Your brand' %}</b><span>{% translate 'Your institution’s name, logo and colours on every page and every printout.' %}</span></li>
+    <li><b>{% translate 'Your servers' %}</b><span>{% translate 'Installed where your data rules require, with officer accounts for each branch.' %}</span></li>
+    <li><b>{% translate 'Your policy' %}</b><span>{% translate 'Risk bands, the instalment limit and the questions asked, set to your credit policy.' %}</span></li>
+    <li><b>{% translate 'Handover and support' %}</b><span>{% translate 'Set-up, staff walkthrough in Bangla or English, and help after launch.' %}</span></li>
+  </ol>
+</section>

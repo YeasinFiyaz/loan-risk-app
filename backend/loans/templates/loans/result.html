@@ -78,7 +78,7 @@
 
   <section class="panel span-6" aria-labelledby="safer">
     <h2 id="safer">{% translate 'Safer options' %} <small>{% translate 'same rate unless stated' %}</small></h2>
-    <div class="table-wrap" style="box-shadow:none">
+    <div class="table-wrap">
       <table class="data">
         <thead><tr><th>{% translate 'Option' %}</th><th class="num">{% translate 'EMI' %}</th><th class="num">{% translate 'Risk' %}</th></tr></thead>
         <tbody>
@@ -96,7 +96,7 @@
       <dt>{% translate 'Largest amount at medium risk or lower' %}</dt><dd>{% if max_medium %}{{ max_medium|taka }}{% else %}<small>{% translate 'not reachable by amount alone' %}</small>{% endif %}</dd>
       <dt>{% blocktranslate with l=debt_burden_limit|num %}Largest amount within the {{ l }}% limit{% endblocktranslate %}</dt><dd>{% if max_burden %}{{ max_burden|taka }}{% else %}<small>{% translate 'none: current instalments already use the limit' %}</small>{% endif %}</dd>
     </dl>
-    <p style="margin:12px 0 0;font-size:var(--step-small);color:var(--muted)">{% translate 'Amounts are rounded down to the nearest ৳1,000.' %}</p>
+    <p style="margin:12px 0 0;font-size:var(--t-xs);color:var(--muted)">{% translate 'Amounts are rounded down to the nearest ৳1,000.' %}</p>
   </section>
 
   <section class="panel span-12 no-print" id="what-if" aria-labelledby="wi">
@@ -143,6 +143,6 @@
 {% if not saved and not user.is_authenticated %}
 <p class="no-print" style="margin-top:24px">{% url 'login' as login_url %}{% blocktranslate %}This result was not saved. <a href="{{ login_url }}">Sign in</a> to keep assessments and record decisions.{% endblocktranslate %}</p>
 {% endif %}
-<p class="no-print" style="color:var(--muted);font-size:var(--step-small)">{% translate 'To print or keep a PDF copy, press Ctrl+P.' %}</p>
+<p class="no-print" style="color:var(--muted);font-size:var(--t-xs)">{% translate 'To print or keep a PDF copy, press Ctrl+P.' %}</p>
 {% endwith %}
 {% endblock %}

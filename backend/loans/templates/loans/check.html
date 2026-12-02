@@ -1,12 +1,17 @@
-{% extends 'loans/base.html' %}{% load i18n %}
+{% extends 'loans/base.html' %}{% load i18n money %}
 {% block title %}{% translate 'Check a loan' %}{% endblock %}
 {% block content %}
+{% if paywall %}{% include 'billing/_paywall.html' %}{% endif %}
+<div{% if paywall %} inert aria-hidden="true"{% endif %}>
 <div class="title-row">
   <div>
     <h1>{% translate 'Check a loan' %}</h1>
     <p class="finding">{% translate 'Fill in what the applicant and the CIB report tell you. The result shows the chance of default, the reasons, and safer amounts.' %}</p>
   </div>
 </div>
+{% if not paywall and not checks.unlimited and not checks.left %}
+<div class="notice warn"><strong>{% translate 'You have used your free checks.' %}</strong> {% url 'plans' as plans_url %}{% blocktranslate %}<a href="{{ plans_url }}">Choose a pack</a> to keep checking.{% endblocktranslate %}</div>
+{% endif %}
 {% if form.errors %}
 <div class="notice error" role="alert">
   <strong>{% translate 'Some answers need fixing' %}</strong>
@@ -29,7 +34,8 @@
   {% endfor %}
   <div class="submit-bar">
     <button class="btn" type="submit">{% translate 'See the risk' %} <span class="arrow" aria-hidden="true">&rarr;</span></button>
-    <p>{% if user.is_authenticated %}{% translate 'The result is saved to your assessments.' %}{% else %}{% translate 'Nothing is stored. You can type Bangla or English digits.' %}{% endif %}</p>
+    <p>{% if user.is_authenticated %}{% translate 'The result is saved to your assessments.' %}{% else %}{% translate 'Nothing is stored. You can type Bangla or English digits.' %}{% endif %}{% if not checks.unlimited %} <b class="left-note">{% blocktranslate with shown=checks.left|num count n=checks.left %}{{ shown }} check left.{% plural %}{{ shown }} checks left.{% endblocktranslate %}</b>{% if checks.paid_until %} <span class="left-until">{% blocktranslate with date=checks.paid_until|date:"j M"|digits %}Bought checks valid until {{ date }}.{% endblocktranslate %}</span>{% endif %}{% endif %}</p>
   </div>
 </form>
+</div>
 {% endblock %}

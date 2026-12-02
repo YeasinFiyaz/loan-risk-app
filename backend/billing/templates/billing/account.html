@@ -1,0 +1,48 @@
+{% extends 'loans/base.html' %}{% load i18n money %}
+{% block title %}{% translate 'Your checks' %}{% endblock %}
+{% block content %}
+<div class="title-row"><div>
+  <h1>{% translate 'Your checks' %}</h1>
+  <p class="finding">{% blocktranslate with name=user.get_username %}Signed in as {{ name }}.{% endblocktranslate %}</p>
+</div>
+<a class="btn" href="{% url 'check' %}">{% translate 'Check a loan' %} <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+
+<div class="grid">
+  <section class="panel span-5 checks-left" aria-labelledby="left-title">
+    <h2 id="left-title">{% translate 'Checks left' %}</h2>
+    {% if status.unlimited %}
+      <p class="kpi-big">{% translate 'No limit' %}</p>
+      <p class="muted">{% translate 'This account can run as many checks as it needs.' %}</p>
+    {% else %}
+      <p class="kpi-big{% if not status.left %} bad{% endif %}">{{ status.left|num }}</p>
+      <dl class="kv">
+        <dt>{% translate 'Free' %}</dt><dd>{% blocktranslate with a=status.free_left|num b=free_checks|num %}{{ a }} of {{ b }}{% endblocktranslate %}</dd>
+        <dt>{% translate 'Bought' %}</dt><dd>{{ status.paid_left|num }}</dd>
+        {% if status.paid_until %}<dt>{% translate 'Valid until' %}</dt><dd>{{ status.paid_until|date:"j M Y"|digits }}</dd>{% endif %}
+      </dl>
+      {% if status.expiring_soon %}<div class="notice warn">{% blocktranslate with n=status.paid_left|num date=status.paid_until|date:"j M Y"|digits count c=status.paid_left %}Your {{ n }} bought check runs out on {{ date }}. Buy any pack before then and it moves to the new pack's date.{% plural %}Your {{ n }} bought checks run out on {{ date }}. Buy any pack before then and they move to the new pack's date.{% endblocktranslate %}</div>{% endif %}
+      {% if status.expired %}<p class="muted">{% blocktranslate with n=status.expired|num date=status.expired_on|date:"j M Y"|digits count c=status.expired %}{{ n }} bought check ran out unused on {{ date }}.{% plural %}{{ n }} bought checks ran out unused on {{ date }}.{% endblocktranslate %}</p>{% endif %}
+      <a class="btn quiet" href="{% url 'plans' %}">{% translate 'Get more checks' %}</a>
+    {% endif %}
+  </section>
+
+  <section class="panel span-7" aria-labelledby="pay-title">
+    <h2 id="pay-title">{% translate 'Payments' %}</h2>
+    {% if purchases %}
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>{% translate 'Sent' %}</th><th class="num">{% translate 'Checks' %}</th><th class="num">{% translate 'Amount' %}</th><th>{% translate 'TrxID' %}</th><th>{% translate 'Status' %}</th><th>{% translate 'Valid until' %}</th></tr></thead>
+      <tbody>{% for p in purchases %}<tr>
+        <td>{{ p.created_at|date:"j M Y"|digits }}</td>
+        <td class="num">{{ p.checks|num }}</td>
+        <td class="num">{{ p.amount_bdt|taka }}</td>
+        <td>{{ p.trx_id }}</td>
+        <td><span class="tag {% if p.status == 'approved' %}low{% elif p.status == 'rejected' %}very-high{% else %}medium{% endif %}">{{ p.get_status_display }}</span></td>
+        <td>{% if p.valid_until %}{{ p.valid_until|date:"j M Y"|digits }}{% else %}–{% endif %}</td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}
+    <p class="muted">{% translate 'No payments yet.' %}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

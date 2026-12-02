@@ -1,4 +1,5 @@
 {% load i18n %}<footer class="site-foot">
+  {% include 'loans/_own.html' %}
   <p class="wordmark" aria-hidden="true">Loanrisk</p>
   <div class="foot-row">
     <ul class="foot-places">
@@ -25,7 +26,7 @@
     </div>
   </div>
   <div class="foot-legal">
-    <span>{% translate 'Loanrisk gives an estimate to support a lending decision. It does not replace the officer’s judgment, the CIB report or your institution’s credit policy.' %}</span>
-    <span>{% blocktranslate with v=meta.version %}Model {{ v }}{% endblocktranslate %}</span>
+    <span>{% blocktranslate with v=meta.version %}Model {{ v }}{% endblocktranslate %} · {% translate 'Loanrisk gives an estimate to support a lending decision. It does not replace the officer’s judgment, the CIB report or your institution’s credit policy.' %}</span>
+    {% include 'loans/_maker.html' %}
   </div>
 </footer>

@@ -1,0 +1,17 @@
+{% load i18n money %}<div class="packs">
+  {% for p in packs %}
+  <article class="pack{% if p.featured %} featured{% endif %}" aria-labelledby="pack-{{ p.code }}">
+    {% if p.featured %}<span class="pack-flag">{% translate 'Most checks' %}</span>{% endif %}
+    <div class="pack-top"><h3 id="pack-{{ p.code }}">{{ p.name }}</h3><span class="pack-days">{% blocktranslate with n=p.days|num %}Valid {{ n }} days{% endblocktranslate %}</span></div>
+    <p class="pack-checks"><b>{{ p.checks|num }}</b> <span>{% translate 'checks' %}</span></p>
+    <p class="pack-price"><b>${{ p.usd|num }}</b> <span>{% blocktranslate with amount=p.bdt|taka %}{{ amount }} by bKash{% endblocktranslate %}</span></p>
+    <p class="pack-for">{{ p.for }}</p>
+    <ul class="pack-list">
+      <li>{% translate 'Full result with reasons and safer amounts' %}</li>
+      <li>{% translate 'Saved to your account, with decisions and CSV' %}</li>
+      <li>{% translate 'Every page in Bangla and English' %}</li>
+    </ul>
+    <a class="btn{% if not p.featured %} quiet{% endif %}" href="{% url 'buy' p.code %}">{% blocktranslate with n=p.checks|num %}Get {{ n }} checks{% endblocktranslate %} <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </article>
+  {% endfor %}
+</div>
