@@ -74,7 +74,15 @@ Tests: `..\.venv\Scripts\python manage.py test loans`
     saved assessments are lost on every restart.
   - `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_PASSWORD`,
     `DJANGO_SUPERUSER_EMAIL`: creates the first admin account on deploy
-  - optional `DEBT_BURDEN_LIMIT` (default 50)
+  - `BKASH_NUMBER`, `BKASH_ACCOUNT_TYPE` (`personal` or `merchant`): where
+    buyers send money for check packs; empty turns buying off
+  - optional `DEBT_BURDEN_LIMIT` (default 50), `FREE_CHECKS` (default 3),
+    `USD_TO_BDT` (default 122), `CARD_GATEWAY` (empty: card payment shows
+    "opens soon")
+- Python version: `backend/.python-version`
+
+Payments for check packs are approved by hand at `/admin/billing/purchase/`
+("Payment received: add the checks").
 
 Officer accounts are added by an admin at `/admin/` (Users → Add). Tick
 "Staff status" for managers who should see everyone's assessments.
